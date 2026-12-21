@@ -2,7 +2,7 @@
 
 [Website](https://caiman.cholab.kr/) · [Download 2.2.0](https://github.com/choterry77777-ux/caiman/releases/tag/v2.2.0) · [English guide](GUIDE.en.md) · [Korean guide](GUIDE.ko.md) · [MIT license](LICENSE)
 
-Caiman is a programming language for command-line tools and HTTP services. Its compiler turns indented `.cai` files into CPython syntax trees. That gives your programs direct access to Python modules, functions, and objects.
+Caiman is a programming language for command-line tools and HTTP services. Use `pick` to choose a value, `each` to work through a collection, and `GET` or `POST` to define an HTTP route.
 
 ~~~caiman
 grade(score) = pick score:
@@ -20,15 +20,15 @@ This prints `85 B` and `92 A`. Change the cutoff to 70 to include the third grad
 ## Try Caiman
 
 - [Open the playground](https://caiman.cholab.kr/play/) to edit a program in your browser.
-- [Download the macOS bundle](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-Mac.zip) for the CLI, VS Code extension, offline editor, examples, and documentation.
-- [Install the VS Code extension](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0.vsix) with **Extensions → Install from VSIX**. Open a `.cai` file and press **⌘⌥R** on macOS. See the [extension guide](vscode/README.md) for debugging and code completion.
+- [Download the macOS bundle](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-Mac-r2.zip) for the CLI, VS Code extension, offline editor, examples, and documentation.
+- [Install the VS Code extension](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-r2.vsix) with **Extensions → Install from VSIX**. Open a `.cai` file and press **⌘⌥R** on macOS. See the [extension guide](vscode/README.md) for debugging and code completion.
 - [Download the standalone editor](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman.html) and open it in a modern browser for offline use.
 
 Local execution requires CPython 3.11 or newer. We recommend Python 3.14 for all examples in the guides. The browser editor includes its own Python runtime.
 
 ## Build and run
 
-The compiler and command-line tools use the Python standard library. Run these commands on macOS or Linux.
+The compiler turns indented `.cai` files into CPython syntax trees. The compiler and command-line tools use the Python standard library. Run these commands on macOS or Linux.
 
 ~~~sh
 git clone https://github.com/choterry77777-ux/caiman.git

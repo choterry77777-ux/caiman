@@ -2,7 +2,7 @@
 
 [Read the English guide](GUIDE.en.md) · [Read the Korean guide](GUIDE.ko.md) · [Download Caiman](https://github.com/choterry77777-ux/caiman/releases/tag/v2.2.0)
 
-If you already know Python, start with the [syntax comparison](GUIDE.en.md#quick). For a hands-on review, try the [eight advanced exercises](GUIDE.en.md#appendix).
+Run your [first example](GUIDE.en.md#quick), look up a topic below, or try the [eight advanced exercises](GUIDE.en.md#appendix).
 
 ## Chapters
 
@@ -33,7 +33,7 @@ If you already know Python, start with the [syntax comparison](GUIDE.en.md#quick
 25. [Generators and asynchronous work](GUIDE.en.md#ch25)
 26. [Threads and processes](GUIDE.en.md#ch26)
 27. [Annotations, data classes and generics](GUIDE.en.md#ch27)
-28. [Python modules, packages and environments](GUIDE.en.md#ch28)
+28. [Modules, packages and environments](GUIDE.en.md#ch28)
 29. [SQLite and API projects](GUIDE.en.md#ch29)
 30. [CLI, data analysis, machine learning and desktop apps](GUIDE.en.md#ch30)
 31. [Tests, formatting and debugging](GUIDE.en.md#ch31)

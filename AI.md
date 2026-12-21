@@ -2,30 +2,30 @@
 
 Write UTF-8 Caiman source for a .cai file. Use the syntax below. Prefer equations, pick, when, repeat and each. Ordinary assignment is =. Output must use print(...) as its own statement. Strings may use single or double straight quotes. A colon begins a block with four spaces of indentation.
 
-| Intent | Python | Caiman 2.2 |
-|---|---|---|
-| Assign and print | `x = 10`, `print("hi")` | `x = 10`, `print("hi")` |
-| Truth and absence | `True, False, None` | `true, false, null` |
-| Logic | `a and not b` | `a && !b` |
-| Replace only a missing value | `x if x is not None else 10` | `x ?? 10` |
-| Conditional value | `"Y" if ok else "N"` | `ok ? "Y" : "N"` |
-| Equation | `def add(a,b): return a+b` | `add(a,b) = a+b` |
-| Function body | `def show(x):` | `show(x):` |
-| Guard | `if ok:` | `when ok:` |
-| Choose a value | `if / elif / else` with assignments | `result = pick score:` followed by indented alternatives |
-| Count | `for i in range(5):` | `repeat 5 as i:` |
-| Traverse | `for item in items:` | `each items as item:` |
-| Descending range | `range(5, 0, -1)` | `5..1` |
-| Filter and map | `[n*n for n in nums if n > 0]` | `each nums as n where n > 0: n*n` |
-| Wait for a condition | `while not done:` | `repeat until done:` |
-| Optional field | `user.get("name")` | `user.name` or `user["name"]` |
-| Floor division | `a // b` | `floorDiv(a, b)` |
-| Throw an exception | `raise ValueError("x")` | `throw ValueError("x")` |
-| Catch an exception | `except ValueError as e:` | `catch (ValueError as e):` |
-| Constructor and receiver | `def __init__(self, x):`, `self.x` | `init(x):`, `this.x` |
-| Async function | `async def load():` | `async load():` |
-| Libraries | `import sqlite3` | `import sqlite3` |
-| Native Python type | `type(x)` | `py.type(x)`. Caiman's `type(x)` returns a string. |
+| Intent | Caiman 2.2 |
+|---|---|
+| Assign and print | `x = 10`, `print("hi")` |
+| Truth and absence | `true, false, null` |
+| Logic | `a && !b` |
+| Replace only a missing value | `x ?? 10` |
+| Conditional value | `ok ? "Y" : "N"` |
+| One-line function | `add(a,b) = a+b` |
+| Function body | `show(x):` |
+| Run a block if a condition holds | `when ok:` |
+| Choose a value | `result = pick score:` followed by indented alternatives |
+| Count | `repeat 5 as i:` |
+| Traverse | `each items as item:` |
+| Descending range | `5..1` |
+| Filter and map | `each nums as n where n > 0: n*n` |
+| Wait for a condition | `repeat until done:` |
+| Optional field | `user.name` or `user["name"]` |
+| Floor division | `floorDiv(a, b)` |
+| Throw an exception | `throw ValueError("x")` |
+| Catch an exception | `catch (ValueError as e):` |
+| Constructor and receiver | `init(x):`, `this.x` |
+| Async function | `async load():` |
+| Libraries | `import sqlite3` |
+| Inspect a value | `type(x)` returns a name, `py.type(x)` returns the underlying class. |
 
 ~~~caiman
 add(a, b) = a + b

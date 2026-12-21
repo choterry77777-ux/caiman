@@ -9,7 +9,7 @@
 - 블록은 줄 끝에 콜론을 쓰고 다음 줄을 공백 4칸 들여써. 주석은 `//`. 몫은 `floorDiv(a, b)`.
 - `true`, `false`, `null`, `&&`, `||`, `!`, `값 ?? 기본값`, `조건 ? 참인값 : 거짓인값`을 써.
 - 배열은 `scores = [70, 85, 95]`, 길이는 `scores.length`, 추가는 `scores.push(90)`, 합은 `scores.sum()`. 객체는 `item = {name: "펜", qty: 2}`, 필드는 `item.qty`. 없는 필드는 null이야.
-- 함수 한 줄은 `add(a, b) = a + b`. 여러 줄 함수는 아래처럼 이름부터 쓰고 return으로 결과를 돌려줘. Python의 def, elif, range 기반 for 대신 다음 예제의 표현을 써.
+- 함수 한 줄은 `add(a, b) = a + b`. 여러 줄 함수는 아래처럼 이름부터 쓰고 return으로 결과를 돌려줘. 값을 고를 때는 `pick`, 조건에는 `when`, 반복에는 `repeat`와 `each`를 써.
 
 ~~~caiman
 add(a, b) = a + b

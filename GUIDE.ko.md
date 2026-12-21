@@ -8,55 +8,57 @@
 
 ## 목차
 
-[English edition](GUIDE.en.md) · [파이썬 → 카이만 대조표](#quick) · [문법 색인과 심화 실습 8개](#appendix)
+[English edition](GUIDE.en.md) · [카이만 문법 한눈에 보기](#quick) · [문법 색인과 심화 실습 8개](#appendix)
 
 - **시작과 제어 흐름** · [01 · VS Code에서 시작하기](#ch01) · [02 · 출력과 코드 작성 규칙](#ch02) · [03 · 변수와 자료형](#ch03) · [04 · 입력, 변환, 기본 함수](#ch04) · [05 · 연산자와 계산 순서](#ch05) · [06 · pick으로 고르기와 when 조건문](#ch06) · [07 · 반복문과 범위](#ch07)
 - **값과 함수** · [08 · 문자열 다루기](#ch08) · [09 · 배열 다루기](#ch09) · [10 · 객체와 값 공유](#ch10) · [11 · 함수, 반환값, 변수 범위](#ch11) · [12 · 수학과 숫자](#ch12) · [13 · 오류 처리](#ch13)
 - **모듈, CLI, HTTP** · [14 · 여러 파일로 나누기](#ch14) · [15 · 파일과 JSON](#ch15) · [16 · 명령줄과 대화 모드](#ch16) · [17 · CLI 도구 만들기](#ch17) · [18 · HTTP 백엔드 만들기](#ch18) · [19 · HTTP 클라이언트 만들기](#ch19)
 - **클래스와 고급 표현** · [20 · 클래스와 상속](#ch20) · [21 · 함수 인자, 클로저, 데코레이터](#ch21) · [22 · 튜플, 집합, 슬라이스, 컴프리헨션](#ch22) · [23 · 숫자, 연산자, 문자열 서식](#ch23) · [24 · 예외, with, 패턴 매칭](#ch24)
-- **비동기와 파이썬 연동** · [25 · 제너레이터와 비동기 작업](#ch25) · [26 · 스레드와 프로세스](#ch26) · [27 · 타입 표시와 데이터 클래스](#ch27) · [28 · Python 모듈과 패키지 설치](#ch28)
+- **비동기 작업과 패키지** · [25 · 제너레이터와 비동기 작업](#ch25) · [26 · 스레드와 프로세스](#ch26) · [27 · 타입 표시와 데이터 클래스](#ch27) · [28 · 모듈과 패키지 설치](#ch28)
 - **실전과 개발 도구** · [29 · SQLite와 실제 API 만들기](#ch29) · [30 · CLI, 데이터 분석, 머신러닝, GUI](#ch30) · [31 · 테스트, 서식, 디버깅](#ch31) · [32 · 브라우저에서 바로 실행하기](#ch32) · [33 · 오류 메시지 해결하기](#ch33) · [34 · 호환 범위와 소스 코드](#ch34)
 
 <a id="quick"></a>
 
-## 파이썬에서 카이만으로
+## 카이만 문법 한눈에 보기
 
-이 문서는 파이썬만 아는 사람도 카이만 2.2로 코드를 읽고 쓸 수 있게 만든 실습서예요. 표에서 익숙한 표현을 찾은 뒤 원하는 장으로 넘어가세요. **VS Code에서 ⌘⇧V**를 누르면 마크다운 미리보기가 열려요. [첫 프로그램](examples/first.cai) · [합격 판정](examples/score.cai) · [AI 문법표](AI.md)
+자주 쓰는 문법을 예제와 함께 정리했어요. 직접 실행하려면 [첫 프로그램](examples/first.cai)을 열고 숫자를 하나 바꿔 보세요. **VS Code에서 ⌘⇧V**를 누르면 마크다운 미리보기가 열려요.
 
-| 하고 싶은 일 | Python | Caiman 2.2 |
-|---|---|---|
-| 값 저장과 출력 | `x = 10`, `print("hi")` | `x = 10`, `print("hi")` |
-| 참과 값 없음 | `True, False, None` | `true, false, null` |
-| 논리식 | `a and not b` | `a && !b` |
-| 값이 없을 때만 대체 | `x if x is not None else 10` | `x ?? 10` |
-| 짧은 조건식 | `"Y" if ok else "N"` | `ok ? "Y" : "N"` |
-| 한 줄 함수 | `def add(a,b): return a+b` | `add(a,b) = a+b` |
-| 여러 줄 함수 | `def show(x):` | `show(x):` |
-| 조건 하나 | `if ok:` | `when ok:` |
-| 여러 조건에서 값 고르기 | `if / elif / else` 각각에서 결과 저장 | `result = pick score:` 아래에 `>= 80: "합격"`, `else: "불합격"` |
-| 횟수 반복 | `for i in range(5):` | `repeat 5 as i:` |
-| 항목 반복 | `for item in items:` | `each items as item:` |
-| 뒤집힌 정수 범위 | `range(5, 0, -1)` | `5..1` |
-| 거르고 변환 | `[n*n for n in nums if n > 0]` | `each nums as n where n > 0: n*n` |
-| 조건을 만족할 때까지 | `while not done:` | `repeat until done:` |
-| 사전의 선택 필드 | `user.get("name")` | `user.name` 또는 `user["name"]` |
-| 몫, 주석 | `a // b`, `# 메모` | `floorDiv(a, b)`, `// 메모` |
-| 오류 | `raise ValueError("x")` | `throw ValueError("x")` |
-| 예외 잡기 | `except ValueError as e:` | `catch (ValueError as e):` |
-| 초기화, 현재 인스턴스 | `def __init__(self, x):`, `self.x` | `init(x):`, `this.x` |
-| 비동기 함수 | `async def load():` | `async load():` |
-| 표준 라이브러리 | `import sqlite3` | `import sqlite3` |
-| 내장 함수에 직접 접근 | `type(x)` | `py.type(x)`. 카이만의 `type(x)`는 이름 문자열을 돌려줘요. |
+[합격 판정](examples/score.cai) · [AI 문법표](AI.ko.md)
 
-**처음 옮길 때 조심할 부분**은 `//`, 범위, 반복 변수, 없는 키예요. `//` 뒤는 주석이고 `1..5`는 5를 포함해요. `each`와 `repeat`는 반복이 끝나면 같은 이름의 이전 값을 복원해요. 일반 객체에 없는 키를 읽으면 `null`이에요. `x ?? 10`은 0과 빈 문자열을 그대로 두고 `null`만 바꿔요.
+| 하고 싶은 일 | Caiman 2.2 |
+|---|---|
+| 값 저장과 출력 | `x = 10`, `print("hi")` |
+| 참과 값 없음 | `true, false, null` |
+| 논리식 | `a && !b` |
+| 값이 없을 때만 대체 | `x ?? 10` |
+| 짧은 조건식 | `ok ? "Y" : "N"` |
+| 한 줄 함수 | `add(a,b) = a+b` |
+| 여러 줄 함수 | `show(x):` |
+| 조건 하나 | `when ok:` |
+| 여러 조건에서 값 고르기 | `result = pick score:` 아래에 `>= 80: "합격"`, `else: "불합격"` |
+| 횟수 반복 | `repeat 5 as i:` |
+| 항목 반복 | `each items as item:` |
+| 뒤집힌 정수 범위 | `5..1` |
+| 거르고 변환 | `each nums as n where n > 0: n*n` |
+| 조건을 만족할 때까지 | `repeat until done:` |
+| 사전의 선택 필드 | `user.name` 또는 `user["name"]` |
+| 몫, 주석 | `floorDiv(a, b)`, `// 메모` |
+| 오류 | `throw ValueError("x")` |
+| 예외 잡기 | `catch (ValueError as e):` |
+| 초기화, 현재 인스턴스 | `init(x):`, `this.x` |
+| 비동기 함수 | `async load():` |
+| 표준 라이브러리 | `import sqlite3` |
+| 내장 함수에 직접 접근 | `py.type(x)`. 카이만의 `type(x)`는 이름 문자열을 돌려줘요. |
+
+`//` 뒤는 주석이고 `1..5`는 5를 포함해요. `each`와 `repeat`는 반복이 끝나면 같은 이름의 이전 값을 복원해요. 일반 객체에 없는 키를 읽으면 `null`이에요. `x ?? 10`은 0과 빈 문자열을 그대로 두고 `null`만 바꿔요.
 
 <a id="ch01"></a>
 
 ## 01 · VS Code에서 시작하기
 
-GitHub에서 소스를 받았다면 저장소 최상위 폴더에서 `python3 scripts/build.py`를 한 번 실행하세요. [Mac 배포본](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-Mac.zip)에는 실행기가 이미 들어 있어요.
+GitHub에서 소스를 받았다면 저장소 최상위 폴더에서 `python3 scripts/build.py`를 한 번 실행하세요. [Mac 배포본](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-Mac-r2.zip)에는 실행기가 이미 들어 있어요.
 
-Mac에서는 압축을 푼 `Caiman-2.2` 폴더를 VS Code로 여세요. 이미 확장이 있다면 바로 [첫 예제](examples/first.cai)를 열어도 돼요. 새로 설치할 때는 **확장** 창의 점 세 개 메뉴에서 **VSIX에서 설치**를 선택하고 [Caiman-2.2.0.vsix](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0.vsix)를 지정하세요. 확장에 카이만 실행기가 들어 있어요. 로컬 실행에는 Python 3.11 이상이 필요해요. 설치 없이 맛보려면 [브라우저 편집기](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman.html)를 열면 돼요.
+Mac에서는 압축을 푼 `Caiman-2.2` 폴더를 VS Code로 여세요. 이미 확장이 있다면 바로 [첫 예제](examples/first.cai)를 열어도 돼요. 새로 설치할 때는 **확장** 창의 점 세 개 메뉴에서 **VSIX에서 설치**를 선택하고 [VSIX 파일](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-r2.vsix)를 지정하세요. 확장에 카이만 실행기가 들어 있어요. 로컬 실행에는 Python 3.11 이상이 필요해요. 설치 없이 맛보려면 [브라우저 편집기](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman.html)를 열면 돼요.
 
 1. 왼쪽 탐색기에서 `examples/first.cai`를 열고 코드 안을 클릭하세요. 오른쪽 아래 언어 표시가 **Caiman**인지 확인하세요.
 2. 오른쪽 위 **▶** 또는 Mac의 **⌘⌥R**을 누르세요. 편집 내용이 저장되고 아래쪽에 전용 터미널이 열려요.
@@ -996,7 +998,7 @@ print(a.total(), isinstance(a, Price))  // 4500 true
 | 호출과 덧셈 | `__call__`, `__add__` |
 | `with` 진입과 종료 | `__enter__`, `__exit__(kind, error, trace)` |
 
-이름은 Python에서 사용하는 특수 메서드와 같아요. 자주 쓰는 생성자 이름 `init`은 `__init__`으로 연결돼요. 여러 상품을 담아 할인받는 [cart.cai](examples/cart.cai)도 실행해 보세요.
+생성자 이름 `init`은 `__init__`으로 연결돼요. 여러 상품을 담아 할인받는 [cart.cai](examples/cart.cai)도 실행해 보세요.
 
 <a id="ch21"></a>
 
@@ -1163,7 +1165,7 @@ print(floorDiv(7, 2), divmod(7, 2))
 | `(n := len(a))` | 값을 저장하고 그 값을 식에서 사용 |
 | `조건 ? a : b` | 조건이 참이면 a, 거짓이면 b만 계산 |
 
-`//`는 줄 주석이에요. 내림 나눗셈은 `floorDiv(a, b)`로 써요. 정수 `-7 % 3`은 기존 카이만 규칙에 따라 -1이에요. Python의 나머지 계산이 필요하다면 `divmod(-7, 3)[1]`을 쓰면 2가 나와요.
+`//`는 줄 주석이에요. 내림 나눗셈은 `floorDiv(a, b)`로 써요. 정수 `-7 % 3`은 기존 카이만 규칙에 따라 -1이에요. 내림 나눗셈의 나머지를 구하려면 `divmod(-7, 3)[1]`을 쓰세요. 결과는 2예요.
 
 ### 값을 끼워 넣는 f 문자열
 
@@ -1396,7 +1398,7 @@ print(first(["하나", "둘"]), Box[int](7).value)
 
 <a id="ch28"></a>
 
-## 28 · Python 모듈과 패키지 설치
+## 28 · 모듈과 패키지 설치
 
 ### 설치 없이 가져오기
 
@@ -1698,7 +1700,7 @@ VS Code에서 파일을 열고 ⌘⇧P → **Caiman: 중괄호를 들여쓰기�
 
 로컬에서는 카이만이 문법을 읽어 CPython이 실행할 수 있는 구문 트리를 만들어요. CPython 3.11 이상이 필요해요.
 
-### Python 코드를 옮길 때
+### 문법과 모듈 호환성
 
 | 하고 싶은 일 | 카이만에서 쓰는 방법 |
 |---|---|
@@ -1712,7 +1714,7 @@ VS Code에서 파일을 열고 ⌘⇧P → **Caiman: 중괄호를 들여쓰기�
 | Python 내장 이름 | `py.type`, `py.print`처럼 내장 모듈로 접근 가능 |
 | 기존 Python 코드 재사용 | `.py`로 유지한 뒤 `import 이름`으로 불러오기 |
 
-정수 나머지, 출력 표기, 일부 비교와 객체 접근은 카이만 규칙을 따라요. Python 소스를 그대로 `.cai`에 붙여 넣으면 함수 선언과 조건식 등의 문법이 달라 오류가 나요. 앱이나 패키지가 Python 원본 코드를 직접 분석하거나 특정 인터프리터 버전, 운영체제, 외부 라이브러리에 의존하면 별도 설정이나 Python 파일이 필요할 수 있어요. Python의 모든 버전과 모든 외부 패키지의 완전한 호환을 보장하지 않아요.
+외부 패키지의 호환성은 인터프리터 버전과 운영체제에 따라 달라요. Python 소스 코드를 직접 분석하는 개발 도구를 쓸 때는 별도의 `.py` 파일이나 추가 설정이 필요할 수 있어요.
 
 ### 실행 환경의 한도
 
@@ -1721,7 +1723,8 @@ VS Code에서 파일을 열고 ⌘⇧P → **Caiman: 중괄호를 들여쓰기�
 | 소스 파일 | UTF-8, 한 파일 4 MiB, 토큰 40만 개, 괄호 중첩 최대 170단계 |
 | 정적 카이만 모듈 | 메인 포함 256개, 합계 최대 33,554,432자. 지나치게 깊은 구문은 더 일찍 제한될 수 있어요. |
 | 내장 HTTP | 기본 127.0.0.1, 요청 본문 최대 1 MiB, 동시 연결 32개, 사용 중이면 503. 내장 클라이언트 응답 본문 최대 16 MiB |
-| 브라우저 | 출력 256 KiB, 실행 중 추적 이벤트와 대기 시간에 제한이 있어요. 장시간 작업은 터미널에서 실행하세요. |
+| 웹 실행기 | 코드와 출력 각각 64 KiB, 실행 시간 8.5초. HTTP 요청은 모의로 처리해요. |
+| 오프라인 편집기 | 출력 256 KiB, 실행 중 추적 이벤트와 대기 시간에 제한이 있어요. 장시간 작업은 터미널에서 실행하세요. |
 | 운영체제 | 이 배포본과 확장은 macOS에서 검증했어요. 다른 환경에서는 Python으로 `caiman.pyz`를 실행할 수 있어요. |
 
 ### 소스 찾아보기

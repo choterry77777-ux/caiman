@@ -1,52 +1,25 @@
-# Caiman 2.2 for Python programmers
+# Caiman 2.2 Guide
 
-[Korean guide](GUIDE.ko.md) · [First program](examples/first.cai) · [Score example](examples/score.cai) · [Offline editor](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman.html) · [VS Code extension](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0.vsix)
+Learn to write Caiman programs, from a short script to a command-line tool or an HTTP service. Start with the example below, then change a number and run it again.
 
-If you cloned the repository, run `python3 scripts/build.py` once from its root. The [macOS bundle](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-Mac.zip) already contains the executables.
-
-Write UTF-8 source in a `.cai` file. Open the distribution folder in VS Code, install the included VSIX, and use **⌘⌥R** to run the active file. To preview this guide on macOS, press **⌘⇧V**. From a terminal in the distribution folder, run `./caiman examples/score.cai`. Native execution needs Python 3.11 or later. Python 3.14 covers all examples in this guide.
+[Korean guide](GUIDE.ko.md) · [First program](examples/first.cai) · [Score example](examples/score.cai) · [Offline editor](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman.html) · [VS Code extension](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-r2.vsix)
 
 <a id="contents"></a>
 
 ## Contents
 
-[Quick translation from Python](#quick) · [Syntax index and eight advanced exercises](#appendix)
+[Caiman at a glance](#quick) · [Syntax index and eight advanced exercises](#appendix)
 
 - **Getting started and control flow** · [01 · First run, VS Code and AI suggestions](#ch01) · [02 · Output, quotes and blocks](#ch02) · [03 · Names, values and assignment](#ch03) · [04 · Input and conversion](#ch04) · [05 · Operators and evaluation](#ch05) · [06 · Choosing values and actions](#ch06) · [07 · Counting, traversing and collecting](#ch07)
 - **Values and functions** · [08 · Working with text](#ch08) · [09 · Arrays](#ch09) · [10 · Objects, dictionaries and sharing](#ch10) · [11 · Functions, returns and scope](#ch11) · [12 · Math and rounding](#ch12) · [13 · Handling errors](#ch13)
 - **Modules, CLI and HTTP** · [14 · Local modules](#ch14) · [15 · UTF-8 files and JSON](#ch15) · [16 · Terminal and interactive mode](#ch16) · [17 · Command-line programs](#ch17) · [18 · A small HTTP backend](#ch18) · [19 · HTTP clients](#ch19)
 - **Classes and advanced expressions** · [20 · Classes and inheritance](#ch20) · [21 · Parameters, closures and decorators](#ch21) · [22 · Tuples, sets, slices and comprehensions](#ch22) · [23 · Numeric values and strings](#ch23) · [24 · Exceptions, resource management and patterns](#ch24)
-- **Concurrency and Python integration** · [25 · Generators and asynchronous work](#ch25) · [26 · Threads and processes](#ch26) · [27 · Annotations, data classes and generics](#ch27) · [28 · Python modules, packages and environments](#ch28)
+- **Concurrency and packages** · [25 · Generators and asynchronous work](#ch25) · [26 · Threads and processes](#ch26) · [27 · Annotations, data classes and generics](#ch27) · [28 · Modules, packages and environments](#ch28)
 - **Projects and tooling** · [29 · SQLite and API projects](#ch29) · [30 · CLI, data analysis, machine learning and desktop apps](#ch30) · [31 · Tests, formatting and debugging](#ch31) · [32 · Offline browser editor](#ch32) · [33 · Diagnosis and common mistakes](#ch33) · [34 · Compatibility, limits and source map](#ch34)
 
 <a id="quick"></a>
 
-## Quick translation from Python
-
-| Intent | Python | Caiman 2.2 |
-|---|---|---|
-| Assign and print | `x = 10`, `print("hi")` | `x = 10`, `print("hi")` |
-| Truth and absence | `True, False, None` | `true, false, null` |
-| Logic | `a and not b` | `a && !b` |
-| Replace only a missing value | `x if x is not None else 10` | `x ?? 10` |
-| Conditional value | `"Y" if ok else "N"` | `ok ? "Y" : "N"` |
-| Equation | `def add(a,b): return a+b` | `add(a,b) = a+b` |
-| Function body | `def show(x):` | `show(x):` |
-| Guard | `if ok:` | `when ok:` |
-| Choose a value | `if / elif / else` with assignments | `result = pick score:` followed by indented alternatives |
-| Count | `for i in range(5):` | `repeat 5 as i:` |
-| Traverse | `for item in items:` | `each items as item:` |
-| Descending range | `range(5, 0, -1)` | `5..1` |
-| Filter and map | `[n*n for n in nums if n > 0]` | `each nums as n where n > 0: n*n` |
-| Wait for a condition | `while not done:` | `repeat until done:` |
-| Optional field | `user.get("name")` | `user.name` or `user["name"]` |
-| Floor division | `a // b` | `floorDiv(a, b)` |
-| Throw an exception | `raise ValueError("x")` | `throw ValueError("x")` |
-| Catch an exception | `except ValueError as e:` | `catch (ValueError as e):` |
-| Constructor and receiver | `def __init__(self, x):`, `self.x` | `init(x):`, `this.x` |
-| Async function | `async def load():` | `async load():` |
-| Libraries | `import sqlite3` | `import sqlite3` |
-| Native Python type | `type(x)` | `py.type(x)`. Caiman's `type(x)` returns a string. |
+## Caiman at a glance
 
 ~~~caiman
 add(a, b) = a + b
@@ -62,9 +35,38 @@ repeat 5 as i:
 
 Expect `Pass` followed by 0, 1, 2, 3 and 4 on separate lines. Replace 60 with 50 to exercise the other branch. A block begins with a colon and an indented line. Use four spaces per level. A dedent ends the block. Two slashes begin a comment. Both single and double quotes delimit strings.
 
+| Intent | Caiman 2.2 |
+|---|---|
+| Assign and print | `x = 10`, `print("hi")` |
+| Truth and absence | `true, false, null` |
+| Logic | `a && !b` |
+| Replace only a missing value | `x ?? 10` |
+| Conditional value | `ok ? "Y" : "N"` |
+| One-line function | `add(a,b) = a+b` |
+| Function body | `show(x):` |
+| Run a block if a condition holds | `when ok:` |
+| Choose a value | `result = pick score:` followed by indented alternatives |
+| Count | `repeat 5 as i:` |
+| Traverse | `each items as item:` |
+| Descending range | `5..1` |
+| Filter and map | `each nums as n where n > 0: n*n` |
+| Wait for a condition | `repeat until done:` |
+| Optional field | `user.name` or `user["name"]` |
+| Floor division | `floorDiv(a, b)` |
+| Throw an exception | `throw ValueError("x")` |
+| Catch an exception | `catch (ValueError as e):` |
+| Constructor and receiver | `init(x):`, `this.x` |
+| Async function | `async load():` |
+| Libraries | `import sqlite3` |
+| Inspect a value | `type(x)` returns a name, `py.type(x)` returns the underlying class. |
+
 <a id="ch01"></a>
 
 ## 01 · First run, VS Code and AI suggestions
+
+If you cloned the repository, run `python3 scripts/build.py` once from its root. The [macOS bundle](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-Mac-r2.zip) already contains the executables.
+
+Write UTF-8 source in a `.cai` file. Open the distribution folder in VS Code, install the included VSIX, and use **⌘⌥R** to run the active file. To preview this guide on macOS, press **⌘⇧V**. From a terminal in the distribution folder, run `./caiman examples/score.cai`. Native execution needs Python 3.11 or later. Python 3.14 covers all examples in this guide.
 
 Save each Caiman block as its own file unless the instructions connect two examples. Use a practice folder for exercises that create files. The command examples assume that you are in the extracted distribution directory. You can also copy the single `caiman` executable into your own project.
 
@@ -171,7 +173,7 @@ Assignment evaluates the right side once. Changing `qty` does not recompute `amo
 | array | `[1,2]` | A mutable list, zero-based |
 | object | `{qty: 2}` | Dictionary with convenient field access |
 | range | `5..1` | Inclusive, reversible integer span with constant storage |
-| tuple, set, bytes | `(1,)`, `{1,2}`, `b"ok"` | Native Python values |
+| tuple, set, bytes | `(1,)`, `{1,2}`, `b"ok"` | Tuple, set and byte string |
 | function, class, module | `number`, a class, `import re` | First-class objects |
 
 Identifiers are case-sensitive and may use Unicode letters and underscores. Digits can follow the first character. Avoid the internal prefix `_c_`. The runner provides `args` and `req`. Bind ordinary variables under different names.
@@ -193,7 +195,7 @@ For example, enter `Kai` and then `3`. The total is 7500. `input(prompt)` return
 | Expression | Effect |
 |---|---|
 | `number("2.5")` | Parse a finite decimal or floating-point number |
-| `int("12")`, `float("2.0")` | Use Python conversion rules |
+| `int("12")`, `float("2.0")` | Convert text to an integer or a floating-point number |
 | `string(value)` | Format a value with Caiman's null, boolean and container spelling |
 | `type(value)` | Return the Caiman type name |
 | `py.type(value)` | Return the native Python class |
@@ -233,7 +235,7 @@ print("★" * 3)       // ★★★
 
 High to low precedence runs from calls, attributes and indexing through `await`, power, unary operators, multiplication, addition, `..`, shifts, bitwise and/xor/or, comparisons, logical and/or, null coalescing, conditional choice and assignment expressions. Power associates right. `2 ** 3 ** 2` is 512 and `-2 ** 2` is -4. Use `!(x in items)` when negating a comparison.
 
-String addition requires compatible values. Use `"Total " + string(n)` or a formatted string. With negative numbers the sign of Caiman's numeric remainder follows the dividend. `-7 % 3` is -1. Use `divmod(-7, 3)` for Python's quotient and remainder pair.
+String addition requires compatible values. Use `"Total " + string(n)` or a formatted string. With negative numbers the sign of Caiman's numeric remainder follows the dividend. `-7 % 3` is -1. For the floor quotient and its remainder, `divmod(-7, 3)` returns `(-3, 2)`.
 
 <a id="ch06"></a>
 
@@ -400,7 +402,7 @@ print(r.toArray())     // [5, 4, 3, 2]
 print((1..10).toArray().sum())  // 55
 ~~~
 
-Both ends of a span are included. `2..2` contains one item. `0..-1` contains two, so use `repeat items.length as i:` or `each items as item:` if an array might be empty. For a different step, use `each range(1, 10, 2) as n:`. Python range excludes the endpoint.
+Both ends of a span are included. `2..2` contains one item. `0..-1` contains two, so use `repeat items.length as i:` or `each items as item:` if an array might be empty. For a different step, use `each range(1, 10, 2) as n:`. The stop value in `range` is exclusive.
 
 <a id="ch08"></a>
 
@@ -416,19 +418,19 @@ print("Caiman"[-1])           // n
 
 Strings are immutable. Transformations return new strings. Index zero is the first character and -1 is the last. Indices count Unicode code points. A displayed character made of multiple code points can span multiple positions.
 
-| Caiman call | Purpose | Familiar Python expression |
-|---|---|---|
-| `s.length` | Count characters | `len(s)` |
-| `s.trim()` | Strip outer whitespace | `s.strip()` |
-| `s.toUpperCase()`, `s.toLowerCase()` | Change case | `s.upper()`, `s.lower()` |
-| `s.startsWith(prefix)`, `s.endsWith(suffix)` | Test an edge | `s.startswith(prefix)`, `s.endswith(suffix)` |
-| `s.includes(piece)` | Search for text | `piece in s` |
-| `s.slice(1,4)` | Copy positions 1 through 3 | `s[1:4]` |
-| `s.words()`, `s.lines()` | Split on whitespace or line boundaries | `s.split()`, `s.splitlines()` |
-| `s.split(",")` | Split at a delimiter | `s.split(",")` |
-| `s.split("")` | List of characters | `list(s)` |
-| `s.replace(old, new)` | Replace matches | Same method |
-| `parts.join(", ")` | Join strings | `", ".join(parts)` |
+| Caiman call | Purpose |
+|---|---|
+| `s.length` | Count characters |
+| `s.trim()` | Strip outer whitespace |
+| `s.toUpperCase()`, `s.toLowerCase()` | Change case |
+| `s.startsWith(prefix)`, `s.endsWith(suffix)` | Test an edge |
+| `s.includes(piece)` | Search for text |
+| `s.slice(1,4)` | Copy positions 1 through 3 |
+| `s.words()`, `s.lines()` | Split on whitespace or line boundaries |
+| `s.split(",")` | Split at a delimiter |
+| `s.split("")` | List of characters |
+| `s.replace(old, new)` | Replace matches |
+| `parts.join(", ")` | Join strings |
 
 Use `parts.map(string).join(", ")` to join numbers. The format-string section covers alignment, thousands separators, bytes and raw strings.
 
@@ -875,7 +877,7 @@ a = MemberPrice(5000)
 print(a.total(), isinstance(a, Price))  // 4500 true
 ~~~
 
-`extends` introduces a base class. An overriding method can call the parent implementation with `super().total()`. For a parent constructor, use `super().init(...)`. The comparison prints `4500 true`. Multiple bases use `class Both extends Left, Right:`. Parenthesized Python-style base lists and class keywords are also available.
+`extends` introduces a base class. An overriding method can call the parent implementation with `super().total()`. For a parent constructor, use `super().init(...)`. The comparison prints `4500 true`. Multiple bases use `class Both extends Left, Right:`. Parenthesized base lists and class keywords are also available.
 
 | Member | Declaration |
 |---|---|
@@ -1243,7 +1245,7 @@ These type aliases and generic declarations require Python 3.12 or later. Use `T
 
 <a id="ch28"></a>
 
-## 28 · Python modules, packages and environments
+## 28 · Modules, packages and environments
 
 ### Use Python from Caiman
 
@@ -1507,7 +1509,8 @@ The VS Code command **`caiman.indentBlocks`** converts structural braces. Inspec
 | Local import graph | Up to 256 units including the main program and 32 Mi characters of source |
 | Native server | Defaults to 127.0.0.1. Request bodies up to 1 MiB and up to 32 simultaneous connections. |
 | HTTP client | Response body up to 16 MiB |
-| Browser | Output bounded at 256 KiB and execution limited |
+| Web playground | 64 KiB each for source and output, 8.5 seconds of active execution. HTTP requests are simulated. |
+| Offline editor | Output bounded at 256 KiB and execution limited |
 | Interpreter | Python 3.11+, generic syntax 3.12+, type defaults 3.13+, t-strings 3.14+ |
 
 ### Implementation map

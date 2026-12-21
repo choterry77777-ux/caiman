@@ -12,6 +12,7 @@ src = re.sub(r'<a id="ch\d+"></a>', '', src)
 src = re.sub(r'\]\(#ch(\d+)\)', r'](#s\1)', src)
 # The standalone guide ships beside the VSIX and offline playground.
 src = re.sub(r"\]\(https://github\.com/choterry77777-ux/caiman/releases/download/[^/]+/", "](", src)
+src = src.replace("](Caiman-2.2.0-r2.vsix)", "](Caiman-2.2.0.vsix)")
 src = src.replace("](GUIDE.ko.md#ch11)", "](#s11)")
 md = MarkdownIt("commonmark", {"html": False}).enable("table")
 esc = html.escape
