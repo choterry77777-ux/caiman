@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; style-src 'unsafe-inline'; img-src data:; worker-src blob: data:; connect-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f4f6">
+<title>카이만 · Caiman</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<noscript>실행기를 쓰려면 Caiman.html 파일을 JavaScript와 WebAssembly를 지원하는 브라우저에서 열어 주세요.</noscript>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M2 19V5a1 1 0 0 1 1-1h6l3 3h7q1 0 1 1v2M2 19l3-9h17l-3 10H3z"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M3 16v4h18v-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 18a2 2 0 0 1 2-2h14M8 7h6m-6 4h4"/></symbol>
+  <symbol id="run" viewBox="0 0 24 24"><path d="M6 4 Q6 2 8 3 L21 11 Q23 12 21 13 L8 21 Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" height="14" width="14" rx="2" fill="currentColor"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
+  <symbol id="clear" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zm10-10 4 4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 52 44" width="46" height="40" aria-hidden="true">
+        <path fill="#092c31" d="M0 19 12 4h15l6 7h16l3 5-5 8H22l9 9h14l-6 7H18Z"/>
+        <path fill="#09ae8b" d="m0 19 9-3 9 10L30 40H18Zm22 5h20l-4 6h-9Z"/>
+        <path fill="#adffe0" d="M14 9h10v5h-5Z"/>
+      </svg>
+      <h1>Caiman</h1>
+    </div>
+    <span class="divider"></span>
+    <div class="picker">
+      <button id="examples" aria-expanded="false" aria-controls="choices"><svg><use href="#book"/></svg>예제<svg class="small"><use href="#down"/></svg></button>
+      <div id="choices" hidden>
+        <button data-file="first.cai">배송비 계산 <small>첫 예제</small></button>
+        <button data-file="score.cai">합격 판정 <small>pick · repeat</small></button>
+        <button data-file="grades.cai">성적표 <small>each · where</small></button>
+        <button data-file="receipt.cai">변수와 함수 <small>수식</small></button>
+        <button data-file="filter.cai">선택과 합산 <small>each · sum</small></button>
+        <button data-file="hello.cai">이름 묻기 <small>input · pick</small></button>
+        <button data-file="stars.cai">별 계단 <small>1..5</small></button>
+        <button data-file="discount.cai">할인 계산 <small>수식 함수</small></button>
+        <button data-file="cart.cai">회원 장바구니 <small>class · 상속</small></button>
+        <button data-file="collections.cai">주문 분류 <small>컴프리헨션</small></button>
+        <button data-file="functions.cai">함수 조합 <small>클로저 · 데코레이터</small></button>
+        <button data-file="generator.cai">피보나치 <small>yield · 큰 정수</small></button>
+        <button data-file="match.cai">명령 처리 <small>match · case</small></button>
+        <button data-file="async.cai">비동기 처리 <small>async · await</small></button>
+        <button data-file="stdlib.cai">문자열과 날짜 <small>표준 라이브러리</small></button>
+        <button data-file="errors.cai">잘못된 값 처리 <small>with · finally</small></button>
+        <button data-file="sqlite.cai">상품 저장소 <small>SQLite</small></button>
+        <button data-file="words.cai">단어 수 세기 <small>CLI · 표준 입력</small></button>
+        <button data-file="report.cai">주문 보고서 <small>CLI · JSON</small></button>
+        <button data-file="echo.cai">첫 API <small>GET · POST</small></button>
+        <button data-file="api.cai">주문 API <small>HTTP · JSON</small></button>
+      </div>
+    </div>
+    <button id="guide"><svg><use href="#note"/></svg>문법</button>
+    <span class="spacer"></span>
+    <button id="openFile" aria-label="열기" title="파일 열기"><svg><use href="#open"/></svg><span>열기</span></button>
+    <input type="file" id="upload" accept=".cai,.txt,text/plain" hidden>
+    <button id="saveFile" aria-label="저장" title="현재 코드를 .cai 파일로 다운로드"><svg><use href="#save"/></svg><span>저장</span></button>
+    <button id="play" class="primary"><svg><use href="#run"/></svg><span>실행</span><kbd>⌘ ↵</kbd></button>
+  </header>
+
+  <main>
+    <section class="panel source" aria-label="코드">
+      <div class="bar">
+        <button id="rename" title="파일 이름 바꾸기"><svg><use href="#file"/></svg><span id="filename"></span><i id="dirty" hidden></i><svg class="small"><use href="#edit"/></svg></button>
+        <span class="spacer"></span>
+        <button id="newFile"><svg><use href="#plus"/></svg>새 파일</button>
+      </div>
+      <div class="editor">
+        <div id="rail" aria-hidden="true"><pre id="numbers"></pre></div>
+        <div class="page">
+          <div id="cursorLine"></div>
+          <pre id="paint" aria-hidden="true"></pre>
+          <textarea id="code" wrap="off" aria-label="카이만 코드 편집기" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder='print("안녕")'></textarea>
+        </div>
+      </div>
+      <div class="foot">
+        <span id="position">1줄 1칸</span><span class="spacer"></span>
+        <button id="smaller" title="글자 작게" aria-label="글자 작게"><svg><use href="#minus"/></svg></button>
+        <span id="size">17px</span>
+        <button id="larger" title="글자 크게" aria-label="글자 크게"><svg><use href="#plus"/></svg></button>
+      </div>
+    </section>
+    <section class="panel result" aria-label="실행 결과">
+      <div class="bar">
+        <h2><svg><use href="#terminal"/></svg>실행 결과</h2><span class="spacer"></span>
+        <button id="copyResult" title="결과 복사" aria-label="결과 복사"><svg><use href="#copy"/></svg></button>
+        <button id="clearResult" title="결과 지우기" aria-label="결과 지우기"><svg><use href="#clear"/></svg></button>
+      </div>
+      <div class="console">
+        <div class="grid-pattern" aria-hidden="true"></div>
+        <div id="screen" tabindex="0" aria-label="콘솔">
+          <pre id="out"></pre>
+          <pre id="problem" hidden></pre>
+          <button id="jump" hidden></button>
+          <form id="entry" hidden>
+            <input id="answer" type="text" autocomplete="off" aria-label="프로그램에 입력할 값" placeholder="값을 입력하고 Enter">
+            <button type="submit">입력 ↵</button>
+          </form>
+        </div>
+      </div>
+      <details id="inputs">
+        <summary><span id="inputTitle">CLI 입력</span><small id="inputHint">인자와 표준 입력</small><svg><use href="#down"/></svg></summary>
+        <div class="inputBody">
+          <div id="httpFields" hidden>
+            <div class="endpoint">
+              <select id="method" aria-label="HTTP 메서드"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select>
+              <input id="target" aria-label="요청 경로" spellcheck="false" value="/">
+            </div>
+            <label id="bodyField">요청 본문 · JSON<textarea id="payload" rows="4" spellcheck="false"></textarea></label>
+            <p>이 페이지 안에서 요청 한 건을 처리해요. 포트는 터미널에서 열 수 있어요.</p>
+          </div>
+          <div id="cliFields">
+            <label>명령줄 인자 · args<input id="arguments" placeholder='예) orders.json --pretty' spellcheck="false"></label>
+            <label>표준 입력 · stdin<textarea id="stdin" rows="3" placeholder="stdin()으로 읽을 내용을 입력하세요." spellcheck="false"></textarea></label>
+          </div>
+        </div>
+      </details>
+      <div class="foot">
+        <span id="status" role="status" data-state="idle">실행 대기</span>
+        <span class="spacer"></span><span class="version">Caiman @@VERSION@@</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="help" aria-labelledby="guideTitle">
+  <div class="bar"><h2 id="guideTitle">카이만 문법</h2><span class="spacer"></span><button id="dismiss" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+  <div class="notes">
+    <h3>변수와 출력</h3>
+    <pre>print("안녕")
+print('카이만')
+price = 2500
+qty = 2
+total = price * qty
+print("합계", total) // 합계 5000</pre>
+    <p>변수에 값을 넣을 때는 <code>=</code>, 같은지 비교할 때는 <code>==</code>를 써요. 문자열은 큰따옴표 또는 작은따옴표로 감싸요. 줄바꿈이나 세미콜론으로 문장을 구분해요.</p>
+    <h3>함수와 선택</h3>
+    <pre>add(a, b) = a + b
+
+score = add(60, 25)
+result = pick score:
+    &gt;= 80: "합격"
+    else: "불합격"
+print(result)</pre>
+    <p><code>add</code>는 두 수를 받아 더한 값을 돌려줘요. <code>pick</code>은 위에서 처음 맞는 줄을 골라요. 60을 50으로 바꿔 한번 더 실행해 보세요.</p>
+    <p>여러 줄을 묶을 때는 줄 끝에 <code>:</code>를 쓰고 Enter를 눌러요. 안쪽은 공백 4칸으로 들여쓰고, 끝날 때는 Shift+Tab으로 돌아와요.</p>
+    <pre>greet(name):
+    when name == "":
+        return "안녕!"
+    return "안녕, " + name + "!"
+
+print(greet("봄"))</pre>
+    <h3>횟수와 목록</h3>
+    <pre>repeat 5 as i:
+    print(i)
+
+each 1..5 as n:
+    print("★" * n)</pre>
+    <p><code>repeat 5 as i</code>는 0부터 4까지 다섯 번 돌아요. 순서가 필요 없으면 <code>repeat 5:</code>만 쓰세요. <code>1..5</code>는 양 끝을 모두 포함해요.</p>
+    <pre>scores = [70, 85, 92]
+passed = each scores as n where n &gt;= 80: n
+print(passed)  // [85, 92]</pre>
+    <p><code>each</code> 다음에는 목록, <code>as</code> 뒤에는 항목 이름을 써요. <code>where</code>로 고른 뒤 콜론 오른쪽의 값을 새 배열에 모아요.</p>
+    <p><code>repeat until 조건:</code>은 조건이 참이 되면 끝나요. <code>continue</code>는 다음 차례로 넘어가고, <code>break</code>는 반복을 끝내요.</p>
+    <h3>클래스와 상속</h3>
+    <pre>class Cart:
+    init():
+        this.items = []
+    total() = this.items.sum()
+
+cart = Cart()
+cart.items.push(2500)
+print(f"합계 {cart.total():,}원")</pre>
+    <p>class를 선언하고 init에서 초기값을 정해요. 상속하려면 <code>class Member extends Cart:</code>로 시작하세요.</p>
+    <h3>라이브러리와 비동기 실행</h3>
+    <pre>import asyncio
+async greet(name):
+    await asyncio.sleep(0.1)
+    return f"안녕, {name}!"
+print(await greet("카이만"))</pre>
+    <p>2.2의 문법과 브라우저용 표준 라이브러리를 사용할 수 있어요. 파일 쓰기는 실행 중 메모리에서만 유지돼요. pip 설치, PC 파일, 스레드, GUI 및 네트워크 연결은 VS Code에서 사용하세요.</p>
+    <h3>입력과 명령줄 도구</h3>
+    <pre>name = input("이름? ").trim()
+print("안녕,", name)</pre>
+    <pre>print("실행 인자", args)
+text = stdin()
+print("단어 수", text.words().length)</pre>
+    <p>결과 창에서 CLI 입력을 열고 인자와 표준 입력을 바꿔 보세요. 예제 파일은 <code>fs.read("orders.json")</code>으로 읽을 수 있어요.</p>
+    <h3>객체와 JSON</h3>
+    <pre>data = json.parse('{"qty":2}')
+data.qty += 1
+print(json.stringify(data))</pre>
+    <h3>HTTP 서버</h3>
+    <pre>GET "/hello/:name":
+    return {hello: req.params.name}
+
+listen(8080)</pre>
+    <p>예제에서 <b>첫 API</b>를 골라 요청을 수정하고 실행하세요. 실제 서버는 터미널에서 <code>./caiman 파일.cai</code> 또는 VS Code의 실행 버튼으로 시작해요.</p>
+    <h3>자주 쓰는 표현</h3>
+    <dl>
+      <dt>계산</dt><dd>+ &nbsp; - &nbsp; * &nbsp; / &nbsp; % &nbsp; **</dd>
+      <dt>비교</dt><dd>== &nbsp; != &nbsp; &lt; &nbsp; &gt; &nbsp; &lt;= &nbsp; &gt;=</dd>
+      <dt>논리</dt><dd>&amp;&amp; &nbsp; || &nbsp; ! &nbsp; true &nbsp; false</dd>
+      <dt>기본값</dt><dd>null ?? 42</dd>
+      <dt>문자열</dt><dd>"가,나".split(",").join(" / ")</dd>
+      <dt>숫자 변환</dt><dd>number("12.5")</dd>
+    </dl>
+    <p>실행은 <strong id="shortcut"></strong>, 저장은 <strong id="saveShortcut"></strong>예요. 저장하면 현재 코드가 .cai 파일로 다운로드돼요.</p>
+  </div>
+</dialog>
+<dialog id="naming" aria-labelledby="nameTitle"><form>
+  <h2 id="nameTitle">파일 이름 바꾸기</h2>
+  <label><input id="basename" aria-label="파일 이름" maxlength="64" required><span>.cai</span></label>
+  <div class="actions"><button id="cancelName" type="button">취소</button><button type="submit" class="primary">변경</button></div>
+</form></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="text/plain" id="worker">@@WORKER@@</script>
+<script type="application/json" id="assets">@@ASSETS@@</script>
+<script type="application/json" id="sources">@@SOURCES@@</script>
+<script type="application/json" id="lock">@@LOCK@@</script>
+<script type="application/json" id="samples">@@EXAMPLES@@</script>
+<script>@@APP@@</script>
+<script type="application/json" id="licenses">@@LICENSE@@</script>
+<!-- Caiman is distributed under the MIT License. See CAIMAN.txt in #licenses.
+This file includes Pyodide 314.0.8 (MPL-2.0) and CPython 3.14.2 (PSF).
+Source and distribution notices https://github.com/pyodide/pyodide/tree/314.0.8
+and https://github.com/python/cpython/tree/v3.14.2. See the embedded licenses. -->
+</body>
+</html>

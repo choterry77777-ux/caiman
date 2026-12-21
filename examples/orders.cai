@@ -1,0 +1,20 @@
+// CLI와 HTTP 서버가 함께 사용하는 함수
+summarize(orders):
+    when type(orders) != "array":
+        throw "주문 배열이 필요해요."
+
+    paid = 0
+    total = 0
+    each orders as order:
+        when type(order) != "object":
+            throw "배열의 각 항목은 주문 객체여야 해요."
+        price = order.price
+        qty = order.qty
+        when type(price) != "number" || type(qty) != "number" || type(order.paid) != "bool":
+            throw "price와 qty는 숫자, paid는 true 또는 false여야 해요."
+        when price < 0 || qty < 1 || qty % 1 != 0:
+            throw "가격은 0 이상, 수량은 1 이상의 정수여야 해요."
+        when order.paid:
+            paid++
+            total += price * qty
+    return {orders: orders.length, paid: paid, total: total}

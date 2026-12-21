@@ -1,0 +1,149 @@
+{
+  "name": "Caiman",
+  "scopeName": "source.caiman",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.caiman",
+      "match": "(?://|#).*$"
+    },
+    {
+      "match": "(?i:\\b(?:br|fr|rf|rb|rt|tr|t|f|r|b|u))(?=['\\\"])",
+      "name": "storage.type.string.caiman"
+    },
+    {
+      "name": "string.quoted.triple.caiman",
+      "begin": "(?i:(?:br|fr|rf|rb|rt|tr|t|f|r|b|u)?)\"\"\"",
+      "end": "\"\"\"",
+      "patterns": [
+        {
+          "include": "#escapes"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.triple.caiman",
+      "begin": "(?i:(?:br|fr|rf|rb|rt|tr|t|f|r|b|u)?)'''",
+      "end": "'''",
+      "patterns": [
+        {
+          "include": "#escapes"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.caiman",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "include": "#escapes"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.caiman",
+      "begin": "'",
+      "end": "'|$",
+      "patterns": [
+        {
+          "include": "#escapes"
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric.caiman",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:0[xX][a-fA-F0-9_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*(?:\\.[0-9_]+)?(?:[eE][+-]?[0-9_]+)?[jJ]?)"
+    },
+    {
+      "match": "^\\s*@[\\p{L}_][\\p{L}\\p{M}\\p{N}_.]*",
+      "name": "entity.name.function.decorator.caiman"
+    },
+    {
+      "match": "\\b(class|extends)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.caiman"
+        },
+        "2": {
+          "name": "entity.name.type.class.caiman"
+        }
+      }
+    },
+    {
+      "match": "\\b(function)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.caiman"
+        },
+        "2": {
+          "name": "entity.name.function.caiman"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(?:(async)\\s+)?(?!(?:if|while|for|class|function|match|case|catch|with|pick|each|repeat|when|print|return)\\b)([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)(?=\\s*(?:\\[[^\\]\\n]*\\])?\\s*\\([^()\\n]*\\)\\s*(?:=(?!=)|:))",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.async.caiman"
+        },
+        "2": {
+          "name": "entity.name.function.caiman"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.route.caiman",
+      "match": "^\\s*(GET|POST|PATCH|PUT|DELETE|HEAD|OPTIONS)\\b"
+    },
+    {
+      "name": "keyword.control.caiman",
+      "match": "\\b(pick|when|repeat|until|each|where|if|else|while|for|of|break|continue|function|return|import|try|catch|throw|listen|exit|class|extends|lambda|async|await|yield|from|with|as|finally|global|nonlocal|del|match|case|default|in|is|not|pass|assert)\\b"
+    },
+    {
+      "name": "constant.language.caiman",
+      "match": "\\b(true|false|null)\\b"
+    },
+    {
+      "name": "variable.language.caiman",
+      "match": "\\b(req|args|this|self|cls|super|py)\\b"
+    },
+    {
+      "name": "support.type.caiman",
+      "match": "\\b(fs|http|json|math)(?=\\.)"
+    },
+    {
+      "name": "support.function.builtin.caiman",
+      "match": "\\b(print|input|number|string|type|keys|env|stdin|warn|exit|listen|response|int|str|bool|float|list|set|dict|tuple|range|len|sum|sorted|enumerate|zip|map|filter|open|floorDiv|isinstance|repr|next|iter)(?=\\s*\\()"
+    },
+    {
+      "name": "entity.name.function.call.caiman",
+      "match": "[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*(?=\\s*\\()"
+    },
+    {
+      "name": "variable.other.property.caiman",
+      "match": "(?<=\\.)[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*|[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*(?=\\s*:)"
+    },
+    {
+      "name": "keyword.operator.caiman",
+      "match": "\\?\\?=?|\\.\\.|\\|\\||&&|\\+\\+|--|\\*\\*=?|<<=?|>>=?|:=|[!+\\-*/%=<>^~&|?@]=?"
+    },
+    {
+      "name": "punctuation.separator.caiman",
+      "match": "[.:,;]"
+    }
+  ],
+  "repository": {
+    "escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.caiman",
+          "match": "\\\\(?:[ntrvbf0a\\\\'\"]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8})"
+        },
+        {
+          "name": "constant.character.escape.caiman",
+          "match": "\\\\."
+        }
+      ]
+    }
+  }
+}

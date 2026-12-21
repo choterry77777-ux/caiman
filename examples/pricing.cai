@@ -1,0 +1,1 @@
+amount(price, qty = 1, *, discount = 0) = price * qty - discount

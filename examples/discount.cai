@@ -1,0 +1,4 @@
+discount(price, percent) = price * (100 - percent) / 100
+
+price = discount(12000, 25)
+print('할인 가격', price)

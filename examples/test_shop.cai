@@ -1,0 +1,433 @@
+// 문구점의 하루  |  Caiman 2.2  |  주문부터 환불까지 한 파일로 실습하기
+//
+// VS Code에서 이 파일을 열고 ⌘⌥R을 누르면 영수증과 테스트 결과가 나온다.
+// 터미널에서는 프로젝트 루트에서 실행한다. 소스만 받았다면 python3 scripts/build.py를 먼저 실행한다.
+//   ./caiman examples/test_shop.cai          주문 시연 + 한국어 테스트 결과
+//   ./caiman test examples/test_shop.cai     테스트만 실행 (실패한 줄을 찾을 때 유용)
+//   ./caiman examples/test_shop.cai --json   시연 결과를 다른 프로그램에 전달
+//
+// 모든 주문은 실행 중에만 기억한다. 결제나 환불로 실제 돈이 움직이지 않는다.
+// 처음 읽을 때는 1번의 주문을 바꿔 보고, 3번의 place()에 중단점을 찍어 보자.
+//
+// 직접 해 볼 실험
+//   ① demo()의 펜 수량을 2에서 3으로 바꾸면 결제액이 13,680원에서 14,760원이 된다.
+//      테스트마다 별도 가게와 주문을 쓰므로 자동 테스트 결과는 바뀌지 않는다.
+//   ② priceFor()의 무료 배송 조건을 >= 10000에서 > 10000으로 잠시 바꿔 보자.
+//      10,000원 주문이 어떤 테스트에서 걸리는지 확인한 뒤 ⌘Z로 되돌리면 된다.
+
+from copy import deepcopy
+
+// 1. 오늘 들어온 주문 ------------------------------------------------------
+// 첫 손님은 노트 한 권을 담고, 다른 상품을 고른 뒤 노트를 한 권 더 담았다.
+// 두 줄로 들어온 노트가 영수증 한 줄로 합쳐지는지 눈으로 확인해 보자.
+demo():
+    shop = Shop()
+    basket = [
+        {sku: "note", qty: 1},
+        {sku: "pen", qty: 2},
+        {sku: "note", qty: 1},
+        {sku: "case", qty: 1}
+    ]
+    first = shop.place("mobile-01", basket, "gold")
+
+    // 결제 응답이 늦어 손님이 같은 버튼을 또 눌렀다. 같은 요청 번호를 보낸다.
+    retry = shop.place("mobile-01", basket, "gold")
+
+    // 두 번째 손님은 스티커를 샀다가 주문 전체를 취소했다.
+    second = shop.place("web-02", [{sku: "sticker", qty: 3}], "silver")
+    before = shop.report()
+    refunded = shop.refund(second.id)
+
+    return {
+        receipt: first,
+        retryId: retry.id,
+        before: before,
+        refund: refunded,
+        after: shop.report(),
+        stock: shop.stock()
+    }
+
+// 2. 가격 규칙 -----------------------------------------------------------
+// 금액은 원 단위 정수로 계산하고, 화면에 찍을 때만 쉼표와 '원'을 붙인다.
+won(amount) = f"{amount:,}원"
+
+class ShopError extends ValueError:
+    pass
+
+// pick은 처음 일치하는 값을 고른다. 오타가 난 등급은 -1로 구분한다.
+discountRate(level) = pick level:
+    "basic": 0
+    "silver": 5
+    "gold": 10
+    else: -1
+
+priceFor(subtotal, level):
+    rate = discountRate(level)
+    when rate < 0:
+        throw ShopError("알 수 없는 회원 등급")
+
+    // 990원의 5%는 49.5원. 할인액의 소수점만 버리므로 실제 할인은 49원이다.
+    // 카이만에서 //는 주석이므로 정수 몫은 floorDiv로 구한다.
+    discount = floorDiv(subtotal * rate, 100)
+    net = subtotal - discount
+
+    // 무료 배송 기준은 할인 후 상품 금액이다. 정확히 10,000원도 무료다.
+    shipping = pick net:
+        >= 10000: 0
+        else: 3000
+
+    return {subtotal: subtotal, discount: discount, shipping: shipping, total: net + shipping}
+
+// 3. 주문을 처리하는 가게 ------------------------------------------------
+// 상품 코드는 sku, 주문 수량은 qty, 남은 수량은 stock에 담는다.
+// 테스트마다 Shop()을 새로 만들면 이전 테스트가 판 물건이 다음 테스트에 영향을 주지 않는다.
+class Shop:
+    init():
+        this.catalog = {
+            note: {name: "노트", price: 2500, stock: 8},
+            pen: {name: "펜", price: 1200, stock: 12},
+            case: {name: "필통", price: 7800, stock: 2},
+            sticker: {name: "스티커", price: 990, stock: 20}
+        }
+        this.orders = {}
+        this.requests = {}
+        this.nextId = 1
+
+    stock():
+        // 상품 코드와 재고 수량만 뽑아 새 객체를 만든다. [sku]에는 각 상품 코드가 들어간다.
+        // 예를 들어 필통을 두 개 팔았다면 이 객체의 case 값은 0이다.
+        return {[sku]: product.stock for sku, product of this.catalog.items()}
+
+    collect(rows):
+        when type(rows) != "array" || rows.length == 0:
+            throw ShopError("장바구니가 비어 있거나 배열이 아님")
+
+        wanted = {}
+        each rows as row:
+            when type(row) != "object" || type(row.sku) != "string":
+                throw ShopError("상품 코드 누락")
+            when row.sku not in this.catalog:
+                throw ShopError(f"없는 상품 {row.sku}")
+
+            // true나 1.5를 한 개로 받아들이지 않도록 정수 타입까지 검사한다.
+            when py.type(row.qty) is not int || row.qty < 1:
+                throw ShopError("수량은 1 이상의 정수")
+
+            // 처음 담는 상품은 값이 null이다. ??로 0을 넣고 수량을 누적한다.
+            sku = row.sku
+            wanted[sku] = (wanted[sku] ?? 0) + row.qty
+        return wanted
+
+    place(key, rows, level = "basic"):
+        when type(key) != "string" || key.trim() == "":
+            throw ShopError("요청 번호 필요")
+        wanted = this.collect(rows)
+
+        // 같은 요청을 재전송하면 원래 주문을 돌려준다. 남은 재고가 0이어도 마찬가지다.
+        // 요청 번호가 같은데 상품이나 회원 등급이 다르면 실수이므로 거절한다.
+        when key in this.requests:
+            previous = this.orders[this.requests[key]]
+            when previous.wanted != wanted || previous.level != level:
+                throw ShopError("같은 요청 번호로 다른 주문을 보냄")
+            return deepcopy(previous)
+
+        // 먼저 모든 상품을 확인한다. 맨 마지막 상품이 품절이면 첫 상품도 차감하면 안 된다.
+        lines = []
+        each wanted.items() as sku, qty:
+            product = this.catalog[sku]
+            when qty > product.stock:
+                throw ShopError(f"재고 부족 {sku}")
+            lines.push({sku: sku, name: product.name, qty: qty, amount: product.price * qty})
+
+        subtotal = (each lines as line: line.amount).sum()
+        bill = priceFor(subtotal, level)
+        orderId = f"ORD-{this.nextId:03d}"
+        order = {
+            id: orderId, status: "paid", level: level,
+            wanted: wanted, lines: lines, bill: bill
+        }
+
+        // 수량과 가격 검사가 모두 끝난 시점에만 재고와 주문 기록을 바꾼다.
+        each wanted.items() as sku, qty:
+            this.catalog[sku].stock -= qty
+        this.orders[orderId] = order
+        this.requests[key] = orderId
+        this.nextId++
+
+        // 사용자에게 준 영수증을 수정해도 가게가 보관한 원본은 그대로 남아야 한다.
+        return deepcopy(order)
+
+    refund(orderId):
+        when type(orderId) != "string" || orderId not in this.orders:
+            throw ShopError("주문을 찾을 수 없음")
+        order = this.orders[orderId]
+        when order.status == "refunded":
+            throw ShopError("이미 환불한 주문")
+
+        // 지금 가격으로 다시 계산하지 않는다. 결제 당시 배송비까지 그대로 돌려준다.
+        each order.wanted.items() as sku, qty:
+            this.catalog[sku].stock += qty
+        order.status = "refunded"
+        return deepcopy(order)
+
+    report():
+        // where로 결제가 유지된 주문과 환불된 주문의 금액을 따로 모은다.
+        // paid에는 환불 금액이 이미 빠져 있으므로 매출에서 refunds를 또 빼지 않는다.
+        orders = this.orders.values()
+        paid = each orders as order where order.status == "paid": order.bill.total
+        refunds = each orders as order where order.status == "refunded": order.bill.total
+        return {paid: paid.length, refunded: refunds.length, sales: paid.sum(), returned: refunds.sum()}
+
+// 4. 손님이 받은 영수증과 마감 내역 ---------------------------------------
+show(result):
+    order = result.receipt
+    bill = order.bill
+    print(f"문구점 영수증  {order.id}  ·  {order.level}")
+    print("------------------------------------")
+    each order.lines as line:
+        print(f"  {line.name} × {line.qty}개   {won(line.amount)}")
+    print("------------------------------------")
+    print(f"상품 합계  {won(bill.subtotal)}")
+    print(f"회원 할인  -{won(bill.discount)}")
+    print(f"배송비     {won(bill.shipping)}")
+    print(f"최종 결제  {won(bill.total)}")
+    print()
+    print(f"버튼을 다시 누른 결과   {result.retryId} (기존 주문)")
+    print(f"환불 전 매출            {won(result.before.sales)}")
+    print(f"{result.refund.id} 환불          {won(result.refund.bill.total)}")
+    print(f"마감 매출               {won(result.after.sales)}")
+    print("남은 재고", result.stock)
+
+// 5. 테스트에 공통으로 쓰는 도구 -----------------------------------------
+// @scenario("설명")은 바로 아래 함수를 목록에 등록하는 데코레이터다.
+// 원래 함수를 그대로 돌려주므로 ./caiman test 명령도 test_ 함수를 찾을 수 있다.
+scenarios = []
+
+scenario(title):
+    register(fn):
+        scenarios.push({title: title, run: fn})
+        return fn
+    return register
+
+// 오류가 났다는 사실만으로는 부족하다. 거절 직전과 직후의 가게 상태까지 비교한다.
+// deepcopy를 빼면 두 변수가 같은 재고표를 가리켜서 잘못된 차감을 놓칠 수 있다.
+snapshot(shop) = deepcopy([shop.catalog, shop.orders, shop.requests, shop.nextId])
+
+expectRejection(shop, reason, action):
+    before = snapshot(shop)
+    try:
+        action()
+    catch (ShopError as err):
+        assert str(err) == reason, f"예상한 오류는 '{reason}', 실제 오류는 '{err}'"
+        assert snapshot(shop) == before, f"'{reason}' 처리 중 데이터가 바뀜"
+        return
+    // 예외가 한 번도 발생하지 않으면 이 줄까지 내려온다.
+    throw AssertionError(f"거절해야 할 요청을 처리함 — {reason}")
+
+// 6. 가격과 수량 ---------------------------------------------------------
+// assert 뒤의 식이 거짓이면 테스트가 실패한다. 예상값은 직접 계산한 숫자를 적는다.
+@scenario("개점 직후에는 주문도 매출도 없다")
+test_opening():
+    shop = Shop()
+    assert shop.report() == {paid: 0, refunded: 0, sales: 0, returned: 0}
+    assert shop.stock() == {note: 8, pen: 12, case: 2, sticker: 20}
+
+@scenario("무료 배송 경계의 바로 아래, 정확한 값, 바로 위를 구분한다")
+test_shipping_boundary():
+    assert priceFor(9999, "basic").total == 12999
+    exact = priceFor(10000, "basic")
+    assert exact.total == 10000, f"10,000원 주문은 무료 배송인데 {won(exact.total)}이 청구됨"
+    assert priceFor(10001, "basic").total == 10001
+
+@scenario("할인 후 9,000원이 되면 배송비가 다시 붙는다")
+test_discount_before_shipping():
+    shop = Shop()
+    order = shop.place("A", [{sku: "note", qty: 4}], "gold")
+    assert order.bill == {subtotal: 10000, discount: 1000, shipping: 3000, total: 12000}
+
+@scenario("1원 미만의 할인액은 버리되 주문 전체에서 한 번만 버린다")
+test_rounding():
+    // 한 개면 49.5원에서 49원, 두 개면 99원이다. 개별 할인을 더하면 98원으로 틀린다.
+    assert priceFor(990, "silver").discount == 49
+    assert priceFor(1980, "silver").discount == 99
+
+@scenario("장바구니에서 같은 상품이 떨어져 있어도 한 줄로 합친다")
+test_merge():
+    shop = Shop()
+    rows = [{sku: "pen", qty: 1}, {sku: "note", qty: 1}, {sku: "pen", qty: 2}]
+    order = shop.place("A", rows)
+    assert order.lines.length == 2
+    assert order.lines[0] == {sku: "pen", name: "펜", qty: 3, amount: 3600}
+    assert order.bill.total == 9100
+    assert shop.stock().pen == 9
+
+// 7. 잘못된 요청 ---------------------------------------------------------
+// lambda()는 실행할 동작을 함수로 감싼다. 오류 처리를 준비한 뒤에 주문을 실행하기 위해서다.
+@scenario("수량이 0, 음수, 소수, 문자열, 참·거짓, 빈 값이면 거절한다")
+test_bad_quantities():
+    shop = Shop()
+    each [0, -1, 1.5, "2", true, false, null] as qty:
+        rows = [{sku: "pen", qty: qty}]
+        expectRejection(shop, "수량은 1 이상의 정수", lambda(): shop.place("A", rows))
+    expectRejection(shop, "수량은 1 이상의 정수", lambda(): shop.place("A", [{sku: "pen"}]))
+
+@scenario("장바구니, 상품 코드, 요청 번호가 잘못된 경우를 구분한다")
+test_bad_input():
+    shop = Shop()
+    each [null, {}, []] as rows:
+        expectRejection(shop, "장바구니가 비어 있거나 배열이 아님", lambda(): shop.place("A", rows))
+    each [null, 42, {qty: 1}, {sku: false, qty: 1}] as row:
+        expectRejection(shop, "상품 코드 누락", lambda(): shop.place("A", [row]))
+    bad = [{sku: "book", qty: 1}]
+    expectRejection(shop, "없는 상품 book", lambda(): shop.place("A", bad))
+    expectRejection(shop, "요청 번호 필요", lambda(): shop.place("  ", bad))
+
+@scenario("상품은 충분해도 회원 등급이 잘못되면 재고를 건드리지 않는다")
+test_invalid_level():
+    shop = Shop()
+    rows = [{sku: "pen", qty: 2}]
+    expectRejection(shop, "알 수 없는 회원 등급", lambda(): shop.place("A", rows, "gld"))
+
+@scenario("마지막 상품이 부족해도 앞 상품과 주문 번호는 그대로 둔다")
+test_last_item_shortage():
+    shop = Shop()
+    rows = [{sku: "note", qty: 3}, {sku: "case", qty: 3}]
+    expectRejection(shop, "재고 부족 case", lambda(): shop.place("A", rows))
+
+    // 수량을 고친 뒤 같은 번호로 다시 주문할 수 있어야 한다.
+    rows[1].qty = 2
+    order = shop.place("A", rows)
+    assert order.id == "ORD-001"
+    assert shop.stock().note == 5 && shop.stock().case == 0
+
+@scenario("한 줄씩은 살 수 있어도 합치면 재고를 넘는 주문은 막는다")
+test_combined_shortage():
+    shop = Shop()
+    rows = [{sku: "note", qty: 5}, {sku: "note", qty: 4}]
+    expectRejection(shop, "재고 부족 note", lambda(): shop.place("A", rows))
+
+// 8. 중복 결제, 환불, 데이터 보호 -----------------------------------------
+@scenario("마지막 재고를 산 직후 같은 주문을 다시 보내도 한 번만 결제한다")
+test_retry():
+    shop = Shop()
+    first = shop.place("A", [{sku: "case", qty: 2}])
+    again = shop.place("A", [{sku: "case", qty: 1}, {sku: "case", qty: 1}])
+    assert again == first
+    assert shop.stock().case == 0
+    assert shop.report().paid == 1
+    // 같은 상품이어도 새 요청 번호라면 새 주문이다. 이제 남은 필통이 없다.
+    expectRejection(shop, "재고 부족 case", lambda(): shop.place("B", [{sku: "case", qty: 1}]))
+
+@scenario("한 요청 번호에 수량이나 등급이 다른 주문을 끼워 넣을 수 없다")
+test_retry_conflict():
+    shop = Shop()
+    rows = [{sku: "pen", qty: 1}]
+    shop.place("A", rows)
+    reason = "같은 요청 번호로 다른 주문을 보냄"
+    expectRejection(shop, reason, lambda(): shop.place("A", rows, "gold"))
+    rows[0].qty = 2
+    expectRejection(shop, reason, lambda(): shop.place("A", rows))
+
+@scenario("원본 장바구니나 영수증을 고쳐도 저장된 주문이 바뀌지 않는다")
+test_receipt_copy():
+    shop = Shop()
+    rows = [{sku: "pen", qty: 2}]
+    copy = shop.place("A", rows)
+    rows[0].qty = 50
+    copy.lines[0].qty = 80
+    copy.wanted.pen = 90
+    copy.bill.total = 1
+
+    original = shop.place("A", [{sku: "pen", qty: 2}])
+    assert original.lines[0].qty == 2
+    assert original.bill.total == 5400
+    shop.refund(original.id)
+    assert shop.stock().pen == 12
+
+@scenario("가격이 바뀌어도 결제 당시 금액과 배송비를 환불한다")
+test_refund_price():
+    shop = Shop()
+    start = shop.stock()
+    order = shop.place("A", [{sku: "sticker", qty: 3}], "silver")
+    shop.catalog.sticker.price = 1500
+    refund = shop.refund(order.id)
+    assert refund.status == "refunded"
+    assert refund.bill.total == 5822
+    assert shop.stock() == start
+    assert shop.report() == {paid: 0, refunded: 1, sales: 0, returned: 5822}
+
+@scenario("없는 주문과 이미 환불한 주문을 거절하고, 재전송으로 주문을 되살리지 않는다")
+test_repeat_refund():
+    shop = Shop()
+    expectRejection(shop, "주문을 찾을 수 없음", lambda(): shop.refund("ORD-999"))
+    rows = [{sku: "note", qty: 2}]
+    order = shop.place("A", rows)
+    shop.refund(order.id)
+    expectRejection(shop, "이미 환불한 주문", lambda(): shop.refund(order.id))
+    assert shop.place("A", rows).status == "refunded"
+    assert shop.stock().note == 8 && shop.report().sales == 0
+
+// 9. 여러 주문을 한꺼번에 검증하기 ---------------------------------------
+@scenario("주문 두 건 중 하나만 환불하면 나머지 주문의 매출과 재고만 반영한다")
+test_mixed_orders():
+    shop = Shop()
+    a = shop.place("A", [{sku: "note", qty: 2}, {sku: "pen", qty: 1}])
+    b = shop.place("B", [{sku: "note", qty: 3}, {sku: "case", qty: 1}], "gold")
+    assert shop.report().sales == 22970
+    shop.refund(a.id)
+    assert shop.stock() == {note: 5, pen: 12, case: 1, sticker: 20}
+    assert shop.report() == {paid: 1, refunded: 1, sales: 13770, returned: 9200}
+    assert b.bill.total == shop.report().sales
+
+@scenario("주문·재전송·환불을 100회 반복해 재고와 금액이 어긋나지 않는지 확인한다")
+test_hundred_cycles():
+    shop = Shop()
+    start = shop.stock()
+    // 노트 1~8권의 배송비 포함 정답표. 3권보다 4권이 싼 이유는 무료 배송이다.
+    totals = [5500, 8000, 10500, 10000, 12500, 15000, 17500, 20000]
+    expectedRefunds = 0
+
+    repeat 100 as i:
+        // i는 0부터 99까지 증가한다. 나머지 연산으로 0~7을 반복해서 얻는다.
+        index = i % totals.length
+        qty = index + 1
+        key = f"request-{i}"
+        rows = [{sku: "note", qty: qty}]
+        paid = shop.place(key, rows)
+        retry = shop.place(key, rows)
+
+        assert paid.id == f"ORD-{i + 1:03d}", f"{i + 1}회차 주문 번호 오류"
+        assert retry == paid
+        assert paid.bill.total == totals[index], f"노트 {qty}권 결제액 오류"
+        assert shop.stock().note == 8 - qty
+
+        shop.refund(paid.id)
+        expectedRefunds += totals[index]
+        assert shop.stock() == start, f"{i + 1}회차 재고 복구 실패"
+
+    summary = shop.report()
+    assert summary.paid == 0 && summary.refunded == 100
+    assert summary.sales == 0 && summary.returned == expectedRefunds
+
+// 10. 프로그램 시작점 ----------------------------------------------------
+// 직접 실행할 때만 시연한다. ./caiman test 로 불러오면 검사기가 test_ 함수만 호출한다.
+runTests():
+    print()
+    print("자동 테스트")
+    each scenarios as entry:
+        try:
+            entry.run()
+        catch (Exception as err):
+            // 제목을 먼저 알려 주고 다시 던져서 실행기가 실패 지점을 보여 주도록 한다.
+            warn(f"실패한 테스트 — {entry.title} ({entry.run.__name__})")
+            throw err
+        print(f"  ✓ {entry.title}")
+    print(f"\n전체 {scenarios.length}개 테스트 통과")
+
+when __name__ == "__main__":
+    result = demo()
+    when args.includes("--json"):
+        print(json.stringify(result, true))
+    else:
+        show(result)
+        runTests()

@@ -1,0 +1,12 @@
+from contextlib import closing
+from io import StringIO
+
+with (closing(StringIO("15\n잘못된 값\n9\n")) as data):
+    each data as line:
+        try:
+            value = int(line.trim())
+            print(value * 2)
+        catch (ValueError as err):
+            print("건너뜀", line.trim())
+        finally:
+            print("한 줄 처리 완료")

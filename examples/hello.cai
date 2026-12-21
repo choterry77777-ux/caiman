@@ -1,0 +1,4 @@
+name = input("이름을 입력해 줘. ").trim()
+pick name:
+    "": print('안녕!')
+    else: print("안녕, " + name + "!")

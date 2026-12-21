@@ -1,0 +1,16 @@
+orders = [
+    {name: "수첩", price: 2000, paid: true},
+    {name: "펜", price: 900, paid: false},
+    {name: "펜", price: 800, paid: true}
+]
+
+paid = each orders as item where item.paid: item
+names = {item.name for item of orders}
+prices = {[item.name]: item.price for item of paid}
+first, *rest = paid
+print(first.name, names, prices)
+print((each paid as item: item.price).sum())
+
+points = [(3, 4), (5, 12)]
+each points as x, y:
+    print(f"{x}, {y}의 거리 {math.sqrt(x ** 2 + y ** 2):g}")

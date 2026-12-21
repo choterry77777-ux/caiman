@@ -1,0 +1,10 @@
+add(a, b) = a + b
+
+score = add(60, 25)
+result = pick score:
+    >= 80: "합격"
+    else: '불합격'
+print(result)
+
+repeat 5 as i:
+    print(i)

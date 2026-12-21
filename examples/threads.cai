@@ -1,0 +1,7 @@
+from concurrent.futures import ThreadPoolExecutor
+
+square(n) = n * n
+
+with (ThreadPoolExecutor(max_workers=3) as pool):
+    results = list(pool.map(square, 1..6))
+    print(results, results.sum())

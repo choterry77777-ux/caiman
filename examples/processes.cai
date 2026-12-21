@@ -1,0 +1,8 @@
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
+
+square(n) = n * n
+
+when __name__ == "__main__":
+    with (ProcessPoolExecutor(max_workers=2, mp_context=multiprocessing.get_context("spawn")) as pool):
+        print(list(pool.map(square, [1, 2, 3, 4])))

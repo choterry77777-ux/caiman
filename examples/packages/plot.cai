@@ -1,0 +1,15 @@
+// 먼저 caiman add matplotlib
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+orders = [12, 18, 16, 27, 31, 45]
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.plot(months, orders, color="#027867", marker="o", linewidth=2.5)
+ax.set_title("Orders by month", loc="left")
+ax.grid(axis="y", alpha=0.2)
+fig.tight_layout()
+fig.savefig("orders.png", dpi=150)
+plt.close(fig)
+print("orders.png 저장 완료")

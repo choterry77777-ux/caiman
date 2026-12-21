@@ -1,0 +1,22 @@
+counter(start = 0):
+    count = start
+    nextValue(step = 1):
+        nonlocal count
+        count += step
+        return count
+    return nextValue
+
+logCall(fn):
+    wrapped(*values, **options):
+        print("호출", fn.__name__)
+        return fn(*values, **options)
+    return wrapped
+
+@logCall
+invoice(price, qty = 1, *, discount = 0) = price * qty - discount
+
+nextId = counter(100)
+print(nextId(), nextId(3))
+print(invoice(2500, 2, discount=200))
+double(n) = n * 2
+print([1, 2, 3].map(double))

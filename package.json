@@ -1,0 +1,13 @@
+{
+  "name": "caiman-offline-builder",
+  "version": "2.2.0",
+  "private": true,
+  "dependencies": {
+    "pyodide": "314.0.8"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/choterry77777-ux/caiman.git"
+  }
+}

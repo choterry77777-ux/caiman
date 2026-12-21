@@ -1,0 +1,7 @@
+total(price, qty) = price * qty
+
+price = 2500
+qty = 2
+amount = total(price, qty)
+
+print("합계", amount, '원')

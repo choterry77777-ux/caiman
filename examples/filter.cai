@@ -1,0 +1,10 @@
+orders = [
+    {price: 2500, qty: 2, paid: true},
+    {price: 800, qty: 3, paid: false},
+    {price: 1500, qty: 2, paid: true}
+]
+
+amounts = each orders as order where order.paid:
+    order.price * order.qty
+
+print("결제 합계", amounts.sum())

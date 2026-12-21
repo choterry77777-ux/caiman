@@ -1,0 +1,54 @@
+// 로컬 로그인 연습용. 먼저 caiman add Flask Flask-Login
+import secrets
+from flask import Flask, request, session
+from flask_login import LoginManager, UserMixin, login_user, current_user, login_required, logout_user
+from werkzeug.security import generate_password_hash, check_password_hash
+
+class DemoUser extends UserMixin:
+    init():
+        this.id = "guest"
+
+makeApp(password):
+    app = Flask(__name__)
+    app.config.update(
+        SECRET_KEY=secrets.token_hex(32),
+        SESSION_COOKIE_HTTPONLY=true,
+        SESSION_COOKIE_SAMESITE="Strict"
+    )
+    users = LoginManager(app)
+    passwordHash = generate_password_hash(password)
+
+    @users.user_loader
+    findUser(id) = id == "guest" ? DemoUser() : null
+
+    @app.post("/login")
+    login():
+        data = request.get_json(silent=true)
+        when type(data) != "object" || type(data.password) != "string":
+            return {error: "JSON password 필드가 필요해요."}, 400
+        when !check_password_hash(passwordHash, data.password):
+            return {error: "로그인 실패"}, 401
+        session.clear()
+        login_user(DemoUser())
+        return {ok: true}
+
+    @app.get("/me")
+    @login_required
+    me() = {id: current_user.id}
+
+    @app.post("/logout")
+    @login_required
+    logout():
+        when !request.is_json:
+            return {error: "JSON 요청을 사용하세요."}, 400
+        logout_user()
+        session.clear()
+        return {ok: true}
+
+    return app
+
+when __name__ == "__main__":
+    password = secrets.token_urlsafe(12)
+    print("이번 실행에서만 유효한 연습용 비밀번호", password)
+    app = makeApp(password)
+    app.run(host="127.0.0.1", port=8091, debug=false)

@@ -1,0 +1,13 @@
+import re
+from datetime import date, timedelta
+from decimal import Decimal
+from random import Random
+from collections import Counter
+
+text = "Caiman 카이만 2026 Caiman"
+words = re.findall(r"[\w]+", text)
+print(Counter(words).most_common(1))
+print(date(2026, 12, 31) + timedelta(days=1))
+print(Decimal("0.1") + Decimal("0.2"))
+print(Random(42).sample(range(1, 11), 3))
+print("가나다라마"[::-1])

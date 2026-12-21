@@ -1,0 +1,11 @@
+GET "/hello/:name":
+    name = req.params.name
+    return {message: "안녕, " + name + "!"}
+
+POST "/double":
+    data = req.body
+    when type(data) != "object" || type(data.n) != "number":
+        return response(400, {error: "숫자 n을 보내 주세요."})
+    return {result: data.n * 2}
+
+listen(8080)

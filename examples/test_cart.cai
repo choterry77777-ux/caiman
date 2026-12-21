@@ -1,0 +1,14 @@
+from "pricing.cai" import amount
+import unittest
+
+test_total():
+    assert amount(2500, 2) == 5000
+
+async test_async():
+    import asyncio
+    await asyncio.sleep(0)
+    assert (1..4).toArray().sum() == 10
+
+class PriceTests extends unittest.TestCase:
+    test_discount():
+        this.assertEqual(amount(2000, 2, discount=500), 3500)

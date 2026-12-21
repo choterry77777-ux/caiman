@@ -1,0 +1,30 @@
+// ./caiman examples/sales.cai --min 2000 --json
+import argparse
+import csv
+from pathlib import Path
+
+main(argv):
+    parser = argparse.ArgumentParser(description="판매 CSV에서 품목별 매출을 집계합니다.")
+    parser.add_argument("path", nargs="?", default=Path(__file__).with_name("sales.csv"), type=Path)
+    parser.add_argument("--min", type=int, default=0, help="출력할 최소 매출")
+    parser.add_argument("--json", action="store_true", help="한 줄 JSON 출력")
+    options = parser.parse_args(argv)
+    totals = {}
+    with (options.path.open(encoding="utf-8-sig", newline="") as file):
+        each csv.DictReader(file) as row:
+            name = row["name"]
+            amount = int(row["price"]) * int(row["qty"])
+            totals[name] = totals.get(name, 0) + amount
+    result = {name: amount for name, amount of totals.items() if amount >= options.min}
+    when options.json:
+        print(json.stringify(result))
+    else:
+        each sorted(result.items()) as name, amount:
+            print(f"{name}  {amount:,}원")
+
+when __name__ == "__main__":
+    try:
+        main(args)
+    catch ((OSError, ValueError, KeyError) as err):
+        warn("판매 자료를 확인하세요. " + str(err))
+        exit(1)

@@ -1,0 +1,20 @@
+// 먼저 caiman add fastapi uvicorn
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item extends BaseModel:
+    name: str
+    price: int
+    qty: int = 1
+
+@app.get("/health")
+async health() = {ok: true}
+
+@app.post("/orders")
+async place(item: Item) = {name: item.name, amount: item.price * item.qty}
+
+when __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8090)

@@ -1,0 +1,6 @@
+// 같은 폴더의 tax.py를 가져옵니다.
+from tax import including_tax
+import "pricing.cai" as pricing
+
+price = pricing.amount(2500, 3, discount=500)
+print(f"세금 포함 {including_tax(price):,}원")

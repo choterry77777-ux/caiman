@@ -1,0 +1,4 @@
+text = pick args.length:
+    0: stdin()
+    else: fs.read(args[0])
+print(text.words().length)

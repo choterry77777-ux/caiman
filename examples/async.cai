@@ -1,0 +1,15 @@
+import asyncio
+
+async estimate(name, delay):
+    await asyncio.sleep(delay)
+    return name + " 완료"
+
+async stream():
+    each 1..3 as n:
+        await asyncio.sleep(0)
+        yield n
+
+results = await asyncio.gather(estimate("상품", 0.03), estimate("배송", 0.01))
+print(results)
+async each stream() as n:
+    print(n)
