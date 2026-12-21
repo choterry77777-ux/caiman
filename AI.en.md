@@ -44,6 +44,11 @@ Expect `Pass` followed by 0, 1, 2, 3 and 4 on separate lines. Replace 60 with 50
 ## Example of filtering and collecting
 
 ~~~caiman
+grade(score) = pick score:
+    >= 90: "A"
+    >= 80: "B"
+    else: "C"
+
 scores = [70, 81, 92]
 passed = each scores as n where n >= 80: n
 print(passed)

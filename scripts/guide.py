@@ -4,7 +4,12 @@ import re, html
 
 D = Path(__file__).parent.resolve()
 out = D.parent
-src = (out / "GUIDE.md").read_text()
+src = (out / "GUIDE.ko.md").read_text()
+src = src.split('<a id="appendix">', 1)[0]
+lead, body = src.split('## 01 · ', 1)
+src = lead.split('<a id="contents">', 1)[0] + '## 01 · ' + body
+src = re.sub(r'<a id="ch\d+"></a>', '', src)
+src = re.sub(r'\]\(#ch(\d+)\)', r'](#s\1)', src)
 # The standalone guide ships beside the VSIX and offline playground.
 src = re.sub(r"\]\(https://github\.com/choterry77777-ux/caiman/releases/download/[^/]+/", "](", src)
 src = src.replace("](GUIDE.ko.md#ch11)", "](#s11)")

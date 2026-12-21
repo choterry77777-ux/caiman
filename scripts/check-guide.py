@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 EXE = str(ROOT / "caiman")
-guide = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "GUIDE.md")
+guide = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "GUIDE.en.md")
 source = guide.read_text()
 blocks = re.findall(r"~~~caiman\n(.*?)\n~~~", source, re.S)
 links = re.findall(r"\]\(([^):#]+)\)", re.sub(r"~~~.*?~~~|`[^`]*`", "", source, flags=re.S))

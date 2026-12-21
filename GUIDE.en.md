@@ -1,6 +1,6 @@
 # Caiman 2.2 for Python programmers
 
-[한국어](GUIDE.ko.md) · [First program](examples/first.cai) · [Score example](examples/score.cai) · [Offline editor](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman.html) · [VS Code extension](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0.vsix)
+[Korean guide](GUIDE.ko.md) · [First program](examples/first.cai) · [Score example](examples/score.cai) · [Offline editor](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman.html) · [VS Code extension](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0.vsix)
 
 If you cloned the repository, run `python3 scripts/build.py` once from its root. The [macOS bundle](https://github.com/choterry77777-ux/caiman/releases/download/v2.2.0/Caiman-2.2.0-Mac.zip) already contains the executables.
 
@@ -89,18 +89,18 @@ The first line of output says `Free shipping` and the second says `Subtotal 5000
 
 | Action | VS Code control |
 |---|---|
-| Start a file | Command palette, Caiman → 새 파일 만들기, then save with ⌘S |
+| Start a file | Command palette, `caiman.newFile`, then save with ⌘S |
 | Execute | ⌘⌥R runs the file in its directory and saves edits |
-| Pass arguments | Right-click in the editor and choose 인자를 지정하여 실행 |
+| Pass arguments | Right-click in the editor and choose `caiman.runWithArgs` |
 | Stop | Square stop button or Ctrl+C in the program terminal |
-| Check syntax | 문법 검사 or hover over the red underline |
+| Check syntax | `caiman.check` or hover over the red underline |
 | Find a definition | F12 on the function name |
 | Format or debug | ⇧⌥F or F5 |
 | Expand a snippet | Type `fn`, `function`, `pick`, `when`, `repeat`, `each`, `where`, `api` or `cli`. Navigate fields with Tab. |
 
 ### Using an assistant that has never seen Caiman
 
-The extension can suggest local syntax, symbols and methods with no model. For an external chat, use **Caiman: AI용 문법표 복사** to copy the bundled reference, then paste it before your question. Only the reference is copied. You can also attach [the English AI reference](AI.en.md). A file in a folder is useful only if your assistant reads it.
+The extension can suggest local syntax, symbols and methods with no model. For an external chat, use **`caiman.copyAIReference`** to copy the bundled reference, then paste it before your question. Only the reference is copied. You can also attach [the English AI reference](AI.en.md). A file in a folder is useful only if your assistant reads it.
 
 For a one-time model suggestion in a trusted VS Code workspace, type these two lines. Put a single cursor at the end of a new line.
 
@@ -109,10 +109,10 @@ scores = [73, 85, 92, 66, 100]
 // Select scores of 80 or higher and print them together.
 ~~~
 
-1. Run **Caiman: AI 코드 제안** and select a model. A compatible model provider in VS Code is required. If none is available, use the copy command.
+1. Run **`caiman.suggestAI`** and select a model. A compatible model provider in VS Code is required. If none is available, use the copy command.
 2. Review the excerpt. The extension includes the syntax reference and up to 510 characters before the cursor and 170 after it. Cancel if the excerpt contains private data. The provider may require sign-in or charge usage.
-3. Choose **이번 한 번 보내기** for an inline proposal or **보내고 확인창으로 보기** for a dialog. Both choices authorize one request. The extension makes no model requests on ordinary keystrokes.
-4. A local syntax check runs against the proposed whole file. Existing syntax errors can prevent the proposal from appearing. Accept a visible suggestion with Tab or dismiss with Esc. In the dialog choose **코드 삽입** to insert. A disabled inline setting also uses a dialog.
+3. Choose **Send once** for an inline proposal or **Send and review** for a dialog. Both choices authorize one request. The extension makes no model requests on ordinary keystrokes.
+4. A local syntax check runs against the proposed whole file. Existing syntax errors can prevent the proposal from appearing. Accept a visible suggestion with Tab or dismiss with Esc. In the dialog choose **Insert code** to insert. A disabled inline setting also uses a dialog.
 
 A useful completion is `print(each scores as n where n >= 80: n)`, which prints `[85, 92, 100]`. Read and test the suggestion before running it. Validation checks syntax. It cannot establish program behavior. [VS Code model API](https://code.visualstudio.com/api/extension-guides/ai/language-model)
 
@@ -1472,8 +1472,8 @@ Caiman reports a filename, one-based line and column, category and source excerp
 
 | Symptom | Fix |
 |---|---|
-| `문법 오류` | Check the syntax at the caret. Use `print("hello")` and straight quotes. |
-| `들여쓰기` | Align sibling lines, avoid mixing tabs and spaces, and indent the first line after a block header. |
+| `Syntax error` | Check the syntax at the caret. Use `print("hello")` and straight quotes. |
+| `Indentation` | Align sibling lines, avoid mixing tabs and spaces, and indent the first line after a block header. |
 | `else` required | A pick that produces a value needs a final fallback. |
 | Missing `as` | Write `each scores as n:` and put the filter after the binding. |
 | Invalid count | Convert numeric text with `number` and check for a whole number of at least zero. |
@@ -1481,7 +1481,7 @@ Caiman reports a filename, one-based line and column, category and source excerp
 | A calculation stops at two slashes | Use `floorDiv(a,b)` for floor division. |
 | Unexpected null | A plain dictionary returns null for an absent key. Check spelling and membership. |
 | `IndexError` | Check the length and remember zero-based indexing. |
-| `읽기 오류` | Check quoted module paths relative to the importing file, encoding and circular imports. |
+| `Read error` | Check quoted module paths relative to the importing file, encoding and circular imports. |
 | `ModuleNotFoundError` | Compare `./caiman doctor` with the project environment and install the package there. |
 | No response from a server | Confirm the port in the startup line, method, path and whether another process owns the port. |
 | The AI command cannot select a model | Use the syntax reference and a separate assistant, or connect an available VS Code model. |
@@ -1497,7 +1497,7 @@ Caiman compiles its own tokens and syntax tree into a CPython AST. It can call P
 
 The 2.0 brace style and 2.1 colon style remain readable. Existing `function add(a,b):`, `if (condition):`, `for (item of items):` and `while (test):` forms are supported. An old three-part loop such as `for (i = 0; i < 10; i += 2):` executes initialization once, tests before each iteration and updates before the next test, including after continue. The two separators are required even when one or more parts are omitted.
 
-The VS Code command **Caiman: 중괄호를 들여쓰기로 변환** converts structural braces. Inspect the result before saving. You can undo it with ⌘Z. For new code, favor equations, pick, when, repeat and each.
+The VS Code command **`caiman.indentBlocks`** converts structural braces. Inspect the result before saving. You can undo it with ⌘Z. For new code, favor equations, pick, when, repeat and each.
 
 ### Limits
 

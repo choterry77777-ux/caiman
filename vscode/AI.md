@@ -1,66 +1,78 @@
-# Caiman 2.2 · AI에 전달할 문법표
+# Caiman 2.2 code generation reference
 
-카이만(.cai) 코드를 작성해 줘. 아래 문법을 우선 사용하고 예제의 들여쓰기를 지켜 줘. 필요한 정보가 부족하면 모르는 API를 지어내지 말고 확인 방법을 알려 줘.
+Write UTF-8 Caiman source for a .cai file. Use the syntax below. Prefer equations, pick, when, repeat and each. Ordinary assignment is =. Output must use print(...) as its own statement. Strings may use single or double straight quotes. A colon begins a block with four spaces of indentation.
 
-## 기본 규칙
-
-- 변수 대입은 `x = 1`, 비교는 `x == 1`. 화살표 대입은 없어.
-- 출력은 `print("안녕")` 또는 `print('안녕')`. print는 독립 문장이야. 입력은 `name = input("이름? ").trim()`.
-- 블록은 줄 끝에 콜론을 쓰고 다음 줄을 공백 4칸 들여써. 주석은 `//`. 몫은 `floorDiv(a, b)`.
-- `true`, `false`, `null`, `&&`, `||`, `!`, `값 ?? 기본값`, `조건 ? 참인값 : 거짓인값`을 써.
-- 배열은 `scores = [70, 85, 95]`, 길이는 `scores.length`, 추가는 `scores.push(90)`, 합은 `scores.sum()`. 객체는 `item = {name: "펜", qty: 2}`, 필드는 `item.qty`. 없는 필드는 null이야.
-- 함수 한 줄은 `add(a, b) = a + b`. 여러 줄 함수는 아래처럼 이름부터 쓰고 return으로 결과를 돌려줘. Python의 def, elif, range 기반 for 대신 다음 예제의 표현을 써.
+| Intent | Python | Caiman 2.2 |
+|---|---|---|
+| Assign and print | `x = 10`, `print("hi")` | `x = 10`, `print("hi")` |
+| Truth and absence | `True, False, None` | `true, false, null` |
+| Logic | `a and not b` | `a && !b` |
+| Replace only a missing value | `x if x is not None else 10` | `x ?? 10` |
+| Conditional value | `"Y" if ok else "N"` | `ok ? "Y" : "N"` |
+| Equation | `def add(a,b): return a+b` | `add(a,b) = a+b` |
+| Function body | `def show(x):` | `show(x):` |
+| Guard | `if ok:` | `when ok:` |
+| Choose a value | `if / elif / else` with assignments | `result = pick score:` followed by indented alternatives |
+| Count | `for i in range(5):` | `repeat 5 as i:` |
+| Traverse | `for item in items:` | `each items as item:` |
+| Descending range | `range(5, 0, -1)` | `5..1` |
+| Filter and map | `[n*n for n in nums if n > 0]` | `each nums as n where n > 0: n*n` |
+| Wait for a condition | `while not done:` | `repeat until done:` |
+| Optional field | `user.get("name")` | `user.name` or `user["name"]` |
+| Floor division | `a // b` | `floorDiv(a, b)` |
+| Throw an exception | `raise ValueError("x")` | `throw ValueError("x")` |
+| Catch an exception | `except ValueError as e:` | `catch (ValueError as e):` |
+| Constructor and receiver | `def __init__(self, x):`, `self.x` | `init(x):`, `this.x` |
+| Async function | `async def load():` | `async load():` |
+| Libraries | `import sqlite3` | `import sqlite3` |
+| Native Python type | `type(x)` | `py.type(x)`. Caiman's `type(x)` returns a string. |
 
 ~~~caiman
 add(a, b) = a + b
+score = add(60, 25)
+result = pick score:
+    >= 80: "Pass"
+    else: "Try again"
+print(result)
 
-grade(score) = pick score:
-    90..100: "A"
-    80..89: "B"
-    0..79: "C"
-    else: "점수 오류"
-
-price(amount):
-    when amount < 0: throw "금액 오류"
-    shipping = pick amount:
-        >= 5000: 0
-        else: 3000
-    return amount + shipping
-
-print(grade(add(60, 25)))
-print(price(4000))
-~~~
-
-## 선택과 반복
-
-- pick은 처음 맞는 줄을 골라. 값을 돌려줄 때 마지막 else가 필요해. 한 가지 조건은 `when 조건:`을 써.
-- `repeat 5 as i:`는 0부터 4까지. 번호가 필요 없으면 `repeat 5:`. `1..5`는 1부터 5까지 둘 다 포함해. `repeat until 조건:`은 조건이 참이 되면 멈춰.
-- each 뒤에 자료, as 뒤에 이름을 써. where는 생략 가능해. each를 대입할 때 콜론 오른쪽 값 하나씩 새 배열에 모아.
-
-~~~caiman
-scores = [65, 81, 92]
-passed = each scores as n where n >= 80: n
-each passed as score:
-    print(score)
-repeat 3 as i:
+repeat 5 as i:
     print(i)
 ~~~
 
-## CLI와 서버
+Expect `Pass` followed by 0, 1, 2, 3 and 4 on separate lines. Replace 60 with 50 to exercise the other branch. A block begins with a colon and an indented line. Use four spaces per level. A dedent ends the block. Two slashes begin a comment. Both single and double quotes delimit strings.
 
-인자는 `args`, 표준 입력은 `stdin()`, 파일은 `fs.read(path)`, JSON은 `json.parse(text)`, `json.stringify(data)`를 써. 외부 Python 패키지는 `import 모듈`, 카이만 파일은 `import "util.cai" as util`로 가져와. 오류는 try와 catch (err)를 써. HTTP 경로는 파일 최상위에, listen은 마지막 줄에 둬.
+## Example of filtering and collecting
 
 ~~~caiman
+grade(score) = pick score:
+    >= 90: "A"
+    >= 80: "B"
+    else: "C"
+
+scores = [70, 81, 92]
+passed = each scores as n where n >= 80: n
+print(passed)
+~~~
+
+## CLI and HTTP
+
+Use args, stdin(), env("NAME"), fs.read(path), json.parse(text) and json.stringify(data). Use try and catch (err) for exceptions. Import Python modules by name and local modules in quotes. Declare HTTP routes at the top level with one listen call at the end.
+
+~~~caiman
+GET "/health":
+    return {ok: true}
+
 GET "/hello/:name":
-    return {message: "안녕, " + req.params.name}
+    hello = req.query.greeting ?? "Hello"
+    return {message: hello + ", " + req.params.name + "!"}
 
 POST "/double":
     data = req.body
     when type(data) != "object" || type(data.n) != "number":
-        return response(400, {error: "숫자 n이 필요해요."})
+        return response(400, {error: "Expected a number in n."})
     return {result: data.n * 2}
 
 listen(8080)
 ~~~
 
-작성한 코드는 `./caiman check main.cai`로 문법을 확인할 수 있어. 문법 검사는 프로그램을 실행하지 않아. 실제로 검사한 경우에만 통과했다고 알려 줘.
+Verify a saved file with ./caiman check main.cai. Do not claim to have run a command unless you ran it.
