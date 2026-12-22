@@ -1,5 +1,0 @@
-[
-  {"item": "노트", "price": 2500, "qty": 2, "paid": true},
-  {"item": "연필", "price": 800, "qty": 3, "paid": false},
-  {"item": "펜",   "price": 1500, "qty": 2, "paid": true}
-]

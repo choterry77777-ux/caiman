@@ -1,0 +1,9 @@
+{
+  "Trust this workspace to run its programs.": "プログラムを実行するには、このワークスペースを信頼してください。",
+  "Caiman runs on macOS and Linux. On Windows, open the folder in WSL.": "Caiman は macOS と Linux で動きます。Windows では WSL でフォルダーを開いてください。",
+  "Could not start Caiman: {0}": "Caiman を起動できませんでした: {0}",
+  "Open a .cai file first.": "先に .cai ファイルを開いてください。",
+  "Test {0}": "{0} のテスト",
+  "Program arguments": "プログラムの引数",
+  "Copied the Caiman reference. Paste it before your question to an AI assistant.": "Caiman のリファレンスをコピーしました。AI に質問する前に貼り付けてください。"
+}

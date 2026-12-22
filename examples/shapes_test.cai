@@ -1,0 +1,19 @@
+-- Run with: caiman test examples
+use "shapes.cai" as shapes
+
+test "areas"
+    check shapes.Box(3).area() == 9
+    check shapes.Box(3, 4).area() == 12
+    check shapes.Circle(1).area().round(4) == 3.1416
+end
+
+test "every shape can be shown and compared"
+    let all = [shapes.Box(2), shapes.Circle(2), shapes.Box(3, 4)]
+    check text(shapes.largest(all)) == "circle of 12.57"
+    check all.all(s => s is shapes.Shape)
+    check all.count(s => s is shapes.Box) == 2
+end
+
+test "an empty list has no largest shape"
+    check shapes.largest([]) == null
+end

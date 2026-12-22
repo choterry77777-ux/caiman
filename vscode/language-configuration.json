@@ -1,87 +1,18 @@
 {
-  "comments": {
-    "lineComment": "//"
-  },
-  "brackets": [
-    [
-      "{",
-      "}"
-    ],
-    [
-      "[",
-      "]"
-    ],
-    [
-      "(",
-      ")"
-    ]
-  ],
+  "comments": { "lineComment": "--" },
+  "brackets": [["{", "}"], ["[", "]"], ["(", ")"]],
   "autoClosingPairs": [
-    {
-      "open": "{",
-      "close": "}"
-    },
-    {
-      "open": "[",
-      "close": "]"
-    },
-    {
-      "open": "(",
-      "close": ")"
-    },
-    {
-      "open": "\"",
-      "close": "\"",
-      "notIn": [
-        "string",
-        "comment"
-      ]
-    },
-    {
-      "open": "'",
-      "close": "'",
-      "notIn": [
-        "string",
-        "comment"
-      ]
-    }
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] }
   ],
-  "surroundingPairs": [
-    [
-      "{",
-      "}"
-    ],
-    [
-      "[",
-      "]"
-    ],
-    [
-      "(",
-      ")"
-    ],
-    [
-      "\"",
-      "\""
-    ],
-    [
-      "'",
-      "'"
-    ]
-  ],
-  "wordPattern": "[a-zA-Z_가-힣ㄱ-ㅎㅏ-ㅣ\\u00c0-\\u02ff\\u0370-\\u1fff\\u3040-\\u9fff][a-zA-Z_0-9가-힣ㄱ-ㅎㅏ-ㅣ\\u00c0-\\u02ff\\u0370-\\u1fff\\u3040-\\u9fff]*|\\d+(?:\\.\\d+)?",
+  "surroundingPairs": [["{", "}"], ["[", "]"], ["(", ")"], ["\"", "\""], ["'", "'"]],
+  "wordPattern": { "pattern": "[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*|\\d[\\d_]*(?:\\.\\d+)?", "flags": "u" },
   "indentationRules": {
-    "increaseIndentPattern": "^(?:.*[\\[({]\\s*(?:(?://|#).*)?|(?:[^\"'#/\\r\\n]|/(?!/)|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')+:\\s*(?:(?:#|//).*)?)$",
-    "decreaseIndentPattern": "^\\s*[\\]\\)}]"
+    "increaseIndentPattern": "^\\s*(?!--)(?:(?:when|else|each|repeat|while|until|rescue|always|kind|test|serve|GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\\b(?!.*=>).*|try\\s*(?:--.*)?|(?:.*\\W)?fun\\b(?!.*=>).*\\)\\s*(?:--.*)?|(?:.*[=>(]\\s*|give\\s+)?(?:pick|when|each)\\b(?!.*=>).*|(?:[^\"'-]|-(?!-)|\"(?:\\\\.|[^\"\\\\])*\"|'[^']*')*[\\[({]\\s*(?:--.*)?)$",
+    "decreaseIndentPattern": "^\\s*(?:(?:end|else|rescue|always)\\b|[\\]})])"
   },
-  "onEnterRules": [
-    {
-      "beforeText": "^(?:[^\"'#/\\r\\n]|/(?!/)|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')+:\\s*(?:(?:#|//).*)?$",
-      "action": {
-        "indent": "indent"
-      }
-    }
-  ],
-  "folding": {
-    "offSide": true
-  }
+  "folding": { "markers": { "start": "^\\s*-- region\\b", "end": "^\\s*-- endregion\\b" } }
 }

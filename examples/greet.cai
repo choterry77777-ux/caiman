@@ -1,0 +1,9 @@
+-- Asks for a name and answers.
+let name = ask("Name? ")
+let hour = time.date().hour
+let greeting = pick hour
+    5..<12 => "Good morning"
+    12..<18 => "Good afternoon"
+    else => "Good evening"
+end
+print("{greeting}, {name}!")

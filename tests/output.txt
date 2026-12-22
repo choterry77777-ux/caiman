@@ -1,0 +1,119 @@
+=== hello
+print("Hello, world!")
+---
+Hello, world!
+[exit 0]
+=== showing values
+kind P(x, y)
+end
+print([1, "a", true, null, 1.5], {a: 1, "b c": [2]}, 1..3, 1..<3, 0..1 by 0.5)
+print(P(1, "t"), P, count, x => x, math)
+let a = [1]
+a.add(a)
+print(a)
+let m = {}
+m.me = m
+print(m)
+print("plain", ["quo\"te\n"], 'back\slash')
+print(-0, 0.1 + 0.2, 1e100, 1 / 3, 100000000000000000000, 1e-7, 2 ^ 1023 * 2)
+---
+[1, "a", true, null, 1.5] {a: 1, "b c": [2]} 1..3 1..<3 0..1 by 0.5
+P{x: 1, y: "t"} <kind P> <fun count> <fun> <module math>
+[1, [...]]
+{me: {...}}
+plain ["quo\"te\n"] back\slash
+0 0.30000000000000004 1e100 0.3333333333333333 100000000000000000000 0.0000001 infinity
+[exit 0]
+=== error value
+try
+    fail {code: 7}
+rescue e
+    print(e.message, e.kind, e.line, e.value.code, typeof(e))
+end
+try
+    print([1][5])
+rescue e
+    print(e.kind, e.line)
+end
+---
+{code: 7} fail 2 7 error
+index 7
+[exit 0]
+=== rethrow keeps the first place
+fun risky() => fail "first"
+try
+    risky()
+always
+    print("cleanup")
+end
+---
+cleanup
+stdin:1:16 - error
+first
+  1 | fun risky() => fail "first"
+    |                ^
+  in risky, called from stdin line 3
+[exit 1]
+=== exit code
+print("before")
+exit(3)
+print("after")
+---
+before
+[exit 3]
+=== exit is not an error
+try
+    exit(4)
+rescue e
+    print("no")
+always
+    print("no")
+end
+---
+[exit 4]
+=== nested texts
+let items = [{name: "pen", price: 3}]
+print("{(each items as i => "{i.name}={i.price}").join(", ")}")
+---
+pen=3
+[exit 0]
+=== ask at the end of input
+let name = ask("name? ")
+print(name)
+---
+name? stdin:1:12 - error
+There is no more input.
+  1 | let name = ask("name? ")
+    |            ^
+[exit 1]
+=== closures share variables
+let fns = []
+each 1..3 as i
+    let n = i * 10
+    fns.add(() => n)
+    n += 1
+end
+print(fns.map(f => f()))
+---
+[11, 21, 31]
+[exit 0]
+=== deep recursion is caught
+fun down(n) => n == 0 ? "bottom" : down(n - 1)
+print(down(15000))
+print(try down(1000000) else "too deep")
+---
+bottom
+too deep
+[exit 0]
+=== comments and blank lines
+-- first
+
+print(1) -- after
+
+    -- indented
+print(2); print(3)
+---
+1
+2
+3
+[exit 0]

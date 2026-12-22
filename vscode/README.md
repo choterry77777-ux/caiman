@@ -1,40 +1,28 @@
-# Caiman Language for VS Code
+# Caiman for VS Code
 
-Run, check, format, and debug `.cai` files in VS Code. The extension includes a launcher and requires CPython 3.11 or later. The 2.2 release has been tested on macOS.
+Run, check, format and test [Caiman](https://caiman.cholab.kr/) programs. The extension contains the interpreter for macOS and Linux, so there is nothing else to install.
 
-## First program
+- **Run** the open file with the play button or ⌘⌥R (Ctrl+Alt+R on Linux). Type input in the terminal. Stop with ⌘⌥. (Ctrl+Alt+.).
+- **Mistakes** are underlined while you type.
+- **Format Document** (⇧⌥F) fixes the indentation.
+- **Completion and hover** describe all built-in functions, modules and methods.
+- **Run Tests in File** runs the `test` blocks.
+- **Go to Definition** and the outline work within a file.
+- **Copy Language Reference for AI** copies a short description of Caiman to paste before a question to an AI assistant.
 
-1. Download the VSIX from [Caiman releases](https://github.com/choterry77777-ux/caiman/releases).
-2. Open **Extensions → Install from VSIX** and select the file.
-3. Save the following program as `main.cai`.
-4. Use the play button or press **⌘⌥R**. Enter any input in the Caiman terminal.
+Menus and messages appear in English, Korean, Japanese, Chinese or Russian, following the language of VS Code.
 
-~~~caiman
-add(a, b) = a + b
-result = pick add(60, 25):
-    >= 80: "Pass"
-    else: "Try again"
-print(result)
-~~~
+## Install
 
-## Editing and debugging
-
-- Start a block with a colon and indent the next line by four spaces. Shift+Tab ends a level of indentation.
-- Use completion suggestions for functions, symbols, `pick`, `repeat`, and `each`. Press F12 to go to a definition or ⇧⌥F to format a document.
-- Click beside a line number to place a breakpoint. Press F5 to debug and use F10, F11, or ⇧F11 to step through calls. Watch variables, fields, and constant indexes.
-- To pass arguments, select `caiman.runWithArgs` from the editor context menu. Programs run in the active file's directory.
-- `caiman.test` runs test functions and `unittest.TestCase` suites. `caiman.doctor` checks the local interpreter and project environment.
-
-The release uses Korean command labels. The command IDs above also appear in Keyboard Shortcuts.
-
-## AI suggestions
-
-Local syntax suggestions work without an AI account. To give another assistant a syntax reference, use `caiman.copyAIReference`. The copy command copies the bundled guide and does not send the current document.
-
-For an optional suggestion, place one cursor in a Caiman file, run `caiman.suggestAI`, and select a model. Review the excerpt before approving a request. The extension can send the reference, up to 510 preceding characters, and up to 170 following characters to your chosen model. Your provider may require a sign-in or charge for usage.
-
-The extension checks the proposed document locally. Review and test any insertion. Press Tab to accept an inline suggestion or Escape to dismiss it.
+Download the `.vsix` file from [caiman.cholab.kr](https://caiman.cholab.kr/download/) or [GitHub](https://github.com/choterry77777-ux/caiman/releases). In VS Code open **Extensions**, choose **… → Install from VSIX** and select the file.
 
 ## Settings
 
-`caiman.pythonPath` selects an absolute Python path. `caiman.executablePath` selects a separate launcher. `caiman.diagnostics` controls live syntax checks. Running programs, debugging, and installing packages require a trusted workspace. Local code runs with your operating system permissions.
+| Setting | Meaning |
+|---|---|
+| `caiman.path` | Program used to run files. Leave it empty to use the one in the extension. |
+| `caiman.diagnostics` | Show mistakes while typing. On by default. |
+
+On Windows, open the folder in WSL to run programs. Checking and formatting work everywhere.
+
+Programs run with your rights, so running needs a trusted workspace. Checking and formatting use a separate WebAssembly build that cannot reach your files.

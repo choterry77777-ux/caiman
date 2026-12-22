@@ -1,0 +1,9 @@
+{
+  "Trust this workspace to run its programs.": "Чтобы запускать программы, отметьте рабочую область как доверенную.",
+  "Caiman runs on macOS and Linux. On Windows, open the folder in WSL.": "Caiman работает в macOS и Linux. В Windows откройте папку через WSL.",
+  "Could not start Caiman: {0}": "Не удалось запустить Caiman: {0}",
+  "Open a .cai file first.": "Сначала откройте файл .cai.",
+  "Test {0}": "Тесты {0}",
+  "Program arguments": "Аргументы программы",
+  "Copied the Caiman reference. Paste it before your question to an AI assistant.": "Справка по Caiman скопирована. Вставьте её перед вопросом ИИ-помощнику."
+}

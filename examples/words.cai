@@ -1,4 +1,13 @@
-text = pick args.length:
-    0: stdin()
-    else: fs.read(args[0])
-print(text.words().length)
+#!/usr/bin/env caiman
+-- The most common words in a file or in piped text.
+-- caiman examples/words.cai README.md 5
+-- cat README.md | caiman examples/words.cai
+let input = count(args) > 0 ? file.read(args[0]) : readall()
+let limit = number(args[1] ?? 10)
+
+fun is_letter(c) => c.lower() != c.upper()
+fun clean(word) => word.lower().chars().keep(is_letter).join()
+
+let words = input.split().map(clean).keep(w => count(w) > 1)
+let ranking = words.group(w => w).pairs().sort(p => [-count(p[1]), p[0]])
+each ranking[..<limit] as [word, found] => print(text(count(found)).padleft(6), word)

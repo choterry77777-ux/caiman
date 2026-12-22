@@ -1,0 +1,13 @@
+{
+  "description": "Run, check, format and test Caiman programs.",
+  "untrusted": "Checking and formatting always work. Running a program needs a trusted workspace.",
+  "virtual": "A program must be saved on disk to run.",
+  "newFile": "New File",
+  "runFile": "Run File",
+  "runWithArgs": "Run File with Arguments…",
+  "stop": "Stop Program",
+  "test": "Run Tests in File",
+  "copyReference": "Copy Language Reference for AI",
+  "path": "Program used to run files. Leave empty to use the one that comes with the extension.",
+  "diagnostics": "Show mistakes while typing."
+}

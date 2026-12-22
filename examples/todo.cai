@@ -1,0 +1,34 @@
+-- A to-do list that is saved in todo.json.
+-- caiman examples/todo.cai add "Buy milk"
+-- caiman examples/todo.cai done 1
+-- caiman examples/todo.cai
+const PATH = env("TODO_FILE") ?? "todo.json"
+let tasks = file.exists(PATH) ? json.parse(file.read(PATH)) : []
+
+fun save() => file.write(PATH, json.text(tasks, true))
+fun show()
+    when count(tasks) == 0 => print("Nothing to do.")
+    each tasks as task, i => print("{i + 1}. [{task.done ? "x" : " "}] {task.title}")
+end
+fun quit(message, code)
+    warn(message)
+    exit(code)
+end
+
+let [command, ...words] = count(args) > 0 ? args : ["show"]
+pick command
+    "show" => show()
+    "add"
+        tasks.add({title: words.join(" "), done: false})
+        save()
+        show()
+    end
+    "done"
+        let i = (try number(words[0]) else 0) - 1
+        when i !in 0..<count(tasks) => quit("There is no task with that number.", 1)
+        tasks[i].done = true
+        save()
+        show()
+    end
+    else => quit("usage: caiman todo.cai [add TITLE | done NUMBER]", 2)
+end

@@ -1,31 +1,35 @@
 {
   "name": "caiman",
-  "displayName": "Caiman Language",
-  "version": "2.2.0",
+  "displayName": "Caiman",
+  "version": "3.0.0",
   "publisher": "caiman-local",
-  "description": "카이만 언어 · 실행, 검사, 자동 완성, 모듈 탐색, 서식, 디버거와 Python 패키지 연동",
-  "private": true,
+  "description": "%description%",
+  "license": "MIT",
+  "homepage": "https://caiman.cholab.kr/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/choterry77777-ux/caiman.git",
+    "directory": "vscode"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
     "Programming Languages",
-    "Snippets"
+    "Snippets",
+    "Formatters"
   ],
   "main": "./extension.js",
-  "activationEvents": [
-    "onLanguage:caiman",
-    "onDebugResolve:caiman",
-    "onDebugInitialConfigurations"
-  ],
+  "l10n": "./l10n",
+  "activationEvents": [],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "실행과 문법 검사는 신뢰하는 작업 영역에서만 사용해요."
+      "description": "%untrusted%"
     },
     "virtualWorkspaces": {
       "supported": "limited",
-      "description": "실행하려면 디스크에 저장한 파일이 필요해요."
+      "description": "%virtual%"
     }
   },
   "contributes": {
@@ -33,8 +37,7 @@
       {
         "id": "caiman",
         "aliases": [
-          "Caiman",
-          "카이만"
+          "Caiman"
         ],
         "extensions": [
           ".cai"
@@ -51,7 +54,10 @@
       {
         "language": "caiman",
         "scopeName": "source.caiman",
-        "path": "./syntaxes/caiman.tmLanguage.json"
+        "path": "./syntaxes/caiman.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.expression.caiman": "caiman"
+        }
       }
     ],
     "snippets": [
@@ -60,96 +66,79 @@
         "path": "./snippets/caiman.json"
       }
     ],
+    "taskDefinitions": [
+      {
+        "type": "caiman",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    ],
     "commands": [
       {
         "command": "caiman.newFile",
         "category": "Caiman",
-        "title": "새 파일 만들기"
-      },
-      {
-        "command": "caiman.copyAIReference",
-        "category": "Caiman",
-        "title": "AI용 문법표 복사"
-      },
-      {
-        "command": "caiman.suggestAI",
-        "category": "Caiman",
-        "title": "AI 코드 제안",
-        "enablement": "editorLangId == caiman && isWorkspaceTrusted"
+        "title": "%newFile%"
       },
       {
         "command": "caiman.runFile",
         "category": "Caiman",
-        "title": "현재 파일 실행",
+        "title": "%runFile%",
         "icon": "$(play)",
         "enablement": "editorLangId == caiman && isWorkspaceTrusted"
       },
       {
         "command": "caiman.runWithArgs",
         "category": "Caiman",
-        "title": "인자를 지정하여 실행",
+        "title": "%runWithArgs%",
         "enablement": "editorLangId == caiman && isWorkspaceTrusted"
       },
       {
         "command": "caiman.stop",
         "category": "Caiman",
-        "title": "실행 중지",
+        "title": "%stop%",
         "icon": "$(debug-stop)"
       },
       {
-        "command": "caiman.check",
+        "command": "caiman.test",
         "category": "Caiman",
-        "title": "문법 검사",
+        "title": "%test%",
         "enablement": "editorLangId == caiman && isWorkspaceTrusted"
       },
       {
-        "command": "caiman.debug",
-        "title": "현재 파일 디버그",
+        "command": "caiman.copyReference",
         "category": "Caiman",
-        "enablement": "isWorkspaceTrusted && editorLangId == caiman"
-      },
-      {
-        "command": "caiman.test",
-        "title": "테스트 실행",
-        "category": "Caiman",
-        "enablement": "isWorkspaceTrusted && editorLangId == caiman"
-      },
-      {
-        "command": "caiman.doctor",
-        "title": "실행 환경 확인",
-        "category": "Caiman",
-        "enablement": "isWorkspaceTrusted && editorLangId == caiman"
-      },
-      {
-        "command": "caiman.venv",
-        "title": "프로젝트 가상환경 만들기",
-        "category": "Caiman",
-        "enablement": "isWorkspaceTrusted && editorLangId == caiman"
-      },
-      {
-        "command": "caiman.add",
-        "title": "프로젝트에 패키지 설치",
-        "category": "Caiman",
-        "enablement": "isWorkspaceTrusted && editorLangId == caiman"
-      },
-      {
-        "command": "caiman.indentBlocks",
-        "title": "중괄호를 들여쓰기로 변환",
-        "category": "Caiman",
-        "enablement": "isWorkspaceTrusted && editorLangId == caiman"
+        "title": "%copyReference%"
       }
     ],
     "menus": {
-      "editor/title": [
+      "editor/title/run": [
         {
           "command": "caiman.runFile",
           "when": "resourceLangId == caiman && isWorkspaceTrusted",
           "group": "navigation@1"
         },
         {
+          "command": "caiman.runWithArgs",
+          "when": "resourceLangId == caiman && isWorkspaceTrusted",
+          "group": "navigation@2"
+        },
+        {
+          "command": "caiman.test",
+          "when": "resourceLangId == caiman && isWorkspaceTrusted",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
           "command": "caiman.stop",
           "when": "resourceLangId == caiman && caiman.running",
-          "group": "navigation@2"
+          "group": "navigation@0"
         }
       ],
       "editor/context": [
@@ -164,34 +153,9 @@
           "group": "caiman@2"
         },
         {
-          "command": "caiman.check",
-          "when": "editorLangId == caiman && isWorkspaceTrusted",
-          "group": "caiman@3"
-        },
-        {
-          "command": "caiman.debug",
-          "when": "editorLangId == caiman && isWorkspaceTrusted",
-          "group": "caiman@3"
-        },
-        {
           "command": "caiman.test",
           "when": "editorLangId == caiman && isWorkspaceTrusted",
-          "group": "caiman@4"
-        },
-        {
-          "command": "caiman.indentBlocks",
-          "when": "isWorkspaceTrusted && editorLangId == caiman",
-          "group": "caiman@5"
-        },
-        {
-          "command": "caiman.suggestAI",
-          "when": "editorLangId == caiman && isWorkspaceTrusted",
-          "group": "caiman@7"
-        },
-        {
-          "command": "caiman.copyAIReference",
-          "when": "editorLangId == caiman",
-          "group": "caiman@8"
+          "group": "caiman@3"
         }
       ],
       "commandPalette": [
@@ -204,40 +168,12 @@
           "when": "editorLangId == caiman"
         },
         {
-          "command": "caiman.check",
+          "command": "caiman.test",
           "when": "editorLangId == caiman"
         },
         {
           "command": "caiman.stop",
           "when": "caiman.running"
-        },
-        {
-          "command": "caiman.debug",
-          "when": "editorLangId == caiman"
-        },
-        {
-          "command": "caiman.test",
-          "when": "editorLangId == caiman"
-        },
-        {
-          "command": "caiman.doctor",
-          "when": "editorLangId == caiman"
-        },
-        {
-          "command": "caiman.venv",
-          "when": "editorLangId == caiman"
-        },
-        {
-          "command": "caiman.add",
-          "when": "editorLangId == caiman"
-        },
-        {
-          "command": "caiman.indentBlocks",
-          "when": "isWorkspaceTrusted && editorLangId == caiman"
-        },
-        {
-          "command": "caiman.suggestAI",
-          "when": "editorLangId == caiman && isWorkspaceTrusted"
         }
       ]
     },
@@ -246,107 +182,39 @@
         "command": "caiman.runFile",
         "key": "ctrl+alt+r",
         "mac": "cmd+alt+r",
-        "when": "editorTextFocus && editorLangId == caiman && isWorkspaceTrusted"
-      }
-    ],
-    "configuration": {
-      "title": "Caiman",
-      "properties": {
-        "caiman.executablePath": {
-          "type": "string",
-          "default": "",
-          "scope": "machine",
-          "description": "카이만 실행 파일의 절대 경로. macOS에서는 비워 두면 확장에 포함된 실행기를 사용해요."
-        },
-        "caiman.diagnostics": {
-          "type": "boolean",
-          "default": true,
-          "description": "편집 중 실행기의 문법 검사를 사용해요."
-        },
-        "caiman.pythonPath": {
-          "type": "string",
-          "default": "",
-          "scope": "machine",
-          "description": "Python 3.11 이상 실행기의 절대 경로. 비우면 프로젝트 .venv 또는 설치된 Python을 찾아요."
-        }
-      }
-    },
-    "breakpoints": [
+        "when": "editorTextFocus && editorLangId == caiman"
+      },
       {
-        "language": "caiman"
-      }
-    ],
-    "debuggers": [
-      {
-        "type": "caiman",
-        "label": "Caiman",
-        "languages": [
-          "caiman"
-        ],
-        "configurationAttributes": {
-          "launch": {
-            "required": [
-              "program"
-            ],
-            "properties": {
-              "program": {
-                "type": "string",
-                "description": "디버깅할 .cai 파일",
-                "default": "${file}"
-              },
-              "cwd": {
-                "type": "string",
-                "description": "실행 폴더",
-                "default": "${fileDirname}"
-              },
-              "stopOnEntry": {
-                "type": "boolean",
-                "default": false
-              },
-              "args": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "default": []
-              }
-            }
-          }
-        },
-        "initialConfigurations": [
-          {
-            "type": "caiman",
-            "request": "launch",
-            "name": "Caiman · 현재 파일",
-            "program": "${file}"
-          }
-        ]
+        "command": "caiman.stop",
+        "key": "ctrl+alt+.",
+        "mac": "cmd+alt+.",
+        "when": "caiman.running"
       }
     ],
     "configurationDefaults": {
       "[caiman]": {
+        "editor.tabSize": 4,
         "editor.insertSpaces": true,
-        "editor.tabSize": 4
+        "editor.detectIndentation": false,
+        "editor.wordBasedSuggestions": "currentDocument"
+      }
+    },
+    "configuration": {
+      "title": "Caiman",
+      "properties": {
+        "caiman.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "%path%"
+        },
+        "caiman.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "%diagnostics%"
+        }
       }
     }
-  },
-  "files": [
-    "extension.js",
-    "media/caiman.svg",
-    "language-configuration.json",
-    "bin/caiman",
-    "snippets/caiman.json",
-    "syntaxes/caiman.tmLanguage.json",
-    "terminal.js",
-    "bin/caiman.pyz",
-    "ai.js",
-    "AI.md",
-    "LICENSE.txt"
-  ],
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/choterry77777-ux/caiman.git",
-    "directory": "vscode"
   }
 }

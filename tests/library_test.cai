@@ -1,0 +1,132 @@
+-- Built-in functions, methods and modules.
+
+test "text methods"
+    check "Hello".upper() == "HELLO" && "ÀÉ Привет".lower() == "àé привет" && "привет".upper() == "ПРИВЕТ"
+    check "  x ".trim() == "x"
+    check "a,b,,c".split(",") == ["a", "b", "", "c"]
+    check "  two  words ".split() == ["two", "words"]
+    check "a\r\nb\n".lines() == ["a", "b"]
+    check "caiman".has("aim") && "caiman".starts("cai") && "caiman".ends("man")
+    check "한글 문장".index("문장") == 3 && "abc".index("z") == null
+    check "banana".count("an") == 2
+    check "banana".replace("an", "AN") == "bANANa"
+    check "ab".repeat(3) == "ababab" && "ab".repeat(0) == ""
+    check "abc한".reverse() == "한cba"
+    check "7".padleft(3, "0") == "007" && "ab".padright(4) + "|" == "ab  |"
+    check "a한".chars() == ["a", "한"]
+    check "A".code() == 65 && (65).char() == "A" && (0x1F600).char() == "😀"
+end
+
+test "number methods"
+    check (3.14159).fixed(2) == "3.14" && (2).fixed(2) == "2.00" && (-0.5).fixed(0) == "-1"
+    check (1.005).round(2) == 1.01 && (2.5).round() == 3 && (-2.5).round() == -3
+    check (1234567.5).commas() == "1,234,567.5" && (1234567).commas(2) == "1,234,567.00" && (-1000).commas() == "-1,000" && (999).commas() == "999"
+    check (3.7).floor() == 3 && (3.2).ceil() == 4 && (-3).abs() == 3 && (16).sqrt() == 4
+    check (15).clamp(0, 10) == 10 && (4).whole() && !(4.5).whole()
+end
+
+test "list methods"
+    let a = [3, 1, 2]
+    check a.sort() == [1, 2, 3] && a == [3, 1, 2]
+    check a.sort(x => -x) == [3, 2, 1]
+    check [[2, "b"], [1, "z"], [2, "a"]].sort() == [[1, "z"], [2, "a"], [2, "b"]]
+    check ["b", "a", "C"].sort(x => x.lower()) == ["a", "b", "C"]
+    let many = []
+    many.add(1, "b", [3], null, true, 6, 7, 8, 9)
+    check count(many) == 9
+    a.add(4, 5)
+    check a == [3, 1, 2, 4, 5]
+    a.insert(0, 9)
+    a.insert(-1, 8)
+    check a == [9, 3, 1, 2, 4, 8, 5]
+    check a.remove(0) == 9 && a.pop() == 5 && a.shift() == 3 && a.drop(4) && !a.drop(99)
+    check a == [1, 2, 8]
+    check a.first() == 1 && a.last() == 8 && [].first() == null
+    check a.map(x => x * 2) == [2, 4, 16] && a.map((x, i) => i) == [0, 1, 2]
+    check a.keep(x => x > 1) == [2, 8] && a.find(x => x > 1) == 2 && a.find(x => x > 100) == null
+    check a.any(x => x == 8) && !a.all(x => x == 8)
+    check a.fold(0, (sum, x) => sum + x) == 11 && a.sum() == 11 && a.min() == 1 && a.max() == 8
+    check [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1].sum() == 1
+    check [1, 1, 2, "1", [1], [1]].unique() == [1, 2, "1", [1]]
+    check a.join("-") == "1-2-8" && a.reverse() == [8, 2, 1]
+    check a.has(2) && a.index(8) == 2 && a.index(7) == null
+    check [1, 2, 1].count(1) == 2 && [1, 2, 1].count(x => x < 5) == 3
+    check ["ab", "c", "de"].group(count) == {2: ["ab", "de"], 1: ["c"]}
+    check [1, 2, 3].zip(["a", "b"]) == [[1, "a"], [2, "b"]]
+    check [[1], 2, [3, [4]]].flat() == [1, 2, 3, [4]]
+    check (1..4).map(x => x * x) == [1, 4, 9, 16] && (1..100).sum() == 5050
+    let b = a.copy()
+    b.clear()
+    check b == [] && count(a) == 3
+end
+
+test "map methods"
+    let m = {b: 1, a: 2}
+    check m.keys() == ["b", "a"] && m.values() == [1, 2] && m.pairs() == [["b", 1], ["a", 2]]
+    check m.has("a") && !m.has("z") && m.get("z", 5) == 5 && m.get("a") == 2
+    check m.remove("b") == 1 && m == {a: 2} && m.remove("zz") == null
+    let copy = m.copy()
+    copy.a = 3
+    check m.a == 2
+    let big = {}
+    repeat 1000 as i => big["k{i}"] = i
+    repeat 900 as i => big.remove("k{i}")
+    check count(big) == 100 && big.k950 == 950 && big.k5 == null && big.keys()[0] == "k900"
+    let tool = {greet: name => "hi {name}", keys: () => "mine"}
+    check tool.greet("Kai") == "hi Kai" && tool.keys() == "mine"
+end
+
+test "functions"
+    check number(" 12.5 ") == 12.5 && number("-3") == -3 && text(12) == "12" && number("1e3") == 1000
+    check typeof(1) == "number" && typeof("") == "text" && typeof([]) == "list" && typeof({}) == "map" && typeof(null) == "null"
+    check typeof(1..2) == "range" && typeof(count) == "fun" && typeof(x => x) == "fun" && typeof(true) == "bool"
+    check count([1, 2]) == 2 && count("abc") == 3 && count({a: 1}) == 1 && count(1..10) == 10
+    check min(5, 4, 3, 2, 1, 2, 3) == 1 && max(1, 2, 3, 4, 5, 6, 7, 8) == 8
+    check min(3, 1, 2) == 1 && max([3, 9, 2]) == 9 && list("ab") == ["a", "b"] && list({a: 1}) == ["a"]
+end
+
+test "json"
+    let v = {name: "Kai \"K\"", list: [1, 2.5, null, true], deep: {한글: "값"}}
+    check json.parse(json.text(v)) == v
+    check json.text([1, "a"]) == "[1,\"a\"]"
+    check json.text({a: [1]}, true) == "\{\n  \"a\": [\n    1\n  ]\n\}"
+    check json.text([], true) == "[]"
+    check json.parse(" [1, -2.5e2, \"\\u00e9\\ud83d\\ude00\\n\"] ") == [1, -250, "é😀\n"]
+    let bad = ["", "[1,]", "\{a: 1\}", "01", "[1] 2", "\"\\x\"", "nul", "\"\t\"", "[1", "-", "1.", "\"\\ud800\""]
+    each bad as text => check (try json.parse(text) else "bad") == "bad", text
+end
+
+test "math, random, time, bit"
+    check math.sin(0) == 0 && (math.pi).fixed(4) == "3.1416" && math.log10(1000).round(9) == 3 && math.hypot(3, 4) == 5
+    random.seed(7)
+    let a = [random.int(1, 6), random.int(1, 6), random.number()]
+    random.seed(7)
+    check [random.int(1, 6), random.int(1, 6), random.number()] == a
+    check (1..200).map(() => random.int(1, 3)).unique().sort() == [1, 2, 3]
+    check random.shuffle([1, 2, 3]).sort() == [1, 2, 3] && random.pick(["x"]) == "x"
+    check time.now() > 1700000000 && time.clock() > 0
+    check count(time.text(0)) == 19 && time.date(0).month in [1, 12]
+    check bit.and(12, 10) == 8 && bit.or(12, 10) == 14 && bit.xor(12, 10) == 6 && bit.left(1, 4) == 16 && bit.right(256, 4) == 16 && bit.not(0) == 4294967295
+end
+
+test "files"
+    let dir = "build/files-{random.int(1, 1000000000)}/a"
+    file.folder(dir)
+    let path = "{dir}/note.txt"
+    file.write(path, "one\n")
+    file.append(path, "둘")
+    check file.read(path) == "one\n둘" && file.size(path) == 7 && file.exists(path)
+    check file.list(dir) == ["note.txt"] && file.isfolder(dir) && !file.isfolder(path)
+    file.remove(path)
+    check !file.exists(path)
+    file.remove(dir)
+    file.remove(dir[0..<-2])
+    check (try file.read("no/such") else null) == null
+end
+
+test "programs"
+    let r = system.run(["sh", "-c", "cat; echo err >&2; exit 3"], "input")
+    check r == {code: 3, out: "input", err: "err\n"}
+    check (try system.run(["no-such-program-here"]) else null) == null
+    check env("HOME") != null && env("NO_SUCH_VARIABLE_X") == null
+end

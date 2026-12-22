@@ -1,0 +1,13 @@
+{
+  "description": "运行、检查、格式化和测试 Caiman 程序。",
+  "untrusted": "检查和格式化始终可用。运行程序需要受信任的工作区。",
+  "virtual": "程序需要保存到磁盘后才能运行。",
+  "newFile": "新建文件",
+  "runFile": "运行文件",
+  "runWithArgs": "带参数运行文件…",
+  "stop": "停止程序",
+  "test": "运行此文件中的测试",
+  "copyReference": "复制供 AI 使用的语言参考",
+  "path": "用于运行文件的程序。留空则使用扩展自带的程序。",
+  "diagnostics": "输入时显示错误。"
+}

@@ -1,0 +1,32 @@
+-- A small web service that keeps notes in a JSON file.
+-- caiman examples/notes.cai
+-- curl -H "Content-Type: application/json" -d '{"text": "Hello"}' http://127.0.0.1:8080/notes
+-- curl http://127.0.0.1:8080/notes
+const PATH = env("NOTES_FILE") ?? "notes.json"
+let notes = file.exists(PATH) ? json.parse(file.read(PATH)) : []
+
+fun save() => file.write(PATH, json.text(notes, true))
+fun find(id) => notes.find(n => n.id == (try number(id) else null))
+
+serve number(env("PORT") ?? 8080)
+    GET "/" => {notes: count(notes)}
+    GET "/notes" => notes.keep(n => n.text.lower().has((req.query.q ?? "").lower()) || req.query.q == null)
+    GET "/notes/:id" => find(req.params.id) ?? reply(404, {error: "no such note"})
+
+    POST "/notes"
+        let body = req.body
+        when typeof(body) != "map" || typeof(body.text) != "text" || body.text.trim() == ""
+            give reply(400, {error: "send JSON like \{\"text\": \"Hello\"\}"})
+        end
+        let note = {id: (notes.map(n => n.id).max() ?? 0) + 1, text: body.text.trim(), created: time.text()}
+        notes.add(note)
+        save()
+        give reply(201, note)
+    end
+
+    DELETE "/notes/:id"
+        when !notes.drop(find(req.params.id)) => give reply(404, {error: "no such note"})
+        save()
+        give null
+    end
+end

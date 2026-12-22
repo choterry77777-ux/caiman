@@ -1,0 +1,46 @@
+-- Small speed checks. Run with: caiman bench/bench.cai
+fun fib(n) => n < 2 ? n : fib(n - 1) + fib(n - 2)
+
+fun loop(n)
+    let t = 0
+    each 0..<n as i => t = t + i % 7
+    give t
+end
+
+kind Point()
+    let v = 0
+end
+
+fun fields(n)
+    let p = Point()
+    repeat n => p.v += 1
+    give p.v
+end
+
+fun index(n)
+    let a = [1, 2, 3, 4]
+    let t = 0
+    repeat n => t += a[2]
+    give t
+end
+
+fun library(n) => count((each 0..<n as x => text(x)).sort())
+
+fun words(n)
+    let seen = {}
+    repeat n as i
+        let k = "key{i % 1000}"
+        seen[k] = (seen[k] ?? 0) + 1
+    end
+    give count(seen)
+end
+
+each [["fib", fib, 24], ["loop", loop, 400000], ["fields", fields, 300000], ["index", index, 400000], ["library", library, 300000], ["words", words, 200000]] as [name, f, n]
+    let best = 9
+    repeat 5
+        let start = time.clock()
+        f(n)
+        best = min(best, time.clock() - start)
+    end
+    print(name.padright(8), (best * 1000).fixed(1), "ms")
+end

@@ -1,0 +1,36 @@
+-- Runs every case in tests/errors.txt and tests/output.txt and compares what Caiman prints.
+-- Usage: caiman tests/run.cai path/to/caiman [--update]
+-- To share the work between processes: caiman tests/run.cai path/to/caiman 1/4   (part 1 of 4)
+let program = args[0] ?? "./caiman"
+let update = "--update" in args
+let [part, parts] = args.find(a => a.has("/") && a != program)?.split("/").map(number) ?? [1, 1]
+let bad = 0
+let total = 0
+
+fun run(code)
+    let r = system.run([program, "--lang", "en", "-"], code)
+    give (r.out + r.err).split("\n").map(line => line.trim() == "" ? "" : line).join("\n") + "[exit {r.code}]"
+end
+
+each ["tests/errors.txt", "tests/output.txt"] as path
+    let fresh = ""
+    each file.read(path).split("\n=== ") as entry, i
+        when i % parts != part - 1 => skip
+        let body = i == 0 ? entry[4..] : entry
+        let cut = body.index("\n")
+        let name = body[0..<cut]
+        let halves = body[cut + 1..].split("\n---\n")
+        let code = halves[0].trim()
+        let wanted = count(halves) > 1 ? halves[1] : ""
+        total += 1
+        let got = run(code)
+        when got != wanted.trim() && !update
+            bad += 1
+            print("FAIL {path}: {name}\n-- expected\n{wanted.trim()}\n-- got\n{got}\n")
+        end
+        fresh = fresh + "=== {name}\n{code}\n---\n{got}\n"
+    end
+    when update => file.write(path, fresh)
+end
+print("{total - bad} of {total} outputs match")
+exit(bad == 0 ? 0 : 1)

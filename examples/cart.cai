@@ -1,21 +1,20 @@
-// 장바구니와 회원 할인
-class Cart:
-    init():
-        this.items = []
+-- Adds up a shopping cart.
+let cart = [
+    {name: "pen", price: 3, qty: 4},
+    {name: "book", price: 20.5, qty: 1},
+]
 
-    add(name, price, qty = 1):
-        this.items.push({name: name, price: price, qty: qty})
+fun cost(item) => item.price * item.qty
 
-    total() = (each this.items as item: item.price * item.qty).sum()
+each cart as item
+    print("{item.name.padright(8)}{cost(item).fixed(2).padleft(8)}")
+end
 
-class MemberCart extends Cart:
-    init(percent):
-        super().init()
-        this.percent = percent
-
-    total() = math.round(super().total() * (100 - this.percent) / 100)
-
-cart = MemberCart(10)
-cart.add("노트", 2500, qty=2)
-cart.add('펜', 1000)
-print(f"결제 금액 {cart.total():,}원")
+let subtotal = cart.map(cost).sum()
+let shipping = pick subtotal
+    >= 50 => 0
+    >= 30 => 2
+    else => 5
+end
+print("{"shipping".padright(8)}{shipping.fixed(2).padleft(8)}")
+print("{"total".padright(8)}{(subtotal + shipping).fixed(2).padleft(8)}")

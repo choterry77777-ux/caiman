@@ -1,0 +1,350 @@
+-- The language itself. Run with: caiman test tests
+
+test "numbers"
+    check 7 div 2 == 3
+    check -7 div 2 == -4
+    check -7 % 3 == 2
+    check 7 % -3 == -2
+    check 5.5 % 2 == 1.5
+    check -5.5 div 2 == -3
+    check 2 ^ 10 == 1024
+    check -2 ^ 2 == -4
+    check 2 ^ 3 ^ 2 == 512
+    check 2 ^ -1 == 0.5
+    check 0xff == 255
+    check 0b101 == 5
+    check 1_000_000 == 1000000
+    check 1.5e3 == 1500
+    check 1 + 2 * 3 - 4 / 2 == 5
+    check text(0.1 + 0.2) == "0.30000000000000004"
+    check text(1e21) == "1e21"
+    check text(123456789012345680000) == "123456789012345680000"
+    check text(-0.5) == "-0.5"
+    check text(1 / 3) == "0.3333333333333333"
+    check text(5e-324) == "5e-324"
+    check text(0.000001) == "0.000001"
+end
+
+test "conditions are bool"
+    check !(1 == 2) && true
+    check (false || true) == true
+    check 1 != "1"
+    check null == null
+    check (try (1 && true) else "error") == "error"
+    let x = 5
+    check (x > 3 ? "big" : "small") == "big"
+    check (null ?? "none") == "none"
+    check (false ?? "none") == false
+end
+
+test "names"
+    let a = 1
+    a = a + 1
+    a += 3
+    a *= 2
+    a -= 1
+    check a == 9
+    a /= 3
+    check a == 3
+    a %= 2
+    check a == 1
+    let [p, q] = [1, 2]
+    [p, q] = [q, p]
+    check [p, q] == [2, 1]
+    let {name, qty} = {name: "pen", qty: 3, other: 1}
+    check "{name} {qty}" == "pen 3"
+    let [head, ...tail] = [1, 2, 3]
+    check head == 1 && tail == [2, 3]
+    let [only, ...none] = ["x"]
+    check only == "x" && none == []
+    check (each [[1, 2, 3], [4]] as [first, ...more] => first + count(more)) == [3, 4]
+    let {gone} = {}
+    check gone == null
+    let list = [1, 2, 3]
+    [list[0], list[2]] = [list[2], list[0]]
+    check list == [3, 2, 1]
+end
+
+test "text"
+    let n = 3
+    check "n is {n}" == "n is 3"
+    check "{"nested {n + 1}"}!" == "nested 4!"
+    check 'raw {n} \n' == "raw \{n\} \\n"
+    check "{[1, "a", null]}" == "[1, \"a\", null]"
+    check "tab\tnew\nline" .lines() == ["tab\tnew", "line"]
+    check "\u{1F600}\u{41}" == "😀A"
+    let long = """
+        one
+          two {n}
+        three
+        """
+    check long.lines() == ["one", "  two 3", "three"]
+    check "a" < "b" && "ab" > "a"
+    check "Hello" + " " + "you" == "Hello you"
+    check "한글 텍스트"[0] == "한"
+    check "한글 텍스트"[-1] == "트"
+    check "한글 텍스트"[0..1] == "한글"
+    check count("한글") == 2
+end
+
+test "lists and maps"
+    let a = [1, 2, 3, 4, 5]
+    check a[1..3] == [2, 3, 4]
+    check a[1..<3] == [2, 3]
+    check a[2..] == [3, 4, 5]
+    check a[-2..] == [4, 5]
+    check a[0..<-1] == [1, 2, 3, 4]
+    check a[9..] == []
+    check a[..<2] == [1, 2] && a[..2] == [1, 2, 3] && a[..<9] == a && a[..<-1] == [1, 2, 3, 4] && "caiman"[..<3] == "cai"
+    check [0, ...a, 6] == [0, 1, 2, 3, 4, 5, 6]
+    check a + [6] == [1, 2, 3, 4, 5, 6]
+    check (a[9] ?? "none") == "none" && (a[-9] ?? 0) == 0 && (a[1] ?? 0) == 2 && ("abc"[5] ?? "-") == "-"
+    check (a[9] ?? a[8] ?? 7) == 7 && ([[1]][0][3] ?? "x") == "x"
+    check (try a[9] else "error") == "error" && (try (a["x"] ?? 1) else "error") == "error" && (try (a[0.5] ?? 1) else "error") == "error"
+    check 3 in a && 9 !in a
+    let m = {name: "Ann", "two words": 2, 3: "three", ["a" + "b"]: 1}
+    check m.name == "Ann"
+    check m["two words"] == 2
+    check m[3] == "three"
+    check m.ab == 1
+    check m.nope == null
+    check "name" in m
+    m.age = 5
+    m["age"] += 1
+    check m.age == 6
+    check {...m, name: "Bo"}.name == "Bo"
+    check {a: 1} + {b: 2} == {a: 1, b: 2}
+    check {a: 1, b: 2} == {b: 2, a: 1}
+    check count(m) == 5
+    let name = "short"
+    check {name} == {name: "short"}
+    let grid = [[0, 0], [0, 0]]
+    grid[1][0] = 7
+    check grid == [[0, 0], [7, 0]]
+end
+
+test "ranges"
+    check list(1..5) == [1, 2, 3, 4, 5]
+    check list(1..<5) == [1, 2, 3, 4]
+    check list(0..10 by 5) == [0, 5, 10]
+    check list(5..1) == []
+    check list(3..1 by -1) == [3, 2, 1]
+    check list(3..<1 by -1) == [3, 2]
+    check count(0..1 by 0.25) == 5
+    check 5 in 1..10 && 0 !in 1..10
+    check 2.5 in 1..3
+    check 10 !in 1..<10
+    check 4 in 0..10 by 2 && 5 !in 0..10 by 2
+end
+
+test "when"
+    fun size(n)
+        when n < 0
+            give "negative"
+        else when n == 0
+            give "zero"
+        else
+            give "positive"
+        end
+    end
+    check size(-1) == "negative" && size(0) == "zero" && size(4) == "positive"
+    let out = ""
+    when 1 > 2 => out = "a"
+    else when 2 > 3 => out = "b"
+    else => out = "c"
+    check out == "c"
+end
+
+test "pick"
+    fun grade(n) => pick n
+        >= 90, == -1 => "A"
+        80..<90 => "B"
+        70, 71 => "exactly"
+        in [1, 2, 3] => "low"
+        else => "C"
+    end
+    check grade(95) == "A" && grade(-1) == "A" && grade(80) == "B" && grade(71) == "exactly"
+    check grade(2) == "low" && grade(50) == "C"
+    let n = 5
+    let word = pick
+        n > 10 => "many"
+        n > 3 => "some"
+        else => "few"
+    end
+    check word == "some"
+    let log = []
+    pick n
+        5
+            log.add("five")
+            log.add("done")
+        end
+        else => log.add("other")
+    end
+    check log == ["five", "done"]
+end
+
+test "loops"
+    let out = []
+    each [10, 20, 30] as x, i => out.add(x + i)
+    check out == [10, 21, 32]
+    out = []
+    each {a: 1, b: 2} as key, value => out.add("{key}{value}")
+    check out == ["a1", "b2"]
+    out = []
+    each [[1, 2], [3, 4]] as [a, b] => out.add(a * b)
+    check out == [2, 12]
+    check (each 1..6 as n where n % 2 == 0 => n * n) == [4, 16, 36]
+    check (each "a한" as c => c) == ["a", "한"]
+    let total = 0
+    repeat 3 => total += 1
+    repeat 3 as i => total += i
+    check total == 6
+    let n = 0
+    until n == 4 => n += 1
+    while true
+        n += 1
+        when n % 2 == 0 => skip
+        when n > 8 => stop
+    end
+    check n == 9
+    let items = [1, 2, 3]
+    each items as x => items.add(x)
+    check items == [1, 2, 3, 1, 2, 3]
+end
+
+test "functions"
+    fun add(a, b = a * 10) => a + b
+    check add(1) == 11 && add(1, 2) == 3
+    fun all(first, ...rest) => [first, rest]
+    check all(1) == [1, []] && all(1, 2, 3) == [1, [2, 3]]
+    check all(...[1, 2], 3) == [1, [2, 3]]
+    let twice = fun (f, x)
+        let y = f(x)
+        give f(y)
+    end
+    check twice(x => x + 3, 1) == 7
+    fun counter()
+        let n = 0
+        fun up()
+            n += 1
+            give n
+        end
+        give {up, get: () => n}
+    end
+    let c = counter()
+    c.up()
+    check c.up() == 2 && c.get() == 2 && counter().get() == 0
+    let fns = each 1..3 as i => () => i
+    check (each fns as f => f()) == [1, 2, 3]
+    fun nothing()
+        let unused = 1
+    end
+    check nothing() == null
+    fun fib(n) => n < 2 ? n : fib(n - 1) + fib(n - 2)
+    check fib(15) == 610
+end
+
+kind Animal(name, legs = 4)
+    let sound = "..."
+    let log = []
+    fun speak() => "{my.name}: {my.sound}"
+    fun rename(n)
+        my.name = n
+        give my
+    end
+end
+kind Dog(name, age) from Animal(name.upper())
+    let sound = "Woof"
+    fun speak() => base.speak() + "!"
+    fun text() => "Dog({my.name}, {my.age})"
+end
+
+test "kinds"
+    let d = Dog("rex", 3)
+    check d.name == "REX" && d.age == 3 && d.legs == 4
+    check d.speak() == "REX: Woof!"
+    check d is Dog && d is Animal && !(Animal("a") is Dog)
+    check "{d}" == "Dog(REX, 3)"
+    check d.rename("b").name == "b"
+    let speak = d.speak
+    check speak() == "b: Woof!"
+    let other = Animal("cat")
+    other.log.add(1)
+    check d.log == [] && other.log == [1]
+    check typeof(d) == "Dog"
+    check d == d && Dog("a", 1) != Dog("a", 1)
+    d.age += 1
+    check d.age == 4
+    check (try d.nope else "no field") == "no field"
+end
+
+test "errors"
+    let log = []
+    try
+        log.add("start")
+        fail "broken"
+    rescue err
+        log.add(err.message)
+        log.add(err.kind)
+    always
+        log.add("end")
+    end
+    check log == ["start", "broken", "fail", "end"]
+    fun early()
+        try
+            give 1
+        always
+            log.add("always")
+        end
+    end
+    check early() == 1 && log.last() == "always"
+    fun nested()
+        try
+            try
+                fail {code: 7}
+            always
+                log.add("inner")
+            end
+        rescue e
+            give e.value.code
+        end
+    end
+    check nested() == 7 && log.last() == "inner"
+    each 1..3 as i
+        try
+            when i == 2 => skip
+            log.add(i)
+        always
+            log.add("a{i}")
+        end
+    end
+    check log[-5..] == [1, "a1", "a2", 3, "a3"]
+    check (try number("12a") else 0) == 0
+    let {message} = {message: 1}
+    check message == 1
+end
+
+test "null-safe"
+    let user = null
+    check user?.name == null
+    check user?.name.first.last == null
+    check user?.greet(1, 2) == null
+    check (user?.name ?? "guest") == "guest"
+    user = {name: {first: "A"}}
+    check user?.name.first == "A"
+end
+
+test "line continuation"
+    let r = [3, 1, 2]
+        .sort()
+        .map(x => x * 2)
+    check r == [2, 4, 6]
+    let ok = true
+        && 1 < 2
+        && 2 < 3
+    check ok
+    let kind_of = 5 > 3
+        ? "yes"
+        : "no"
+    check kind_of == "yes"
+end

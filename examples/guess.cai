@@ -1,0 +1,22 @@
+-- A guessing game. Try to find the number in as few steps as you can.
+-- Press Ctrl+C to give up.
+let secret = random.int(1, 100)
+let tries = 0
+print("I am thinking of a number from 1 to 100.")
+while true
+    let answer = ask("Your guess? ")
+    let guess = try number(answer) else null
+    when guess == null
+        print("Please type a number.")
+        skip
+    end
+    tries += 1
+    pick guess
+        < secret => print("Higher.")
+        > secret => print("Lower.")
+        else
+            print("Yes! You needed {tries} {tries == 1 ? "try" : "tries"}.")
+            stop
+        end
+    end
+end

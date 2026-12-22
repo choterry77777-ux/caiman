@@ -1,0 +1,1482 @@
+=== slashes
+print(7 // 2)
+---
+stdin:1:9 - syntax error
+`//` does nothing in Caiman. For whole-number division write `7 div 2`. For a comment write `-- note`.
+  1 | print(7 // 2)
+    |         ^
+[exit 2]
+=== hash comment
+# note
+---
+stdin:1:1 - syntax error
+Caiman does not use `#` here. Write `--` instead.
+  1 | # note
+    | ^
+[exit 2]
+=== colon block
+when 1 > 0:
+    print(1)
+end
+---
+stdin:1:11 - syntax error
+Blocks do not start with a colon. Remove `:`, and close the block with `end`.
+  1 | when 1 > 0:
+    |           ^
+[exit 2]
+=== brace block
+while true {
+}
+---
+stdin:1:12 - syntax error
+Blocks do not use braces. Remove `{`, and close the block with `end`.
+  1 | while true {
+    |            ^
+[exit 2]
+=== say
+say "hi"
+---
+stdin:1:1 - syntax error
+Caiman does not use `say` here. Write `print` instead.
+  1 | say "hi"
+    | ^
+[exit 2]
+=== def
+def add(a, b):
+    return a + b
+---
+stdin:1:1 - syntax error
+Caiman does not use `def` here. Write `fun` instead.
+  1 | def add(a, b):
+    | ^
+[exit 2]
+=== elif
+when 1 > 2
+    print(1)
+elif 2 > 1
+    print(2)
+end
+---
+stdin:3:1 - syntax error
+Caiman does not use `elif` here. Write `else when` instead.
+  3 | elif 2 > 1
+    | ^
+[exit 2]
+=== return
+fun f()
+    return 1
+end
+---
+stdin:2:5 - syntax error
+Caiman does not use `return` here. Write `give` instead.
+  2 |     return 1
+    |     ^
+[exit 2]
+=== for
+for x in [1]
+    print(x)
+end
+---
+stdin:1:1 - syntax error
+Caiman does not use `for` here. Write `each` instead.
+  1 | for x in [1]
+    | ^
+[exit 2]
+=== if
+if 1 > 0
+    print(1)
+end
+---
+stdin:1:1 - syntax error
+Caiman does not use `if` here. Write `when` instead.
+  1 | if 1 > 0
+    | ^
+[exit 2]
+=== True
+print(True)
+---
+stdin:1:7 - syntax error
+Caiman does not use `True` here. Write `true` instead.
+  1 | print(True)
+    |       ^
+[exit 2]
+=== None
+let x = None
+---
+stdin:1:9 - syntax error
+Caiman does not use `None` here. Write `null` instead.
+  1 | let x = None
+    |         ^
+[exit 2]
+=== and
+print(true and false)
+---
+stdin:1:12 - syntax error
+Caiman does not use `and` here. Write `&&` instead.
+  1 | print(true and false)
+    |            ^
+[exit 2]
+=== not
+print(not true)
+---
+stdin:1:7 - syntax error
+Caiman does not use `not` here. Write `!` instead.
+  1 | print(not true)
+    |       ^
+[exit 2]
+=== import
+import math
+---
+stdin:1:1 - syntax error
+Caiman does not use `import` here. Write `use` instead.
+  1 | import math
+    | ^
+[exit 2]
+=== class
+class Dog
+end
+---
+stdin:1:1 - syntax error
+Caiman does not use `class` here. Write `kind` instead.
+  1 | class Dog
+    | ^
+[exit 2]
+=== self
+kind A()
+    fun f() => self.x
+end
+---
+stdin:2:16 - syntax error
+Caiman does not use `self` here. Write `my` instead.
+  2 |     fun f() => self.x
+    |                ^
+[exit 2]
+=== star star
+print(2 ** 3)
+---
+stdin:1:9 - syntax error
+Caiman does not use `**` here. Write `^` instead.
+  1 | print(2 ** 3)
+    |         ^
+[exit 2]
+=== plus plus
+let i = 0
+i++
+---
+stdin:2:2 - syntax error
+Caiman does not use `++` here. Write `+= 1` instead.
+  2 | i++
+    |  ^
+[exit 2]
+=== single and
+print(true & false)
+---
+stdin:1:12 - syntax error
+Caiman does not use `&` here. Write `&&` instead.
+  1 | print(true & false)
+    |            ^
+[exit 2]
+=== missing end
+when 1 > 0
+    print(1)
+---
+stdin:1:1 - syntax error
+The `when` that starts on line 1 has no `end`.
+  1 | when 1 > 0
+    | ^
+[exit 2]
+=== extra end
+print(1)
+end
+---
+stdin:2:1 - syntax error
+This `end` closes nothing. Check for an extra `end` above.
+  2 | end
+    | ^
+[exit 2]
+=== stray else
+else
+---
+stdin:1:1 - syntax error
+This `else` does not belong to a `when` or `pick`.
+  1 | else
+    | ^
+[exit 2]
+=== stray rescue
+rescue e
+---
+stdin:1:1 - syntax error
+`rescue` and `always` belong inside a `try` block.
+  1 | rescue e
+    | ^
+[exit 2]
+=== else form
+when 1 > 2
+    print(1)
+else => print(2)
+---
+stdin:3:6 - syntax error
+This `when` uses a block, so its `else` needs a block too. Start a new line after `else`.
+  3 | else => print(2)
+    |      ^
+[exit 2]
+=== missing paren
+print((1 + 2)
+---
+stdin:1:14 - syntax error
+A closing `)` is missing.
+  1 | print((1 + 2)
+    |              ^
+[exit 2]
+=== missing bracket
+print([1, 2
+let x = 1)
+---
+stdin:1:12 - syntax error
+A closing `]` is missing.
+  1 | print([1, 2
+    |            ^
+[exit 2]
+=== bad name
+let 5 = 3
+---
+stdin:1:5 - syntax error
+A name is needed here.
+  1 | let 5 = 3
+    |     ^
+[exit 2]
+=== reserved
+let end = 3
+---
+stdin:1:5 - syntax error
+`end` is a Caiman word and cannot be used as a name.
+  1 | let end = 3
+    |     ^
+[exit 2]
+=== arrow line
+let f = x =>
+    x + 1
+---
+stdin:1:11 - syntax error
+What follows `=>` must be on the same line. For several lines, leave out `=>` and finish with `end`; a function value is `fun (x)` ... `end`.
+  1 | let f = x =>
+    |           ^
+[exit 2]
+=== body
+fun f() print(1)
+---
+stdin:1:9 - syntax error
+After `fun`, start a new line and finish with `end`, or write one statement after `=>`.
+  1 | fun f() print(1)
+    |         ^
+[exit 2]
+=== params
+fun f
+end
+---
+stdin:1:6 - syntax error
+Write the parameters in parentheses, as in `fun add(a, b)`.
+  1 | fun f
+    |      ^
+[exit 2]
+=== rest last
+fun f(...a, b) => a
+---
+stdin:1:13 - syntax error
+The name with `...` must come last.
+  1 | fun f(...a, b) => a
+    |             ^
+[exit 2]
+=== default last
+fun f(a = 1, b) => a
+---
+stdin:1:14 - syntax error
+`b` needs a default value because the parameter before it has one.
+  1 | fun f(a = 1, b) => a
+    |              ^
+[exit 2]
+=== twice
+let x = 1
+let x = 2
+---
+stdin:2:5 - syntax error
+`x` is already defined here. To change it, write `x = ...` without `let`.
+  2 | let x = 2
+    |     ^
+[exit 2]
+=== map key
+print({+: 1})
+---
+stdin:1:8 - syntax error
+A map entry starts with a name, a text or a number, as in `{name: "Kai"}`.
+  1 | print({+: 1})
+    |        ^
+[exit 2]
+=== map colon
+print({"a" 1})
+---
+stdin:1:12 - syntax error
+Put `:` and a value after the key.
+  1 | print({"a" 1})
+    |            ^
+[exit 2]
+=== each as
+each [1, 2]
+    print(1)
+end
+---
+stdin:1:12 - syntax error
+Name each item after `as`, as in `each items as item`.
+  1 | each [1, 2]
+    |            ^
+[exit 2]
+=== each value
+let a = each [1] as x
+---
+stdin:1:22 - syntax error
+To collect values, write `=>` and the value, as in `each nums as n => n * 2`.
+  1 | let a = each [1] as x
+    |                      ^
+[exit 2]
+=== each two words
+print(each [1] as x where x > 0)
+---
+stdin:1:32 - syntax error
+To collect values, write `=>` and the value, as in `each nums as n => n * 2`.
+  1 | print(each [1] as x where x > 0)
+    |                                ^
+[exit 2]
+=== cond colon
+print(true ? 1)
+---
+stdin:1:15 - syntax error
+`test ? a : b` needs `:` and a second value.
+  1 | print(true ? 1)
+    |               ^
+[exit 2]
+=== try value
+let x = try number("a")
+---
+stdin:1:24 - syntax error
+As a value, `try` needs a fallback: `try number(x) else 0`.
+  1 | let x = try number("a")
+    |                        ^
+[exit 2]
+=== try rescue
+try
+    print(1)
+end
+---
+stdin:2:13 - syntax error
+A `try` block needs `rescue` or `always`.
+  2 |     print(1)
+    |             ^
+[exit 2]
+=== base
+kind A()
+    fun f() => base
+end
+---
+stdin:2:20 - syntax error
+Use `base` to call the parent's version of a method, as in `base.text()`.
+  2 |     fun f() => base
+    |                    ^
+[exit 2]
+=== not paren
+let a = 1
+let b = 2
+print(!a == b)
+---
+stdin:3:7 - syntax error
+Add parentheses to show what `!` applies to: `!(a == b)` or `(!a) == b`.
+  3 | print(!a == b)
+    |       ^
+[exit 2]
+=== chain
+print(1 < 2 < 3)
+---
+stdin:1:13 - syntax error
+Comparisons do not chain. Write `x in 1..10`, or join two comparisons with `&&`.
+  1 | print(1 < 2 < 3)
+    |             ^
+[exit 2]
+=== arm
+let x = pick 3
+    3
+    else => 1
+end
+---
+stdin:2:6 - syntax error
+When `pick` produces a value, each line needs `=>` and a value.
+  2 |     3
+    |      ^
+[exit 2]
+=== pick else
+let x = pick 3
+    3 => 1
+end
+---
+stdin:1:9 - syntax error
+When `pick` produces a value, it needs a last line `else => ...`.
+  1 | let x = pick 3
+    |         ^
+[exit 2]
+=== pick empty
+pick 3
+end
+---
+stdin:1:1 - syntax error
+This `pick` has no choices.
+  1 | pick 3
+    | ^
+[exit 2]
+=== else last
+let x = pick 3
+    else => 1
+    3 => 2
+end
+---
+stdin:3:5 - syntax error
+`else` must be the last line of `pick`.
+  3 |     3 => 2
+    |     ^
+[exit 2]
+=== const value
+const A
+---
+stdin:1:8 - syntax error
+Give it a value with `=`.
+  1 | const A
+    |        ^
+[exit 2]
+=== assign target
+1 + 1 = 2
+---
+stdin:1:3 - syntax error
+This cannot be assigned to. To define a function, write `fun add(a, b) => a + b`.
+  1 | 1 + 1 = 2
+    |   ^
+[exit 2]
+=== assign call
+add(a, b) = a + b
+---
+stdin:1:1 - syntax error
+This cannot be assigned to. To define a function, write `fun add(a, b) => a + b`.
+  1 | add(a, b) = a + b
+    | ^
+[exit 2]
+=== safe assign
+let a = null
+a?.b = 1
+---
+stdin:2:4 - syntax error
+Use `.` rather than `?.` on the left of `=`.
+  2 | a?.b = 1
+    |    ^
+[exit 2]
+=== route
+serve 8080
+    print(1)
+end
+---
+stdin:1:11 - syntax error
+Inside `serve`, write routes such as `GET "/hello" => "Hi"`.
+  1 | serve 8080
+    |           ^
+[exit 2]
+=== route path
+serve 8080
+    GET "hello" => 1
+end
+---
+stdin:2:9 - syntax error
+A route path starts with `/`.
+  2 |     GET "hello" => 1
+    |         ^
+[exit 2]
+=== kind member
+kind A()
+    print(1)
+end
+---
+stdin:1:9 - syntax error
+Inside `kind`, write `let` fields and `fun` methods.
+  1 | kind A()
+    |         ^
+[exit 2]
+=== kind from
+kind A() from
+end
+---
+stdin:1:14 - syntax error
+Write the parent kind and its values, as in `kind Dog(name) from Animal(name)`.
+  1 | kind A() from
+    |              ^
+[exit 2]
+=== use path
+use math
+---
+stdin:1:5 - syntax error
+Write the file in quotes, as in `use "tools.cai" as tools`.
+  1 | use math
+    |     ^
+[exit 2]
+=== use as
+use "my-tools.cai"
+---
+stdin:1:5 - syntax error
+Add a name with `as`, because this file name cannot be used as one.
+  1 | use "my-tools.cai"
+    |     ^
+[exit 2]
+=== test name
+test adds
+end
+---
+stdin:1:6 - syntax error
+Give the test a name in quotes, as in `test "adds numbers"`.
+  1 | test adds
+    |      ^
+[exit 2]
+=== spread
+let x = ...[1]
+---
+stdin:1:9 - syntax error
+`...` cannot go here.
+  1 | let x = ...[1]
+    |         ^
+[exit 2]
+=== open text
+print("hello)
+---
+stdin:1:7 - syntax error
+The closing " is missing.
+  1 | print("hello)
+    |       ^
+[exit 2]
+=== open long text
+print("""
+hello)
+---
+stdin:1:7 - syntax error
+The closing """ is missing.
+  1 | print("""
+    |       ^
+[exit 2]
+=== open brace
+print("a {1 + 2")
+---
+stdin:1:16 - syntax error
+The closing " is missing.
+  1 | print("a {1 + 2")
+    |                ^
+[exit 2]
+=== empty braces
+print("a {}")
+---
+stdin:1:10 - syntax error
+`{}` inside a text needs a value. To write the characters themselves, use `\{\}`.
+  1 | print("a {}")
+    |          ^
+[exit 2]
+=== lone brace
+print("a }")
+---
+stdin:1:10 - syntax error
+`}` has no matching `{`. To write the character itself, use `\}`.
+  1 | print("a }")
+    |          ^
+[exit 2]
+=== escape
+print("C:\qwe")
+---
+stdin:1:10 - syntax error
+`\q` is not a known escape. For a backslash, write `\\` or use '...' quotes.
+  1 | print("C:\qwe")
+    |          ^
+[exit 2]
+=== bad number
+print(12abc)
+---
+stdin:1:7 - syntax error
+This number is not written correctly.
+  1 | print(12abc)
+    |       ^
+[exit 2]
+=== two dots number
+print(1.2.3)
+---
+stdin:1:7 - syntax error
+This number is not written correctly.
+  1 | print(1.2.3)
+    |       ^
+[exit 2]
+=== bad char
+print(1 @ 2)
+---
+stdin:1:9 - syntax error
+`@` is not used in Caiman.
+  1 | print(1 @ 2)
+    |         ^
+[exit 2]
+=== look-alike quote
+print(“hello”)
+---
+stdin:1:7 - syntax error
+`“` looks right but is a different character. Type " instead.
+  1 | print(“hello”)
+    |       ^
+[exit 2]
+=== look-alike paren
+print(（1）)
+---
+stdin:1:7 - syntax error
+`（` looks right but is a different character. Type ( instead.
+  1 | print(（1）)
+    |       ^
+[exit 2]
+=== look-alike comma
+print(1， 2)
+---
+stdin:1:8 - syntax error
+`，` looks right but is a different character. Type , instead.
+  1 | print(1， 2)
+    |        ^
+[exit 2]
+=== unknown
+print(totl)
+---
+stdin:1:7 - syntax error
+`totl` is not defined. Create it with `let totl = ...`.
+  1 | print(totl)
+    |       ^
+[exit 2]
+=== did you mean
+let total = 1
+print(totl)
+---
+stdin:2:7 - syntax error
+`totl` is not defined. Did you mean `total`?
+  2 | print(totl)
+    |       ^
+[exit 2]
+=== assign new
+x = 1
+---
+stdin:1:1 - syntax error
+`x` does not exist yet. The first time, write `let x = ...`.
+  1 | x = 1
+    | ^
+[exit 2]
+=== const
+const A = 1
+A = 2
+---
+stdin:2:1 - syntax error
+`A` cannot be changed.
+  2 | A = 2
+    | ^
+[exit 2]
+=== change fun
+fun f() => 1
+f = 2
+---
+stdin:2:1 - syntax error
+`f` cannot be changed.
+  2 | f = 2
+    | ^
+[exit 2]
+=== unused
+1 + 2
+---
+stdin:1:1 - syntax error
+The result of this line is not used. Show it with `print`, or store it with `let`.
+  1 | 1 + 2
+    | ^
+[exit 2]
+=== unused equal
+let x = 1
+x == 2
+---
+stdin:2:3 - syntax error
+This only compares. To change the value, use a single `=`.
+  2 | x == 2
+    |   ^
+[exit 2]
+=== unused name
+fun f() => 1
+f
+---
+stdin:2:1 - syntax error
+This line does nothing. To call it, write `f()`.
+  2 | f
+    | ^
+[exit 2]
+=== unreachable
+fun f()
+    give 1
+    print(2)
+end
+---
+stdin:3:5 - syntax error
+This line can never run, because the line above always leaves the block.
+  3 |     print(2)
+    |     ^
+[exit 2]
+=== give outside
+give 1
+---
+stdin:1:1 - syntax error
+`give` only works inside a function.
+  1 | give 1
+    | ^
+[exit 2]
+=== stop outside
+stop
+---
+stdin:1:1 - syntax error
+`stop` only works inside a loop.
+  1 | stop
+    | ^
+[exit 2]
+=== my outside
+print(my.name)
+---
+stdin:1:7 - syntax error
+`my` only works inside a method of a `kind`.
+  1 | print(my.name)
+    |       ^
+[exit 2]
+=== use inside
+when true
+    use "a.cai" as a
+end
+---
+stdin:2:5 - syntax error
+`use` must be at the top level of the file, outside any block.
+  2 |     use "a.cai" as a
+    |     ^
+[exit 2]
+=== too few
+fun add(a, b) => a + b
+print(add(1))
+---
+stdin:2:7 - error
+`add` needs this many values: 2. It got 1.
+  2 | print(add(1))
+    |       ^
+[exit 1]
+=== too many
+fun add(a, b = 1) => a + b
+print(add(1, 2, 3))
+---
+stdin:2:7 - error
+`add` needs this many values: 1-2. It got 3.
+  2 | print(add(1, 2, 3))
+    |       ^
+[exit 1]
+=== built-in count
+print(count())
+---
+stdin:1:7 - error
+`count` needs this many values: 1. It got 0.
+  1 | print(count())
+    |       ^
+[exit 1]
+=== argument type
+print("a".repeat("b"))
+---
+stdin:1:11 - error
+`repeat` needs a whole number here, but got a text.
+  1 | print("a".repeat("b"))
+    |           ^
+[exit 1]
+=== whole number
+print("a".repeat(1.5))
+---
+stdin:1:11 - error
+`repeat` needs a whole number here, but got a number.
+  1 | print("a".repeat(1.5))
+    |           ^
+[exit 1]
+=== not callable
+let x = 5
+x()
+---
+stdin:2:1 - error
+Only functions can be called, and this is a number.
+  2 | x()
+    | ^
+[exit 1]
+=== depth
+fun f(n) => f(n + 1) + 1
+f(0)
+---
+stdin:1:13 - error
+Too many nested calls. Check when the function stops calling itself.
+  1 | fun f(n) => f(n + 1) + 1
+    |             ^
+  in f, called from stdin line 1
+[exit 1]
+=== numbers
+print([1] - 2)
+---
+stdin:1:11 - error
+`-` needs two numbers, but got a list and a number.
+  1 | print([1] - 2)
+    |           ^
+[exit 1]
+=== minus text
+print(-"a")
+---
+stdin:1:7 - error
+`-` needs a number, but got a text.
+  1 | print(-"a")
+    |       ^
+[exit 1]
+=== add text
+let total = 5
+print("total " + total)
+---
+stdin:2:16 - error
+Cannot add a text and a number. Put the value inside the text: "total {x}".
+  2 | print("total " + total)
+    |                ^
+[exit 1]
+=== add number
+print(1 + "a")
+---
+stdin:1:9 - error
+Cannot add a text and a number. Put the value inside the text: "total {x}".
+  1 | print(1 + "a")
+    |         ^
+[exit 1]
+=== condition
+let x = 5
+when x => print(1)
+---
+stdin:2:6 - error
+A condition must be true or false, but this is a number. Compare it, as in `x != null` or `count(x) > 0`.
+  2 | when x => print(1)
+    |      ^
+[exit 1]
+=== order
+print(1 < "a")
+---
+stdin:1:9 - error
+Cannot order a number and a text. Compare numbers with numbers and texts with texts.
+  1 | print(1 < "a")
+    |         ^
+[exit 1]
+=== in
+print(1 in 5)
+---
+stdin:1:9 - error
+`in` needs a list, map, range or text on the right, but got a number.
+  1 | print(1 in 5)
+    |         ^
+[exit 1]
+=== is
+print(1 is 5)
+---
+stdin:1:9 - error
+`is` needs a `kind` on the right, but got a number. For other types, use `typeof(x) == "text"`.
+  1 | print(1 is 5)
+    |         ^
+[exit 1]
+=== zero
+print(1 / 0)
+---
+stdin:1:9 - error
+Cannot divide by zero.
+  1 | print(1 / 0)
+    |         ^
+[exit 1]
+=== zero mod
+print(5 % 0)
+---
+stdin:1:9 - error
+Cannot divide by zero.
+  1 | print(5 % 0)
+    |         ^
+[exit 1]
+=== no result
+print((-1) ^ 0.5)
+---
+stdin:1:12 - error
+This calculation has no real result.
+  1 | print((-1) ^ 0.5)
+    |            ^
+[exit 1]
+=== sqrt
+print((-1).sqrt())
+---
+stdin:1:12 - error
+This calculation has no real result.
+  1 | print((-1).sqrt())
+    |            ^
+[exit 1]
+=== range type
+print(list("a".."b"))
+---
+stdin:1:15 - error
+A range needs numbers, but got a text.
+  1 | print(list("a".."b"))
+    |               ^
+[exit 1]
+=== step
+print(list(1..2 by 0))
+---
+stdin:1:13 - error
+The step after `by` cannot be 0.
+  1 | print(list(1..2 by 0))
+    |             ^
+[exit 1]
+=== spread type
+print([...5])
+---
+stdin:1:8 - error
+`...` cannot spread a number here.
+  1 | print([...5])
+    |        ^
+[exit 1]
+=== key
+let m = {}
+m[[1]] = 2
+---
+stdin:2:2 - error
+A map key must be a text, a number or true/false, but got a list.
+  2 | m[[1]] = 2
+    |  ^
+[exit 1]
+=== repeat
+repeat -1 => print(1)
+---
+stdin:1:8 - error
+`repeat` needs a whole number from 0 up, but got -1.
+  1 | repeat -1 => print(1)
+    |        ^
+[exit 1]
+=== each number
+each 5 as x => print(x)
+---
+stdin:1:6 - error
+To count, write `repeat 5 as i` or `each 1..5 as n`.
+  1 | each 5 as x => print(x)
+    |      ^
+[exit 1]
+=== each null
+each null as x => print(x)
+---
+stdin:1:6 - error
+Cannot go through null. Use a list, map, range or text.
+  1 | each null as x => print(x)
+    |      ^
+[exit 1]
+=== null field
+let u = null
+print(u.name)
+---
+stdin:2:9 - error
+Cannot read `name` from null. If the value may be missing, write `?.name`.
+  2 | print(u.name)
+    |         ^
+[exit 1]
+=== null index
+let u = null
+print(u[0])
+---
+stdin:2:8 - error
+Cannot read an item from null.
+  2 | print(u[0])
+    |        ^
+[exit 1]
+=== null method
+let u = null
+u.go()
+---
+stdin:2:3 - error
+Cannot read `go` from null. If the value may be missing, write `?.go`.
+  2 | u.go()
+    |   ^
+[exit 1]
+=== no member
+print([1].nothing)
+---
+stdin:1:11 - error
+There is no `nothing` on a list.
+  1 | print([1].nothing)
+    |           ^
+[exit 1]
+=== no method
+print("a".nothing())
+---
+stdin:1:11 - error
+There is no `nothing` on a text.
+  1 | print("a".nothing())
+    |           ^
+[exit 1]
+=== append
+let a = []
+a.append(1)
+---
+stdin:2:3 - error
+Caiman does not use `append` here. Write `add` instead.
+  2 | a.append(1)
+    |   ^
+[exit 1]
+=== no field
+kind A()
+    let x = 1
+end
+A().y = 2
+---
+stdin:4:5 - error
+`A` has no field `y`. Add `let y = ...` inside the kind.
+  4 | A().y = 2
+    |     ^
+[exit 1]
+=== no field read
+kind A()
+    let x = 1
+end
+print(A().y)
+---
+stdin:4:11 - error
+There is no `y` on an A.
+  4 | print(A().y)
+    |           ^
+[exit 1]
+=== no base
+kind A()
+    fun f() => 1
+end
+kind B() from A()
+    fun g() => base.g()
+end
+B().g()
+---
+stdin:5:16 - error
+The parent has no method `g`.
+  5 |     fun g() => base.g()
+    |                ^
+  in g, called from stdin line 7
+[exit 1]
+=== set field
+let x = 5
+x.y = 1
+---
+stdin:2:3 - error
+Cannot set `y` on a number.
+  2 | x.y = 1
+    |   ^
+[exit 1]
+=== length
+print([1].length)
+---
+stdin:1:11 - error
+To get the size, write `count(x)` instead of `.length`.
+  1 | print([1].length)
+    |           ^
+[exit 1]
+=== method without call
+let f = [1].sort
+print(f)
+---
+stdin:1:13 - error
+Add parentheses to call it: `.sort()`.
+  1 | let f = [1].sort
+    |             ^
+[exit 1]
+=== module name
+print(math.nope(1))
+---
+stdin:1:12 - error
+`math` has no public name `nope`.
+  1 | print(math.nope(1))
+    |            ^
+[exit 1]
+=== not yet
+fun f() => later
+print(f())
+let later = 1
+---
+stdin:1:12 - error
+`later` is used before it gets a value.
+  1 | fun f() => later
+    |            ^
+  in f, called from stdin line 2
+[exit 1]
+=== index
+let a = [1, 2]
+print(a[2])
+---
+stdin:2:8 - error
+Position 2 is outside. There are 2 items, counted from 0.
+  2 | print(a[2])
+    |        ^
+[exit 1]
+=== index set
+let a = [1, 2]
+a[5] = 1
+---
+stdin:2:2 - error
+Position 5 is outside. There are 2 items, counted from 0.
+  2 | a[5] = 1
+    |  ^
+[exit 1]
+=== index type
+let x = 5
+print(x[0])
+---
+stdin:2:8 - error
+Cannot use `[ ]` on a number.
+  2 | print(x[0])
+    |        ^
+[exit 1]
+=== index number
+print([1]["a"])
+---
+stdin:1:10 - error
+A position must be a whole number, but got a text.
+  1 | print([1]["a"])
+    |          ^
+[exit 1]
+=== text set
+let t = "abc"
+t[0] = "x"
+---
+stdin:2:2 - error
+Items of a text cannot be replaced.
+  2 | t[0] = "x"
+    |  ^
+[exit 1]
+=== slice
+print([1, 2][0.5])
+---
+stdin:1:13 - error
+Positions must be whole numbers, as in `a[1..3]`.
+  1 | print([1, 2][0.5])
+    |             ^
+[exit 1]
+=== empty list
+[].pop()
+---
+stdin:1:4 - error
+`pop` needs a list with at least one item.
+  1 | [].pop()
+    |    ^
+[exit 1]
+=== empty separator
+print("a".split(""))
+---
+stdin:1:11 - error
+The text to look for cannot be empty. To split into characters, use `.chars()`.
+  1 | print("a".split(""))
+    |           ^
+[exit 1]
+=== pad
+print("a".padleft(5, "ab"))
+---
+stdin:1:11 - error
+`padleft` fills with exactly one character.
+  1 | print("a".padleft(5, "ab"))
+    |           ^
+[exit 1]
+=== digits
+print((1.5).fixed(20))
+---
+stdin:1:13 - error
+The number of decimals must be from 0 to 15.
+  1 | print((1.5).fixed(20))
+    |             ^
+[exit 1]
+=== char
+print((-1).char())
+---
+stdin:1:12 - error
+There is no character with this code.
+  1 | print((-1).char())
+    |            ^
+[exit 1]
+=== number text
+print(number("12a"))
+---
+stdin:1:7 - error
+Cannot turn "12a" into a number.
+  1 | print(number("12a"))
+    |       ^
+[exit 1]
+=== count
+print(count(5))
+---
+stdin:1:7 - error
+Cannot count a number. Use a list, map, range or text.
+  1 | print(count(5))
+    |       ^
+[exit 1]
+=== exit
+exit(300)
+---
+stdin:1:1 - error
+`exit` needs a whole number from 0 to 255.
+  1 | exit(300)
+    | ^
+[exit 1]
+=== status
+print(reply(20, "x"))
+---
+stdin:1:7 - error
+An HTTP status must be from 100 to 599.
+  1 | print(reply(20, "x"))
+    |       ^
+[exit 1]
+=== random
+print(random.int(5, 1))
+---
+stdin:1:14 - error
+`random.int(a, b)` needs whole numbers with a no larger than b.
+  1 | print(random.int(5, 1))
+    |              ^
+[exit 1]
+=== bits
+print(bit.and(1.5, 2))
+---
+stdin:1:11 - error
+Bit operations need whole numbers that fit in 32 bits, and shifts from 0 to 31.
+  1 | print(bit.and(1.5, 2))
+    |           ^
+[exit 1]
+=== check
+check 1 > 2
+---
+stdin:1:9 - error
+check failed
+  left:  1
+  right: 2
+  1 | check 1 > 2
+    |         ^
+[exit 1]
+=== check equal
+check [1, 2] == [1, 3], "lists differ"
+---
+stdin:1:14 - error
+lists differ
+check failed
+  left:  [1, 2]
+  right: [1, 3]
+  1 | check [1, 2] == [1, 3], "lists differ"
+    |              ^
+[exit 1]
+=== check value
+check false
+---
+stdin:1:7 - error
+check failed: the value is false
+  1 | check false
+    |       ^
+[exit 1]
+=== destructure count
+let [a, b] = [1, 2, 3]
+---
+stdin:1:1 - error
+There are 2 names on the left but 3 values.
+  1 | let [a, b] = [1, 2, 3]
+    | ^
+[exit 1]
+=== destructure type
+let [a, b] = 5
+---
+stdin:1:1 - error
+This needs a list, but got a number.
+  1 | let [a, b] = 5
+    | ^
+[exit 1]
+=== destructure map
+let {a} = 5
+---
+stdin:1:1 - error
+This needs a map, but got a number.
+  1 | let {a} = 5
+    | ^
+[exit 1]
+=== port
+serve 99999
+    GET "/" => 1
+end
+---
+stdin:1:1 - error
+A port is a whole number from 0 to 65535.
+  1 | serve 99999
+    | ^
+[exit 1]
+=== file
+print(file.read("no/such/file"))
+---
+stdin:1:12 - error
+Cannot read no/such/file.
+  1 | print(file.read("no/such/file"))
+    |            ^
+[exit 1]
+=== url
+http.get("file:///etc/passwd")
+---
+stdin:1:6 - error
+The address must start with http:// or https://.
+  1 | http.get("file:///etc/passwd")
+    |      ^
+[exit 1]
+=== header
+http.get("http://127.0.0.1:1", {headers: {"A B": 1}})
+---
+stdin:1:6 - error
+A header name or value contains a character that is not allowed.
+  1 | http.get("http://127.0.0.1:1", {headers: {"A B": 1}})
+    |      ^
+[exit 1]
+=== run missing
+system.run(["no-such-program-here"])
+---
+stdin:1:8 - error
+Cannot run no-such-program-here: No such file or directory
+  1 | system.run(["no-such-program-here"])
+    |        ^
+[exit 1]
+=== run text
+system.run("ls")
+---
+stdin:1:8 - error
+`system.run` needs a list of texts, as in `["git", "status"]`.
+  1 | system.run("ls")
+    |        ^
+[exit 1]
+=== json
+json.parse("[1, 2")
+---
+stdin:1:6 - error
+This is not valid JSON (line 1, column 6).
+  1 | json.parse("[1, 2")
+    |      ^
+[exit 1]
+=== json type
+json.text(count)
+---
+stdin:1:6 - error
+JSON cannot hold a function.
+  1 | json.text(count)
+    |      ^
+[exit 1]
+=== json loop
+let a = []
+a.add(a)
+json.text(a)
+---
+stdin:3:6 - error
+This value is nested too deeply for JSON, or contains itself.
+  3 | json.text(a)
+    |      ^
+[exit 1]
+=== fail text
+fail "out of stock"
+---
+stdin:1:1 - error
+out of stock
+  1 | fail "out of stock"
+    | ^
+[exit 1]
+=== fail map
+fail {code: 5}
+---
+stdin:1:1 - error
+{code: 5}
+  1 | fail {code: 5}
+    | ^
+[exit 1]
+=== calls
+fun inner(x) => x / 0
+fun outer(x)
+    give inner(x)
+end
+outer(1)
+---
+stdin:1:19 - error
+Cannot divide by zero.
+  1 | fun inner(x) => x / 0
+    |                   ^
+  in inner, called from stdin line 3
+  in outer, called from stdin line 5
+[exit 1]
+=== repeat text too big
+let t = "x".repeat(500000000)
+print(count(t + t))
+---
+stdin:2:15 - error
+This text would be too long.
+  2 | print(count(t + t))
+    |               ^
+[exit 1]
+=== rest name in the middle
+let [...a, b] = [1, 2]
+---
+stdin:1:9 - syntax error
+The name with `...` must come last.
+  1 | let [...a, b] = [1, 2]
+    |         ^
+[exit 2]
+=== rest needs enough values
+let [a, b, ...c] = [1]
+---
+stdin:1:1 - error
+The left side needs at least 2 values but got 1.
+  1 | let [a, b, ...c] = [1]
+    | ^
+[exit 1]
+=== rest of something else
+let [a, ...b] = "text"
+---
+stdin:1:1 - error
+This needs a list, but got a text.
+  1 | let [a, ...b] = "text"
+    | ^
+[exit 1]
+=== rest without a name
+let [a, ...] = [1]
+---
+stdin:1:12 - syntax error
+A name is needed here.
+  1 | let [a, ...] = [1]
+    |            ^
+[exit 2]
+=== rest in a map
+let {a, ...b} = {a: 1}
+---
+stdin:1:9 - syntax error
+A closing `}` is missing.
+  1 | let {a, ...b} = {a: 1}
+    |         ^
+[exit 2]
+=== print without parentheses
+print "hi"
+---
+stdin:1:1 - syntax error
+`print` needs parentheses: `print("text")`.
+  1 | print "hi"
+    | ^
+[exit 2]
+=== print a name without parentheses
+let a = 1
+when a == 1 => print a
+---
+stdin:2:16 - syntax error
+`print` needs parentheses: `print("text")`.
+  2 | when a == 1 => print a
+    |                ^
+[exit 2]
+=== print alone
+print
+---
+stdin:1:1 - syntax error
+`print` needs parentheses: `print("text")`.
+  1 | print
+    | ^
+[exit 2]

@@ -1,1 +1,1 @@
-{"name":"caiman-smoke","displayName":"Caiman checks","publisher":"local-testing","version":"0.0.1","engines":{"vscode":"^1.85.0"},"main":"./index.js","activationEvents":[]}
+{ "name": "caiman-tests", "version": "0.0.0", "publisher": "caiman-local", "private": true, "engines": { "vscode": "^1.85.0" }, "main": "./index.js" }

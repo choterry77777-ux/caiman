@@ -1,0 +1,15 @@
+-- Kinds that share a method. Loaded by shapes_test.cai.
+kind Shape(name)
+    fun area() => 0
+    fun text() => "{my.name} of {my.area().round(2)}"
+end
+
+kind Circle(radius) from Shape("circle")
+    fun area() => math.pi * my.radius ^ 2
+end
+
+kind Box(width, height = width) from Shape("box")
+    fun area() => my.width * my.height
+end
+
+fun largest(shapes) => shapes.sort(s => -s.area()).first()

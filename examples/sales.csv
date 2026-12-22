@@ -1,5 +1,6 @@
-name,price,qty
-노트,2500,2
-볼펜,800,1
-볼펜,800,3
-지우개,700,1
+region,product,amount
+north,tea,1200
+south,coffee,3400
+north,coffee,900
+south,tea,2100
+east,tea,1500

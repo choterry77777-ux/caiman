@@ -1,2 +1,0 @@
-each 1..5 as n:
-    print("★" * n)

@@ -1,30 +1,29 @@
-// ./caiman examples/sales.cai --min 2000 --json
-import argparse
-import csv
-from pathlib import Path
+-- Sums the amounts in a CSV file by one of its columns.
+-- caiman examples/sales.cai examples/sales.csv region
+when count(args) != 2
+    warn("usage: caiman sales.cai FILE COLUMN")
+    exit(2)
+end
+let [path, column] = args
 
-main(argv):
-    parser = argparse.ArgumentParser(description="판매 CSV에서 품목별 매출을 집계합니다.")
-    parser.add_argument("path", nargs="?", default=Path(__file__).with_name("sales.csv"), type=Path)
-    parser.add_argument("--min", type=int, default=0, help="출력할 최소 매출")
-    parser.add_argument("--json", action="store_true", help="한 줄 JSON 출력")
-    options = parser.parse_args(argv)
-    totals = {}
-    with (options.path.open(encoding="utf-8-sig", newline="") as file):
-        each csv.DictReader(file) as row:
-            name = row["name"]
-            amount = int(row["price"]) * int(row["qty"])
-            totals[name] = totals.get(name, 0) + amount
-    result = {name: amount for name, amount of totals.items() if amount >= options.min}
-    when options.json:
-        print(json.stringify(result))
-    else:
-        each sorted(result.items()) as name, amount:
-            print(f"{name}  {amount:,}원")
+fun read_table(path)
+    let [header, ...rows] = file.read(path).trim().lines().map(line => line.split(","))
+    give rows.map(row => as_map(header, row))
+end
+fun as_map(names, values)
+    let row = {}
+    each names.zip(values) as [name, value] => row[name] = value
+    give row
+end
 
-when __name__ == "__main__":
-    try:
-        main(args)
-    catch ((OSError, ValueError, KeyError) as err):
-        warn("판매 자료를 확인하세요. " + str(err))
-        exit(1)
+let table = read_table(path)
+when !table[0].has(column)
+    warn("There is no column {column}. Choose from: {table[0].keys().join(", ")}")
+    exit(1)
+end
+
+let groups = table.group(row => row[column])
+each groups.keys().sort() as name
+    let total = groups[name].map(row => number(row.amount)).sum()
+    print("{name.padright(10)}{total.commas().padleft(8)}")
+end

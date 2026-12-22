@@ -1,27 +1,69 @@
-PYTHON ?= python3
-VSCE ?= vsce
+CC ?= cc
+CFLAGS ?= -O2
+WARN = -std=gnu11 -Wall -Wextra -Wshadow -Wno-missing-field-initializers
+SRC = src/lex.c src/parse.c src/compile.c src/value.c src/vm.c src/lib.c src/json.c
+POSIX = src/posix.c src/main.c
+HEADERS = src/caiman.h src/messages.h src/ops.h
+PREFIX ?= /usr/local
+LIBS = -lm
+ifeq ($(shell uname),Darwin)
+LIBS += -ledit
+endif
 
-.PHONY: all cli test check-guide guide web extension test-editor
-all: cli
+caiman: $(SRC) $(POSIX) $(HEADERS)
+	$(CC) $(WARN) $(CFLAGS) -o $@ $(SRC) $(POSIX) $(LIBS)
 
-cli:
-	$(PYTHON) scripts/build.py
+build/caiman-asan: $(SRC) $(POSIX) $(HEADERS)
+	@mkdir -p build
+	$(CC) $(WARN) -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -DCAIMAN_CLEANUP -o $@ $(SRC) $(POSIX) $(LIBS)
 
-test: cli
-	$(PYTHON) -B -m unittest discover -s tests -p 'test_*.py'
-	./caiman test examples
+asan: build/caiman-asan
 
-guide:
-	$(PYTHON) scripts/guide.py
+# Needs a clang with the wasm32 target and wasm-ld, for example Homebrew's llvm and lld.
+WASM_CC ?= /opt/homebrew/opt/llvm/bin/clang
+WASM_LD ?= /opt/homebrew/bin/wasm-ld
+wasm: build/caiman.wasm
+build/caiman.wasm: $(SRC) $(HEADERS) wasm/host.c wasm/libc.c wasm/include/stdlib.h wasm/include/string.h
+	@mkdir -p build
+	$(WASM_CC) --target=wasm32 $(WARN) -O2 -flto -ffreestanding -fvisibility=hidden -mbulk-memory -isystem wasm/include -nostdlib \
+	  -fuse-ld=$(WASM_LD) -Wl,--no-entry -Wl,--gc-sections -Wl,--strip-all -Wl,-z,stack-size=1048576 -Wl,--max-memory=134217728 \
+	  -o $@ $(SRC) wasm/host.c wasm/libc.c
 
-check-guide: cli
-	$(PYTHON) -B scripts/check-guide.py
+# Four parts at a time, so the whole suite takes a few seconds.
+check-with = for i in 1 2 3 4; do ./caiman tests/run.cai $(1) $$i/4 & p="$$p $$!"; done; \
+	$(1) test tests & p="$$p $$!"; $(1) test examples & p="$$p $$!"; \
+	for g in GUIDE.*.md AI.md; do ./caiman tests/guide.cai $(1) $$g & p="$$p $$!"; done; \
+	r=0; for i in $$p; do wait $$i || r=1; done; exit $$r
 
-web:
-	$(PYTHON) scripts/web.py
+test: caiman
+	@$(call check-with,./caiman)
 
-extension: cli
-	VSCE="$(VSCE)" ./scripts/package-extension.sh
+test-asan: caiman build/caiman-asan
+	@$(call check-with,./build/caiman-asan)
 
-test-editor: extension
-	./scripts/test-editor.sh
+test-stress: caiman build/caiman-asan
+	@export CAIMAN_GC_STRESS=1; ./build/caiman-asan test tests
+
+# HTTP server, command line and interactive mode
+test-server: caiman
+	python3 tests/server_test.py ./caiman
+
+test-wasm: build/caiman.wasm
+	node tests/wasm_test.mjs
+
+# macOS with VS Code: installs the packed extension in a temporary profile
+test-editor: caiman
+	node tests/editor_test.mjs
+	sh tests/vscode/run.sh
+
+package: build/caiman.wasm
+	python3 scripts/package.py
+
+install: caiman
+	install -d $(DESTDIR)$(PREFIX)/bin
+	install -m 755 caiman $(DESTDIR)$(PREFIX)/bin/caiman
+
+clean:
+	rm -rf caiman build dist
+
+.PHONY: asan wasm test test-asan test-stress test-server test-wasm test-editor package install clean

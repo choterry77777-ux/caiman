@@ -1,0 +1,33 @@
+name: build
+on:
+  push:
+    branches: [main, caiman-3]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, arch: x64 }
+          - { runner: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: make && make test && make test-server && node tests/editor_test.mjs
+      - run: make test-asan
+      # A static program that runs on every distribution.
+      - run: make clean && make CC=musl-gcc CFLAGS="-O2 -static -s" && make test && make test-server
+      - run: file caiman
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: caiman
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: make && make test && make test-server && node tests/editor_test.mjs

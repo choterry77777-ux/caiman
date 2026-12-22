@@ -1,0 +1,9 @@
+{
+  "Trust this workspace to run its programs.": "请先信任此工作区，然后再运行程序。",
+  "Caiman runs on macOS and Linux. On Windows, open the folder in WSL.": "Caiman 可在 macOS 和 Linux 上运行。在 Windows 上，请用 WSL 打开该文件夹。",
+  "Could not start Caiman: {0}": "无法启动 Caiman：{0}",
+  "Open a .cai file first.": "请先打开一个 .cai 文件。",
+  "Test {0}": "测试 {0}",
+  "Program arguments": "程序参数",
+  "Copied the Caiman reference. Paste it before your question to an AI assistant.": "已复制 Caiman 参考。向 AI 助手提问前先粘贴它。"
+}

@@ -1,0 +1,56 @@
+-- Runs the examples of a guide and compares what they print with the guide.
+-- Usage: caiman tests/guide.cai path/to/caiman GUIDE.en.md
+let program = args[0]
+let guide = args[1]
+let lang = guide.split(".")[-2]
+let folder = "build/guide-{lang}-{random.int(1, 1000000000)}"
+file.folder(folder)
+let where_we_are = system.run(["pwd"]).out.trim()
+let path = program.starts("/") ? program : "{where_we_are}/{program}"
+
+fun run(words, input) => system.run(["sh", "-c", "cd \"$1\" && shift && exec \"$@\"", "sh", folder, path, "--lang", lang, ...words], input)
+
+let blocks = file.read(guide).split("\n~~~")
+let total = 0
+let bad = 0
+let before = ""
+each blocks as block, i
+    when !block.starts("caiman\n") => skip
+    let code = block[7..] + "\n"
+    let after = blocks[i + 1..i + 2]
+    let shown = count(after) == 2 && after[0].trim() == "" && after[1].starts("text\n") ? after[1][5..] : null
+    total += 1
+
+    -- An example that loads a file uses the block above it.
+    when code.has("\nuse \"") || code.starts("use \"") => file.write("{folder}/{code.split("\"")[1]}", before)
+    before = code
+
+    let testing = code.starts("test \"") || code.has("\ntest \"")
+    let name = testing ? "main_test.cai" : "main.cai"
+    file.write("{folder}/{name}", code)
+    when shown == null
+        let r = run(["check", name], "")
+        when r.code != 0
+            bad += 1
+            print("FAIL {guide}\n{code}{r.err}")
+        end
+        skip
+    end
+
+    -- The guide shows the answer to ask() after its prompt.
+    let answer = ""
+    when code.has("ask(")
+        let first = shown.lines()[0]
+        answer = first.split(first.has("？ ") ? "？ " : "? ")[1]
+        shown = shown.replace(first + "\n", first[..<-count(answer)])
+    end
+    let r = run(testing ? ["test", name] : [name], answer + "\n")
+    let got = (r.out + r.err).trim()
+    when got != shown.trim()
+        bad += 1
+        print("FAIL {guide}\n{code}-- the guide shows\n{shown}\n-- got\n{got}\n")
+    end
+end
+system.run(["rm", "-r", folder])
+print("{total - bad} of {total} examples in {guide} work")
+exit(bad == 0 ? 0 : 1)

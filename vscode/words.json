@@ -1,0 +1,1200 @@
+{
+ "functions": {
+  "print": {
+   "sig": "print(value, ...)",
+   "en": "Shows the values with a space between them and starts a new line. `print()` leaves an empty line.",
+   "ko": "값 사이에 한 칸을 띄워 보여 주고 줄을 바꿔요. `print()`는 빈 줄이에요.",
+   "ja": "値の間に空白を入れて表示し、改行します。`print()` は空行です。",
+   "zh": "显示各个值，中间加一个空格，然后换行。`print()` 输出空行。",
+   "ru": "Показывает значения через пробел и переводит строку. `print()` даёт пустую строку."
+  },
+  "ask": {
+   "sig": "ask(prompt = \"\") -> text",
+   "en": "Shows the prompt and reads one line. Fails when there is no more input.",
+   "ko": "안내 문구를 보여 주고 한 줄을 읽어요. 입력이 더 없으면 오류예요.",
+   "ja": "案内を表示して 1 行読みます。入力がもうなければエラーです。",
+   "zh": "显示提示并读取一行。没有更多输入时出错。",
+   "ru": "Показывает подсказку и читает строку. Если ввода больше нет, возникает ошибка."
+  },
+  "number": {
+   "sig": "number(value) -> number",
+   "en": "Turns text into a number. Fails if it is not one.",
+   "ko": "문자열을 숫자로 바꿔요. 숫자가 아니면 오류예요.",
+   "ja": "文字列を数値に変えます。数値でなければエラーです。",
+   "zh": "把文本转换为数字。不是数字时出错。",
+   "ru": "Превращает текст в число. Если это не число, возникает ошибка."
+  },
+  "text": {
+   "sig": "text(value) -> text",
+   "en": "Turns any value into text.",
+   "ko": "어떤 값이든 문자열로 바꿔요.",
+   "ja": "どんな値も文字列に変えます。",
+   "zh": "把任何值转换为文本。",
+   "ru": "Превращает любое значение в текст."
+  },
+  "typeof": {
+   "sig": "typeof(value) -> text",
+   "en": "\"number\", \"text\", \"bool\", \"null\", \"list\", \"map\", \"range\", \"fun\", or the name of a kind.",
+   "ko": "\"number\", \"text\", \"bool\", \"null\", \"list\", \"map\", \"range\", \"fun\" 또는 kind의 이름이에요.",
+   "ja": "\"number\"、\"text\"、\"bool\"、\"null\"、\"list\"、\"map\"、\"range\"、\"fun\"、または kind の名前です。",
+   "zh": "\"number\"、\"text\"、\"bool\"、\"null\"、\"list\"、\"map\"、\"range\"、\"fun\" 或 kind 的名字。",
+   "ru": "\"number\", \"text\", \"bool\", \"null\", \"list\", \"map\", \"range\", \"fun\" или имя kind."
+  },
+  "count": {
+   "sig": "count(value) -> number",
+   "en": "Number of characters, items, or keys.",
+   "ko": "글자, 항목, 키의 개수예요.",
+   "ja": "文字、要素、キーの数です。",
+   "zh": "字符、元素或键的数量。",
+   "ru": "Количество символов, элементов или ключей."
+  },
+  "write": {
+   "sig": "write(value)",
+   "en": "Prints without a line break.",
+   "ko": "줄을 바꾸지 않고 출력해요.",
+   "ja": "改行せずに出力します。",
+   "zh": "输出但不换行。",
+   "ru": "Печатает без перевода строки."
+  },
+  "warn": {
+   "sig": "warn(value)",
+   "en": "Prints a line to the error output.",
+   "ko": "오류 출력에 한 줄을 써요.",
+   "ja": "エラー出力に 1 行書きます。",
+   "zh": "向错误输出写一行。",
+   "ru": "Печатает строку в поток ошибок."
+  },
+  "exit": {
+   "sig": "exit(code = 0)",
+   "en": "Ends the program at once.",
+   "ko": "프로그램을 바로 끝내요.",
+   "ja": "プログラムをすぐに終えます。",
+   "zh": "立即结束程序。",
+   "ru": "Сразу завершает программу."
+  },
+  "list": {
+   "sig": "list(value) -> list",
+   "en": "Makes a list from a range, text, or map keys, or copies a list.",
+   "ko": "범위, 문자열, 맵의 키로 목록을 만들거나 목록을 복사해요.",
+   "ja": "範囲、文字列、マップのキーからリストを作るか、リストをコピーします。",
+   "zh": "由范围、文本或映射的键创建列表，或复制列表。",
+   "ru": "Создаёт список из диапазона, текста или ключей словаря либо копирует список."
+  },
+  "min": {
+   "sig": "min(a, b, ...) -> value",
+   "en": "The smallest value. Also takes one list.",
+   "ko": "가장 작은 값이에요. 목록 하나를 넣어도 돼요.",
+   "ja": "最小の値です。リスト 1 つでも使えます。",
+   "zh": "最小值。也可以传入一个列表。",
+   "ru": "Наименьшее значение. Можно передать один список."
+  },
+  "max": {
+   "sig": "max(a, b, ...) -> value",
+   "en": "The largest value. Also takes one list.",
+   "ko": "가장 큰 값이에요. 목록 하나를 넣어도 돼요.",
+   "ja": "最大の値です。リスト 1 つでも使えます。",
+   "zh": "最大值。也可以传入一个列表。",
+   "ru": "Наибольшее значение. Можно передать один список."
+  },
+  "args": {
+   "sig": "args -> list",
+   "en": "The words after the file name on the command line.",
+   "ko": "명령줄에서 파일 이름 뒤에 쓴 말들이에요.",
+   "ja": "コマンドラインでファイル名の後に書いた言葉です。",
+   "zh": "命令行中文件名后面的参数。",
+   "ru": "Слова после имени файла в командной строке."
+  },
+  "env": {
+   "sig": "env(name) -> text",
+   "en": "An environment variable, or null.",
+   "ko": "환경 변수예요. 없으면 null이에요.",
+   "ja": "環境変数です。なければ null です。",
+   "zh": "环境变量，没有则为 null。",
+   "ru": "Переменная окружения или null."
+  },
+  "readall": {
+   "sig": "readall() -> text",
+   "en": "Everything on the standard input.",
+   "ko": "표준 입력의 내용 전체예요.",
+   "ja": "標準入力の内容すべてです。",
+   "zh": "标准输入的全部内容。",
+   "ru": "Всё содержимое стандартного ввода."
+  },
+  "reply": {
+   "sig": "reply(status, body = null, headers = {}) -> reply",
+   "en": "An answer from a `serve` route with its own status or headers.",
+   "ko": "`serve` 경로에서 상태 코드나 헤더를 정해 답해요.",
+   "ja": "`serve` のルートで、状態コードやヘッダーを指定して返します。",
+   "zh": "在 `serve` 路由中返回指定状态码或标头的响应。",
+   "ru": "Ответ маршрута `serve` со своим кодом или заголовками."
+  }
+ },
+ "modules": {
+  "math": {
+   "sin": {
+    "sig": "math.sin(x)",
+    "en": "Angles are in radians.",
+    "ko": "각도는 라디안이에요.",
+    "ja": "角度はラジアンです。",
+    "zh": "角度使用弧度。",
+    "ru": "Углы в радианах."
+   },
+   "cos": {
+    "sig": "math.cos(x)",
+    "en": "Angles are in radians.",
+    "ko": "각도는 라디안이에요.",
+    "ja": "角度はラジアンです。",
+    "zh": "角度使用弧度。",
+    "ru": "Углы в радианах."
+   },
+   "tan": {
+    "sig": "math.tan(x)",
+    "en": "Angles are in radians.",
+    "ko": "각도는 라디안이에요.",
+    "ja": "角度はラジアンです。",
+    "zh": "角度使用弧度。",
+    "ru": "Углы в радианах."
+   },
+   "asin": {
+    "sig": "math.asin(x)",
+    "en": "The inverse functions.",
+    "ko": "역함수예요.",
+    "ja": "逆関数です。",
+    "zh": "反函数。",
+    "ru": "Обратные функции."
+   },
+   "acos": {
+    "sig": "math.acos(x)",
+    "en": "The inverse functions.",
+    "ko": "역함수예요.",
+    "ja": "逆関数です。",
+    "zh": "反函数。",
+    "ru": "Обратные функции."
+   },
+   "atan": {
+    "sig": "math.atan(x)",
+    "en": "The inverse functions.",
+    "ko": "역함수예요.",
+    "ja": "逆関数です。",
+    "zh": "反函数。",
+    "ru": "Обратные функции."
+   },
+   "atan2": {
+    "sig": "math.atan2(y, x)",
+    "en": "The inverse functions.",
+    "ko": "역함수예요.",
+    "ja": "逆関数です。",
+    "zh": "反函数。",
+    "ru": "Обратные функции."
+   },
+   "exp": {
+    "sig": "math.exp(x)",
+    "en": "Powers of e and logarithms.",
+    "ko": "e의 거듭제곱과 로그예요.",
+    "ja": "e の累乗と対数です。",
+    "zh": "e 的幂和对数。",
+    "ru": "Степень e и логарифмы."
+   },
+   "log": {
+    "sig": "math.log(x)",
+    "en": "Powers of e and logarithms.",
+    "ko": "e의 거듭제곱과 로그예요.",
+    "ja": "e の累乗と対数です。",
+    "zh": "e 的幂和对数。",
+    "ru": "Степень e и логарифмы."
+   },
+   "log2": {
+    "sig": "math.log2(x)",
+    "en": "Powers of e and logarithms.",
+    "ko": "e의 거듭제곱과 로그예요.",
+    "ja": "e の累乗と対数です。",
+    "zh": "e 的幂和对数。",
+    "ru": "Степень e и логарифмы."
+   },
+   "log10": {
+    "sig": "math.log10(x)",
+    "en": "Powers of e and logarithms.",
+    "ko": "e의 거듭제곱과 로그예요.",
+    "ja": "e の累乗と対数です。",
+    "zh": "e 的幂和对数。",
+    "ru": "Степень e и логарифмы."
+   },
+   "hypot": {
+    "sig": "math.hypot(x, y)",
+    "en": "The long side of a right triangle.",
+    "ko": "직각삼각형의 빗변 길이예요.",
+    "ja": "直角三角形の斜辺の長さです。",
+    "zh": "直角三角形的斜边长。",
+    "ru": "Гипотенуза прямоугольного треугольника."
+   },
+   "pi": {
+    "sig": "math.pi",
+    "en": "The constants.",
+    "ko": "상수예요.",
+    "ja": "定数です。",
+    "zh": "常数。",
+    "ru": "Константы."
+   },
+   "e": {
+    "sig": "math.e",
+    "en": "The constants.",
+    "ko": "상수예요.",
+    "ja": "定数です。",
+    "zh": "常数。",
+    "ru": "Константы."
+   }
+  },
+  "random": {
+   "number": {
+    "sig": "random.number() -> number",
+    "en": "From 0 up to, but not including, 1.",
+    "ko": "0 이상 1 미만의 수예요.",
+    "ja": "0 以上 1 未満の数です。",
+    "zh": "大于等于 0 且小于 1 的数。",
+    "ru": "От 0 включительно до 1."
+   },
+   "int": {
+    "sig": "random.int(low, high) -> number",
+    "en": "A whole number, both ends included.",
+    "ko": "양 끝을 포함한 정수예요.",
+    "ja": "両端を含む整数です。",
+    "zh": "包含两端的整数。",
+    "ru": "Целое число, включая обе границы."
+   },
+   "pick": {
+    "sig": "random.pick(list) -> value",
+    "en": "One item.",
+    "ko": "항목 하나를 골라요.",
+    "ja": "要素を 1 つ選びます。",
+    "zh": "随机选一个元素。",
+    "ru": "Один элемент."
+   },
+   "shuffle": {
+    "sig": "random.shuffle(list) -> list",
+    "en": "A shuffled copy.",
+    "ko": "섞은 새 목록이에요.",
+    "ja": "混ぜた新しいリストです。",
+    "zh": "打乱后的新列表。",
+    "ru": "Перемешанная копия."
+   },
+   "seed": {
+    "sig": "random.seed(number)",
+    "en": "Makes the same sequence every time.",
+    "ko": "매번 같은 순서가 나오게 해요.",
+    "ja": "毎回同じ並びになります。",
+    "zh": "每次产生相同的序列。",
+    "ru": "Каждый раз одна и та же последовательность."
+   }
+  },
+  "time": {
+   "now": {
+    "sig": "time.now() -> number",
+    "en": "Seconds since 1970.",
+    "ko": "1970년부터 지난 초예요.",
+    "ja": "1970 年からの秒数です。",
+    "zh": "自 1970 年起的秒数。",
+    "ru": "Секунды с 1970 года."
+   },
+   "clock": {
+    "sig": "time.clock() -> number",
+    "en": "Seconds for measuring how long something takes.",
+    "ko": "걸린 시간을 잴 때 쓰는 초예요.",
+    "ja": "かかった時間を測るための秒数です。",
+    "zh": "用于测量耗时的秒数。",
+    "ru": "Секунды для измерения длительности."
+   },
+   "text": {
+    "sig": "time.text(seconds = now) -> text",
+    "en": "Local date and time, such as `2026-01-31 09:30:00`.",
+    "ko": "`2026-01-31 09:30:00` 같은 현지 날짜와 시각이에요.",
+    "ja": "`2026-01-31 09:30:00` のような現地の日時です。",
+    "zh": "本地日期和时间，如 `2026-01-31 09:30:00`。",
+    "ru": "Местные дата и время, например `2026-01-31 09:30:00`."
+   },
+   "date": {
+    "sig": "time.date(seconds = now) -> map",
+    "en": "`year`, `month`, `day`, `hour`, `minute`, `second`, `weekday` (1 is Monday).",
+    "ko": "`year`, `month`, `day`, `hour`, `minute`, `second`, `weekday` (1이 월요일).",
+    "ja": "`year`、`month`、`day`、`hour`、`minute`、`second`、`weekday`（1 が月曜日）。",
+    "zh": "`year`、`month`、`day`、`hour`、`minute`、`second`、`weekday`（1 为星期一）。",
+    "ru": "`year`, `month`, `day`, `hour`, `minute`, `second`, `weekday` (1 - понедельник)."
+   },
+   "sleep": {
+    "sig": "time.sleep(seconds)",
+    "en": "Waits.",
+    "ko": "기다려요.",
+    "ja": "待ちます。",
+    "zh": "等待。",
+    "ru": "Ждёт."
+   }
+  },
+  "json": {
+   "parse": {
+    "sig": "json.parse(text) -> value",
+    "en": "Reads JSON.",
+    "ko": "JSON을 읽어요.",
+    "ja": "JSON を読みます。",
+    "zh": "解析 JSON。",
+    "ru": "Читает JSON."
+   },
+   "text": {
+    "sig": "json.text(value, pretty = false) -> text",
+    "en": "Writes JSON. `true` puts each item on its own line.",
+    "ko": "JSON을 만들어요. `true`면 줄을 나눠 써요.",
+    "ja": "JSON を作ります。`true` で改行と字下げを付けます。",
+    "zh": "生成 JSON。`true` 时分行缩进。",
+    "ru": "Создаёт JSON. С `true` - с переносами и отступами."
+   }
+  },
+  "bit": {
+   "and": {
+    "sig": "bit.and(a, b)",
+    "en": "Work on 32-bit whole numbers.",
+    "ko": "32비트 정수로 계산해요.",
+    "ja": "32 ビット整数で計算します。",
+    "zh": "按 32 位整数计算。",
+    "ru": "Работают с 32-битными целыми."
+   },
+   "or": {
+    "sig": "bit.or(a, b)",
+    "en": "Work on 32-bit whole numbers.",
+    "ko": "32비트 정수로 계산해요.",
+    "ja": "32 ビット整数で計算します。",
+    "zh": "按 32 位整数计算。",
+    "ru": "Работают с 32-битными целыми."
+   },
+   "xor": {
+    "sig": "bit.xor(a, b)",
+    "en": "Work on 32-bit whole numbers.",
+    "ko": "32비트 정수로 계산해요.",
+    "ja": "32 ビット整数で計算します。",
+    "zh": "按 32 位整数计算。",
+    "ru": "Работают с 32-битными целыми."
+   },
+   "not": {
+    "sig": "bit.not(a)",
+    "en": "Work on 32-bit whole numbers.",
+    "ko": "32비트 정수로 계산해요.",
+    "ja": "32 ビット整数で計算します。",
+    "zh": "按 32 位整数计算。",
+    "ru": "Работают с 32-битными целыми."
+   },
+   "left": {
+    "sig": "bit.left(a, places)",
+    "en": "Move the bits.",
+    "ko": "비트를 옮겨요.",
+    "ja": "ビットをずらします。",
+    "zh": "移位。",
+    "ru": "Сдвигают биты."
+   },
+   "right": {
+    "sig": "bit.right(a, places)",
+    "en": "Move the bits.",
+    "ko": "비트를 옮겨요.",
+    "ja": "ビットをずらします。",
+    "zh": "移位。",
+    "ru": "Сдвигают биты."
+   }
+  },
+  "file": {
+   "read": {
+    "sig": "file.read(path) -> text",
+    "en": "The whole file, in UTF-8.",
+    "ko": "UTF-8 파일 전체예요.",
+    "ja": "UTF-8 のファイル全体です。",
+    "zh": "整个 UTF-8 文件。",
+    "ru": "Весь файл в UTF-8."
+   },
+   "write": {
+    "sig": "file.write(path, text)",
+    "en": "Replace the file, or add at its end.",
+    "ko": "파일을 새로 쓰거나 끝에 더해요.",
+    "ja": "ファイルを書き換えるか、末尾に追加します。",
+    "zh": "覆盖文件，或追加到末尾。",
+    "ru": "Перезаписывает файл или дописывает в конец."
+   },
+   "append": {
+    "sig": "file.append(path, text)",
+    "en": "Replace the file, or add at its end.",
+    "ko": "파일을 새로 쓰거나 끝에 더해요.",
+    "ja": "ファイルを書き換えるか、末尾に追加します。",
+    "zh": "覆盖文件，或追加到末尾。",
+    "ru": "Перезаписывает файл или дописывает в конец."
+   },
+   "exists": {
+    "sig": "file.exists(path) -> bool",
+    "en": "Is it there? Is it a folder?",
+    "ko": "있나요? 폴더인가요?",
+    "ja": "ありますか。フォルダーですか。",
+    "zh": "是否存在，是否为文件夹。",
+    "ru": "Существует ли, папка ли это."
+   },
+   "isfolder": {
+    "sig": "file.isfolder(path) -> bool",
+    "en": "Is it there? Is it a folder?",
+    "ko": "있나요? 폴더인가요?",
+    "ja": "ありますか。フォルダーですか。",
+    "zh": "是否存在，是否为文件夹。",
+    "ru": "Существует ли, папка ли это."
+   },
+   "size": {
+    "sig": "file.size(path) -> number",
+    "en": "Size in bytes.",
+    "ko": "바이트 크기예요.",
+    "ja": "バイト数です。",
+    "zh": "字节大小。",
+    "ru": "Размер в байтах."
+   },
+   "list": {
+    "sig": "file.list(path) -> list",
+    "en": "Names in a folder, sorted.",
+    "ko": "폴더 안의 이름을 정렬한 목록이에요.",
+    "ja": "フォルダー内の名前を並べたリストです。",
+    "zh": "文件夹中名称的有序列表。",
+    "ru": "Имена в папке по порядку."
+   },
+   "folder": {
+    "sig": "file.folder(path)",
+    "en": "Creates a folder and the folders above it.",
+    "ko": "폴더와 그 위 폴더를 만들어요.",
+    "ja": "フォルダーと、その上のフォルダーを作ります。",
+    "zh": "创建文件夹及其上级文件夹。",
+    "ru": "Создаёт папку и все папки над ней."
+   },
+   "remove": {
+    "sig": "file.remove(path)",
+    "en": "Deletes a file or an empty folder.",
+    "ko": "파일이나 빈 폴더를 지워요.",
+    "ja": "ファイルか空のフォルダーを消します。",
+    "zh": "删除文件或空文件夹。",
+    "ru": "Удаляет файл или пустую папку."
+   }
+  },
+  "http": {
+   "get": {
+    "sig": "http.get(url, options = {}) -> map",
+    "en": "Gives `{status, headers, body}`. Options: `headers`, `timeout` in seconds.",
+    "ko": "`{status, headers, body}`를 돌려줘요. 옵션은 `headers`와 초 단위 `timeout`이에요.",
+    "ja": "`{status, headers, body}` を返します。オプションは `headers` と秒単位の `timeout` です。",
+    "zh": "返回 `{status, headers, body}`。选项：`headers`、以秒为单位的 `timeout`。",
+    "ru": "Даёт `{status, headers, body}`. Параметры: `headers`, `timeout` в секундах."
+   },
+   "post": {
+    "sig": "http.post(url, body, options = {}) -> map",
+    "en": "Sends text, or a map or list as JSON.",
+    "ko": "문자열을 보내요. 맵과 목록은 JSON으로 보내요.",
+    "ja": "文字列を送ります。マップとリストは JSON で送ります。",
+    "zh": "发送文本；映射和列表以 JSON 发送。",
+    "ru": "Отправляет текст, а словарь или список - как JSON."
+   },
+   "request": {
+    "sig": "http.request(method, url, options = {}) -> map",
+    "en": "Any method. The body goes in the `body` option.",
+    "ko": "다른 메서드에 써요. 본문은 `body` 옵션에 넣어요.",
+    "ja": "ほかのメソッドに使います。本文は `body` オプションに入れます。",
+    "zh": "用于其他方法，正文放在 `body` 选项中。",
+    "ru": "Любой метод. Тело передаётся в параметре `body`."
+   }
+  },
+  "system": {
+   "run": {
+    "sig": "system.run(command, input = \"\") -> map",
+    "en": "Runs a program given as a list of texts. Gives `{code, out, err}`.",
+    "ko": "문자열의 목록으로 적은 프로그램을 실행해요. `{code, out, err}`를 돌려줘요.",
+    "ja": "文字列のリストで書いたプログラムを実行し、`{code, out, err}` を返します。",
+    "zh": "运行以文本列表给出的程序，返回 `{code, out, err}`。",
+    "ru": "Запускает программу, заданную списком текстов. Даёт `{code, out, err}`."
+   }
+  }
+ },
+ "methods": {
+  "round": [
+   {
+    "on": "number",
+    "sig": "round(places = 0) -> number",
+    "en": "Rounds. A half goes away from zero.",
+    "ko": "반올림해요. 0.5는 0에서 먼 쪽으로 가요.",
+    "ja": "四捨五入します。0.5 は 0 から遠い方へ丸めます。",
+    "zh": "四舍五入，0.5 向远离零的方向取整。",
+    "ru": "Округляет. Половина округляется от нуля."
+   }
+  ],
+  "floor": [
+   {
+    "on": "number",
+    "sig": "floor() -> number",
+    "en": "The whole number below.",
+    "ko": "내림이에요.",
+    "ja": "切り捨てです。",
+    "zh": "向下取整。",
+    "ru": "Округляет вниз."
+   }
+  ],
+  "ceil": [
+   {
+    "on": "number",
+    "sig": "ceil() -> number",
+    "en": "The whole number above.",
+    "ko": "올림이에요.",
+    "ja": "切り上げです。",
+    "zh": "向上取整。",
+    "ru": "Округляет вверх."
+   }
+  ],
+  "abs": [
+   {
+    "on": "number",
+    "sig": "abs() -> number",
+    "en": "The value without its sign.",
+    "ko": "절댓값이에요.",
+    "ja": "絶対値です。",
+    "zh": "绝对值。",
+    "ru": "Модуль числа."
+   }
+  ],
+  "sqrt": [
+   {
+    "on": "number",
+    "sig": "sqrt() -> number",
+    "en": "The square root.",
+    "ko": "제곱근이에요.",
+    "ja": "平方根です。",
+    "zh": "平方根。",
+    "ru": "Квадратный корень."
+   }
+  ],
+  "whole": [
+   {
+    "on": "number",
+    "sig": "whole() -> bool",
+    "en": "Is it a whole number?",
+    "ko": "정수인지 알려 줘요.",
+    "ja": "整数かどうかを返します。",
+    "zh": "是否为整数。",
+    "ru": "Целое ли это число."
+   }
+  ],
+  "clamp": [
+   {
+    "on": "number",
+    "sig": "clamp(low, high) -> number",
+    "en": "Keeps the value between two limits.",
+    "ko": "값을 두 한계 사이로 맞춰요.",
+    "ja": "値を 2 つの限界の間に収めます。",
+    "zh": "把值限制在两个界限之间。",
+    "ru": "Удерживает значение между двумя границами."
+   }
+  ],
+  "fixed": [
+   {
+    "on": "number",
+    "sig": "fixed(places) -> text",
+    "en": "Text with exactly that many decimals.",
+    "ko": "소수 자릿수를 맞춘 문자열이에요.",
+    "ja": "小数の桁数をそろえた文字列です。",
+    "zh": "小数位数固定的文本。",
+    "ru": "Текст с заданным числом знаков после запятой."
+   }
+  ],
+  "commas": [
+   {
+    "on": "number",
+    "sig": "commas(places = as needed) -> text",
+    "en": "Text with a comma between thousands.",
+    "ko": "천 단위마다 쉼표를 넣은 문자열이에요.",
+    "ja": "3 桁ごとにコンマを入れた文字列です。",
+    "zh": "带千位分隔逗号的文本。",
+    "ru": "Текст с запятыми между тысячами."
+   }
+  ],
+  "char": [
+   {
+    "on": "number",
+    "sig": "char() -> text",
+    "en": "The character with this code.",
+    "ko": "그 번호의 글자예요.",
+    "ja": "その番号の文字です。",
+    "zh": "该编码对应的字符。",
+    "ru": "Символ с этим кодом."
+   }
+  ],
+  "upper": [
+   {
+    "on": "text",
+    "sig": "upper() -> text",
+    "en": "In capital letters.",
+    "ko": "대문자로 바꿔요.",
+    "ja": "大文字にします。",
+    "zh": "转换为大写。",
+    "ru": "Заглавными буквами."
+   }
+  ],
+  "lower": [
+   {
+    "on": "text",
+    "sig": "lower() -> text",
+    "en": "In small letters.",
+    "ko": "소문자로 바꿔요.",
+    "ja": "小文字にします。",
+    "zh": "转换为小写。",
+    "ru": "Строчными буквами."
+   }
+  ],
+  "trim": [
+   {
+    "on": "text",
+    "sig": "trim() -> text",
+    "en": "Without spaces at both ends.",
+    "ko": "양 끝의 공백을 없애요.",
+    "ja": "両端の空白を取ります。",
+    "zh": "去掉两端的空白。",
+    "ru": "Без пробелов по краям."
+   }
+  ],
+  "split": [
+   {
+    "on": "text",
+    "sig": "split(separator = spaces) -> list",
+    "en": "Cuts into a list of texts.",
+    "ko": "잘라서 문자열의 목록으로 만들어요.",
+    "ja": "区切って文字列のリストにします。",
+    "zh": "切分成文本列表。",
+    "ru": "Делит на список текстов."
+   }
+  ],
+  "lines": [
+   {
+    "on": "text",
+    "sig": "lines() -> list",
+    "en": "A list of the lines.",
+    "ko": "줄의 목록이에요.",
+    "ja": "行のリストです。",
+    "zh": "各行组成的列表。",
+    "ru": "Список строк."
+   }
+  ],
+  "chars": [
+   {
+    "on": "text",
+    "sig": "chars() -> list",
+    "en": "A list of the characters.",
+    "ko": "글자의 목록이에요.",
+    "ja": "文字のリストです。",
+    "zh": "各字符组成的列表。",
+    "ru": "Список символов."
+   }
+  ],
+  "has": [
+   {
+    "on": "text",
+    "sig": "has(text) -> bool",
+    "en": "Is this text inside?",
+    "ko": "그 문자열이 들어 있나요?",
+    "ja": "その文字列を含みますか。",
+    "zh": "是否包含该文本。",
+    "ru": "Содержит ли этот текст."
+   },
+   {
+    "on": "list",
+    "sig": "has(value) -> bool",
+    "en": "Is it in the list? The same as `value in list`.",
+    "ko": "목록에 있나요? `value in list`와 같아요.",
+    "ja": "リストにありますか。`value in list` と同じです。",
+    "zh": "是否在列表中，与 `value in list` 相同。",
+    "ru": "Есть ли в списке. То же, что `value in list`."
+   },
+   {
+    "on": "map",
+    "sig": "has(key) -> bool",
+    "en": "Is there such a key? The same as `key in map`.",
+    "ko": "그 키가 있나요? `key in map`과 같아요.",
+    "ja": "そのキーがありますか。`key in map` と同じです。",
+    "zh": "是否有该键，与 `key in map` 相同。",
+    "ru": "Есть ли такой ключ. То же, что `key in map`."
+   }
+  ],
+  "starts": [
+   {
+    "on": "text",
+    "sig": "starts(text) -> bool",
+    "en": "Does it start with this text?",
+    "ko": "그 문자열로 시작하나요?",
+    "ja": "その文字列で始まりますか。",
+    "zh": "是否以该文本开头。",
+    "ru": "Начинается ли с этого текста."
+   }
+  ],
+  "ends": [
+   {
+    "on": "text",
+    "sig": "ends(text) -> bool",
+    "en": "Does it end with this text?",
+    "ko": "그 문자열로 끝나나요?",
+    "ja": "その文字列で終わりますか。",
+    "zh": "是否以该文本结尾。",
+    "ru": "Заканчивается ли этим текстом."
+   }
+  ],
+  "index": [
+   {
+    "on": "text",
+    "sig": "index(text) -> number",
+    "en": "First position of this text, or null.",
+    "ko": "그 문자열이 처음 나오는 위치예요. 없으면 null이에요.",
+    "ja": "最初に現れる位置です。なければ null です。",
+    "zh": "首次出现的位置，没有则为 null。",
+    "ru": "Первая позиция этого текста или null."
+   },
+   {
+    "on": "list",
+    "sig": "index(value) -> number",
+    "en": "First position of the value, or null.",
+    "ko": "값이 처음 나오는 위치예요. 없으면 null이에요.",
+    "ja": "最初に現れる位置です。なければ null です。",
+    "zh": "首次出现的位置，没有则为 null。",
+    "ru": "Первая позиция значения или null."
+   }
+  ],
+  "count": [
+   {
+    "on": "text",
+    "sig": "count(text) -> number",
+    "en": "How many times it appears.",
+    "ko": "몇 번 나오는지 세요.",
+    "ja": "何回現れるかを数えます。",
+    "zh": "出现的次数。",
+    "ru": "Сколько раз встречается."
+   },
+   {
+    "on": "list",
+    "sig": "count(value or test) -> number",
+    "en": "How many items are equal to it or pass the test.",
+    "ko": "같거나 조건에 맞는 항목의 개수예요.",
+    "ja": "等しい、または条件に合う要素の数です。",
+    "zh": "相等或符合条件的元素数量。",
+    "ru": "Сколько элементов равны значению или проходят проверку."
+   }
+  ],
+  "replace": [
+   {
+    "on": "text",
+    "sig": "replace(old, new) -> text",
+    "en": "Changes every `old` to `new`.",
+    "ko": "`old`를 모두 `new`로 바꿔요.",
+    "ja": "すべての `old` を `new` に変えます。",
+    "zh": "把所有 `old` 换成 `new`。",
+    "ru": "Меняет каждое `old` на `new`."
+   }
+  ],
+  "repeat": [
+   {
+    "on": "text",
+    "sig": "repeat(times) -> text",
+    "en": "The text several times in a row.",
+    "ko": "문자열을 여러 번 이어 붙여요.",
+    "ja": "文字列を繰り返してつなげます。",
+    "zh": "把文本重复若干次。",
+    "ru": "Текст, повторённый несколько раз."
+   }
+  ],
+  "reverse": [
+   {
+    "on": "text",
+    "sig": "reverse() -> text",
+    "en": "From the end to the start.",
+    "ko": "거꾸로 뒤집어요.",
+    "ja": "逆順にします。",
+    "zh": "反转。",
+    "ru": "В обратном порядке."
+   },
+   {
+    "on": "list",
+    "sig": "reverse() -> list",
+    "en": "A list in reverse order.",
+    "ko": "순서를 뒤집은 새 목록이에요.",
+    "ja": "逆順の新しいリストです。",
+    "zh": "顺序相反的新列表。",
+    "ru": "Список в обратном порядке."
+   }
+  ],
+  "padleft": [
+   {
+    "on": "text",
+    "sig": "padleft(width, fill = \" \") -> text",
+    "en": "Fills the left side up to the width.",
+    "ko": "폭에 맞게 왼쪽을 채워요.",
+    "ja": "幅に合わせて左側を埋めます。",
+    "zh": "在左侧填充到指定宽度。",
+    "ru": "Дополняет слева до нужной ширины."
+   }
+  ],
+  "padright": [
+   {
+    "on": "text",
+    "sig": "padright(width, fill = \" \") -> text",
+    "en": "Fills the right side up to the width.",
+    "ko": "폭에 맞게 오른쪽을 채워요.",
+    "ja": "幅に合わせて右側を埋めます。",
+    "zh": "在右侧填充到指定宽度。",
+    "ru": "Дополняет справа до нужной ширины."
+   }
+  ],
+  "code": [
+   {
+    "on": "text",
+    "sig": "code() -> number",
+    "en": "The number of the first character.",
+    "ko": "첫 글자의 번호예요.",
+    "ja": "最初の文字の番号です。",
+    "zh": "第一个字符的编码。",
+    "ru": "Код первого символа."
+   }
+  ],
+  "add": [
+   {
+    "on": "list",
+    "sig": "add(value, ...)",
+    "en": "Adds at the end.",
+    "ko": "끝에 더해요.",
+    "ja": "末尾に追加します。",
+    "zh": "添加到末尾。",
+    "ru": "Добавляет в конец."
+   }
+  ],
+  "insert": [
+   {
+    "on": "list",
+    "sig": "insert(index, value)",
+    "en": "Puts a value before this position.",
+    "ko": "그 위치 앞에 넣어요.",
+    "ja": "その位置の前に入れます。",
+    "zh": "插入到该位置之前。",
+    "ru": "Вставляет перед этой позицией."
+   }
+  ],
+  "remove": [
+   {
+    "on": "list",
+    "sig": "remove(index) -> value",
+    "en": "Takes out the item at this position.",
+    "ko": "그 위치의 항목을 빼서 돌려줘요.",
+    "ja": "その位置の要素を取り出します。",
+    "zh": "取出该位置的元素。",
+    "ru": "Извлекает элемент с этой позиции."
+   },
+   {
+    "on": "map",
+    "sig": "remove(key) -> value",
+    "en": "Removes the key and gives its value.",
+    "ko": "키를 지우고 그 값을 돌려줘요.",
+    "ja": "キーを消して、その値を返します。",
+    "zh": "删除该键并返回它的值。",
+    "ru": "Удаляет ключ и возвращает его значение."
+   }
+  ],
+  "pop": [
+   {
+    "on": "list",
+    "sig": "pop() -> value",
+    "en": "Takes out the last item.",
+    "ko": "마지막 항목을 빼서 돌려줘요.",
+    "ja": "最後の要素を取り出します。",
+    "zh": "取出最后一个元素。",
+    "ru": "Извлекает последний элемент."
+   }
+  ],
+  "shift": [
+   {
+    "on": "list",
+    "sig": "shift() -> value",
+    "en": "Takes out the first item.",
+    "ko": "첫 항목을 빼서 돌려줘요.",
+    "ja": "最初の要素を取り出します。",
+    "zh": "取出第一个元素。",
+    "ru": "Извлекает первый элемент."
+   }
+  ],
+  "drop": [
+   {
+    "on": "list",
+    "sig": "drop(value) -> bool",
+    "en": "Removes the first item equal to this. Tells if there was one.",
+    "ko": "같은 값을 하나 지워요. 있었는지 알려 줘요.",
+    "ja": "同じ値を 1 つ消し、あったかどうかを返します。",
+    "zh": "删除第一个相等的元素，并返回是否找到。",
+    "ru": "Удаляет первый равный элемент и сообщает, нашёлся ли он."
+   }
+  ],
+  "clear": [
+   {
+    "on": "list",
+    "sig": "clear()",
+    "en": "Removes everything.",
+    "ko": "모두 지워요.",
+    "ja": "すべて消します。",
+    "zh": "全部清空。",
+    "ru": "Удаляет всё."
+   },
+   {
+    "on": "map",
+    "sig": "clear()",
+    "en": "Removes everything.",
+    "ko": "모두 지워요.",
+    "ja": "すべて消します。",
+    "zh": "全部清空。",
+    "ru": "Удаляет всё."
+   }
+  ],
+  "first": [
+   {
+    "on": "list",
+    "sig": "first() -> value",
+    "en": "The first item, or null.",
+    "ko": "첫 항목이에요. 비었으면 null이에요.",
+    "ja": "最初の要素です。空なら null です。",
+    "zh": "第一个元素，为空则为 null。",
+    "ru": "Первый элемент или null."
+   }
+  ],
+  "last": [
+   {
+    "on": "list",
+    "sig": "last() -> value",
+    "en": "The last item, or null.",
+    "ko": "마지막 항목이에요. 비었으면 null이에요.",
+    "ja": "最後の要素です。空なら null です。",
+    "zh": "最后一个元素，为空则为 null。",
+    "ru": "Последний элемент или null."
+   }
+  ],
+  "copy": [
+   {
+    "on": "list",
+    "sig": "copy() -> list",
+    "en": "A separate list with the same items.",
+    "ko": "항목이 같은 별개의 목록이에요.",
+    "ja": "同じ要素を持つ別のリストです。",
+    "zh": "元素相同的独立列表。",
+    "ru": "Отдельный список с теми же элементами."
+   },
+   {
+    "on": "map",
+    "sig": "copy() -> map",
+    "en": "A separate map with the same content.",
+    "ko": "내용이 같은 별개의 맵이에요.",
+    "ja": "同じ内容の別のマップです。",
+    "zh": "内容相同的独立映射。",
+    "ru": "Отдельный словарь с тем же содержимым."
+   }
+  ],
+  "map": [
+   {
+    "on": "list",
+    "sig": "map(fun) -> list",
+    "en": "What the function gives for each item.",
+    "ko": "항목마다 함수를 적용한 결과예요.",
+    "ja": "各要素に関数を適用した結果です。",
+    "zh": "对每个元素调用函数的结果。",
+    "ru": "Результаты функции для каждого элемента."
+   }
+  ],
+  "keep": [
+   {
+    "on": "list",
+    "sig": "keep(test) -> list",
+    "en": "The items for which the test is true.",
+    "ko": "조건이 참인 항목만 남겨요.",
+    "ja": "条件が真の要素だけを残します。",
+    "zh": "只保留条件为真的元素。",
+    "ru": "Элементы, для которых условие истинно."
+   }
+  ],
+  "find": [
+   {
+    "on": "list",
+    "sig": "find(test) -> value",
+    "en": "The first item that passes the test, or null.",
+    "ko": "조건에 맞는 첫 항목이에요. 없으면 null이에요.",
+    "ja": "条件に合う最初の要素です。なければ null です。",
+    "zh": "第一个符合条件的元素，没有则为 null。",
+    "ru": "Первый подходящий элемент или null."
+   }
+  ],
+  "any": [
+   {
+    "on": "list",
+    "sig": "any(test) -> bool",
+    "en": "Does at least one item pass?",
+    "ko": "하나라도 맞나요?",
+    "ja": "1 つでも条件に合いますか。",
+    "zh": "是否至少有一个符合。",
+    "ru": "Подходит ли хотя бы один."
+   }
+  ],
+  "all": [
+   {
+    "on": "list",
+    "sig": "all(test) -> bool",
+    "en": "Do all items pass?",
+    "ko": "모두 맞나요?",
+    "ja": "すべて条件に合いますか。",
+    "zh": "是否全部符合。",
+    "ru": "Подходят ли все."
+   }
+  ],
+  "fold": [
+   {
+    "on": "list",
+    "sig": "fold(start, fun) -> value",
+    "en": "Combines all items: `fun(result, item)`.",
+    "ko": "항목을 하나로 합쳐요: `fun(result, item)`.",
+    "ja": "要素を 1 つにまとめます: `fun(result, item)`。",
+    "zh": "把所有元素合并为一个值：`fun(result, item)`。",
+    "ru": "Сворачивает элементы в одно значение: `fun(result, item)`."
+   }
+  ],
+  "sum": [
+   {
+    "on": "list",
+    "sig": "sum() -> number",
+    "en": "All numbers added together.",
+    "ko": "숫자를 모두 더해요.",
+    "ja": "数値をすべて足します。",
+    "zh": "所有数字之和。",
+    "ru": "Сумма чисел."
+   }
+  ],
+  "sort": [
+   {
+    "on": "list",
+    "sig": "sort(key = the item) -> list",
+    "en": "A sorted list. The key function gives the value to compare.",
+    "ko": "정렬한 새 목록이에요. key 함수는 비교할 값을 돌려줘요.",
+    "ja": "並べ替えた新しいリストです。key 関数は比較する値を返します。",
+    "zh": "排序后的新列表。key 函数返回用于比较的值。",
+    "ru": "Отсортированный список. Функция key даёт значение для сравнения."
+   }
+  ],
+  "min": [
+   {
+    "on": "list",
+    "sig": "min() -> value",
+    "en": "The smallest item.",
+    "ko": "가장 작은 항목이에요.",
+    "ja": "最小の要素です。",
+    "zh": "最小的元素。",
+    "ru": "Наименьший элемент."
+   }
+  ],
+  "max": [
+   {
+    "on": "list",
+    "sig": "max() -> value",
+    "en": "The largest item.",
+    "ko": "가장 큰 항목이에요.",
+    "ja": "最大の要素です。",
+    "zh": "最大的元素。",
+    "ru": "Наибольший элемент."
+   }
+  ],
+  "join": [
+   {
+    "on": "list",
+    "sig": "join(separator = \"\") -> text",
+    "en": "One text from all items.",
+    "ko": "항목을 이어 문자열 하나로 만들어요.",
+    "ja": "要素をつなげて 1 つの文字列にします。",
+    "zh": "把所有元素连成一个文本。",
+    "ru": "Один текст из всех элементов."
+   }
+  ],
+  "unique": [
+   {
+    "on": "list",
+    "sig": "unique() -> list",
+    "en": "Each value once.",
+    "ko": "같은 값은 하나만 남겨요.",
+    "ja": "同じ値は 1 つだけ残します。",
+    "zh": "相同的值只保留一个。",
+    "ru": "Каждое значение один раз."
+   }
+  ],
+  "group": [
+   {
+    "on": "list",
+    "sig": "group(key) -> map",
+    "en": "A map from each key to a list of its items.",
+    "ko": "키마다 해당하는 항목의 목록을 담은 맵이에요.",
+    "ja": "キーごとに要素のリストを持つマップです。",
+    "zh": "从每个键到其元素列表的映射。",
+    "ru": "Словарь: ключ и список его элементов."
+   }
+  ],
+  "zip": [
+   {
+    "on": "list",
+    "sig": "zip(other) -> list",
+    "en": "Pairs of items at the same position.",
+    "ko": "같은 위치의 항목끼리 짝지어요.",
+    "ja": "同じ位置の要素を組にします。",
+    "zh": "把相同位置的元素配对。",
+    "ru": "Пары элементов с одинаковой позицией."
+   }
+  ],
+  "flat": [
+   {
+    "on": "list",
+    "sig": "flat() -> list",
+    "en": "Takes the items out of inner lists.",
+    "ko": "안쪽 목록을 한 겹 풀어요.",
+    "ja": "内側のリストを 1 段ほどきます。",
+    "zh": "展开一层内部列表。",
+    "ru": "Раскрывает вложенные списки на один уровень."
+   }
+  ],
+  "keys": [
+   {
+    "on": "map",
+    "sig": "keys() -> list",
+    "en": "A list of the keys, in the order they were added.",
+    "ko": "추가한 순서대로 키의 목록이에요.",
+    "ja": "追加した順のキーのリストです。",
+    "zh": "按添加顺序排列的键列表。",
+    "ru": "Список ключей в порядке добавления."
+   }
+  ],
+  "values": [
+   {
+    "on": "map",
+    "sig": "values() -> list",
+    "en": "A list of the values.",
+    "ko": "값의 목록이에요.",
+    "ja": "値のリストです。",
+    "zh": "值的列表。",
+    "ru": "Список значений."
+   }
+  ],
+  "pairs": [
+   {
+    "on": "map",
+    "sig": "pairs() -> list",
+    "en": "A list of `[key, value]`.",
+    "ko": "`[key, value]`의 목록이에요.",
+    "ja": "`[key, value]` のリストです。",
+    "zh": "由 `[key, value]` 组成的列表。",
+    "ru": "Список пар `[key, value]`."
+   }
+  ],
+  "get": [
+   {
+    "on": "map",
+    "sig": "get(key, default = null) -> value",
+    "en": "The value, or the default when the key is missing.",
+    "ko": "값이에요. 키가 없으면 default예요.",
+    "ja": "値です。キーがなければ default です。",
+    "zh": "该键的值；没有该键时返回 default。",
+    "ru": "Значение или default, если ключа нет."
+   }
+  ]
+ }
+}
