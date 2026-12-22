@@ -38,6 +38,7 @@ Best score: 91
 - ファイル、JSON、HTTP リクエスト、ほかのプログラムの実行、日時、乱数が最初から使えます。
 - Web サービスは言語の一部です: `serve 8080` の中に `GET` や `POST` を書きます。
 - `caiman test`、`caiman check`、`caiman fmt` と VS Code 拡張機能が付いています。
+- [1 つの HTML ファイルのエディター](https://caiman.cholab.kr/files/caiman-3.0.0.html): オフラインでも動き、同じ 5 つの言語で使えます。
 
 ## インストール
 

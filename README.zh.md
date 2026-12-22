@@ -38,6 +38,7 @@ Best score: 91
 - 内置文件、JSON、HTTP 请求、运行其他程序、日期和随机数。
 - Web 服务是语言的一部分：在 `serve 8080` 中编写 `GET` 和 `POST`。
 - 自带 `caiman test`、`caiman check`、`caiman fmt` 和 VS Code 扩展。
+- [单个 HTML 文件的编辑器](https://caiman.cholab.kr/files/caiman-3.0.0.html)：可离线使用，同样支持五种语言。
 
 ## 安装
 

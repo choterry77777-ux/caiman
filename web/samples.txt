@@ -1,0 +1,78 @@
+=== hello
+fun greet(name) => "«Hello|안녕|こんにちは|你好|Привет», {name}!"
+
+let names = ["«Ada|지우|さくら|小明|Аня»", "«Lin|민준|はると|小红|Лев»", "«Kai|서연|ゆい|小刚|Ира»"]
+each names as name
+    print(greet(name))
+end
+=== grades
+fun grade(score) => pick score
+    >= 90 => "A"
+    >= 80 => "B"
+    else => "C"
+end
+
+each [73, 85, 92] as score
+    print(score, grade(score))
+end
+=== cart
+let items = [
+    {name: "«Pen|펜|ペン|钢笔|Ручка»", price: 8, qty: 3},
+    {name: "«Notebook|공책|ノート|笔记本|Тетрадь»", price: 5, qty: 2},
+]
+
+each items as {name, price, qty}
+    print("{name}: {price * qty}")
+end
+
+let subtotal = items.map(i => i.price * i.qty).sum()
+let shipping = subtotal >= 30 ? 0 : 4
+print("«Total|합계|合計|合计|Итого»: {subtotal + shipping}")
+=== greet
+? «Ada|지우|さくら|小明|Аня»
+let name = ask("«Your name?|이름이 뭐예요?|お名前は？|你叫什么名字？|Как вас зовут?» ")
+print("«Welcome, {name}!|{name}님, 반가워요!|{name}さん、ようこそ！|欢迎你，{name}！|Добро пожаловать, {name}!»")
+=== shapes
+kind Shape(name)
+    fun area() => 0
+    fun text() => "{my.name}: {my.area()}"
+end
+
+kind Square(side) from Shape("«square|정사각형|正方形|正方形|квадрат»")
+    fun area() => my.side ^ 2
+end
+
+kind Circle(r) from Shape("«circle|원|円|圆|круг»")
+    fun area() => (math.pi * my.r ^ 2).round(2)
+end
+
+each [Square(4), Circle(1)] as shape => print(shape)
+=== fibonacci
+let [a, b] = [0, 1]
+repeat 8
+    print(a)
+    [a, b] = [b, a + b]
+end
+=== errors
+fun age(text)
+    let years = number(text)
+    when years < 0 => fail "«An age cannot be negative.|나이는 0보다 작을 수 없어요.|年齢は 0 以上にしてください。|年龄不能小于 0。|Возраст не может быть меньше нуля.»"
+    give years
+end
+
+each ["30", "-4", "«ten|열|十|十|десять»"] as text
+    try
+        print("{text}: {age(text)}")
+    rescue error
+        print("{text}: {error.message}")
+    end
+end
+=== api
+serve 8080
+    GET "/hello/:name" => {hello: req.params.name}
+
+    POST "/double"
+        let {n} = req.body
+        give {result: n * 2}
+    end
+end

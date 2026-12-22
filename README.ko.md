@@ -38,6 +38,7 @@ Best score: 91
 - 파일, JSON, HTTP 요청, 다른 프로그램 실행, 날짜, 무작위 수가 기본으로 들어 있어요.
 - 웹 서비스가 언어의 일부예요: `serve 8080` 안에 `GET`과 `POST`를 써요.
 - `caiman test`, `caiman check`, `caiman fmt`와 VS Code 확장이 함께 있어요.
+- [HTML 파일 하나로 된 편집기](https://caiman.cholab.kr/files/caiman-3.0.0.html): 인터넷 없이도 되고, 같은 다섯 언어로 쓸 수 있어요.
 
 ## 설치
 

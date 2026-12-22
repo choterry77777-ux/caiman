@@ -38,6 +38,7 @@ Best score: 91
 - Files, JSON, HTTP requests, other programs, dates and random numbers are built in.
 - A web service is part of the language: `serve 8080` with `GET` and `POST`.
 - `caiman test`, `caiman check` and `caiman fmt` come with it, and so does a VS Code extension.
+- [Editor in one HTML file](https://caiman.cholab.kr/files/caiman-3.0.0.html): works offline, in the same five languages.
 
 ## Install
 

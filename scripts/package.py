@@ -4,8 +4,9 @@
 make package   needs the WebAssembly build and, on a Mac, builds a program for both processors.
 Linux programs are taken from build/linux-x64/caiman and build/linux-arm64/caiman when they exist.
 """
-import hashlib, io, json, re, subprocess, sys, tarfile, zipfile
+import base64, hashlib, io, json, re, subprocess, sys, tarfile, zipfile
 from pathlib import Path
+import samples
 
 root = Path(__file__).resolve().parent.parent
 dist, build = root / "dist", root / "build"
@@ -98,6 +99,33 @@ def pack_extension(programs, target):
             add(archive, "extension/bin/" + name, path.read_bytes(), True)
 
 
+def pack_editor(target):
+    """One HTML file with the editor, the interpreter and the examples. It works without a network."""
+    web = root / "web"
+    text = lambda name: (web / name).read_text()
+    safe = lambda value: json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
+    opens = json.loads((root / "vscode/language-configuration.json").read_text())["indentationRules"]["increaseIndentPattern"]
+    worker = (root / "wasm/caiman.mjs").read_text().replace("export async function", "async function") + text("worker.js")
+    data = {
+        "WORDS": samples.words(),
+        "SAMPLES": {l: {name: code for name, (code, _) in samples.load(l).items()} for l in samples.LANGUAGES},
+        "WORKER": worker,
+        "WASM": base64.b64encode((build / "caiman.wasm").read_bytes()).decode(),
+    }
+    script = '"use strict";(() => {\n' + text("code.js").replace("@OPENS@", safe(opens)).replace("export function", "function") \
+        + "".join(f"const {name} = {safe(value)};\n" for name, value in data.items()) + text("editor.js") + "})();"
+    style = text("editor.css")
+    digest = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
+    policy = f"default-src 'none'; script-src {digest(script)} 'wasm-unsafe-eval'; style-src {digest(style)}; worker-src blob:; img-src data:; base-uri 'none'; form-action 'none'"
+    icon = "data:image/svg+xml;base64," + base64.b64encode((root / "vscode/media/caiman.svg").read_bytes()).decode()
+    page = text("editor.html")
+    for mark, value in {"@POLICY@": policy, "@ICON@": icon, "@STYLE@": style, "@SCRIPT@": script}.items():
+        assert page.count(mark) == 1, mark
+        head, tail = page.split(mark)
+        page = head + value + tail
+    target.write_text(page)
+
+
 dist.mkdir(exist_ok=True)
 for old in dist.glob("*"):
     old.unlink()
@@ -116,6 +144,7 @@ for arch in ("x64", "arm64"):
     else:
         print(f"without Linux {arch}: {program.relative_to(root)} is missing")
 pack_extension(programs, dist / f"caiman-{version}.vsix")
+pack_editor(dist / f"caiman-{version}.html")
 sums = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(dist.glob("caiman-*")))
 (dist / "SHA256SUMS.txt").write_text(sums)
 for path in sorted(dist.glob("*")):

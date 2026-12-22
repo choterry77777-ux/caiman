@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@POLICY@">
+<title>Caiman</title>
+<link rel="icon" href="@ICON@">
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <b>Caiman</b>
+  <select id="files" data-label="example"></select>
+  <span class="space"></span>
+  <a id="docs" target="_blank" rel="noopener" data-text="docs"></a>
+  <select id="language" data-label="lang">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh">简体中文</option>
+    <option value="ru" lang="ru">Русский</option>
+  </select>
+  <button id="open" type="button" data-text="open"></button>
+  <button id="save" type="button" data-text="save"></button>
+  <button id="run" type="button" title="Ctrl / ⌘ + Enter" data-text="run"></button>
+  <input id="upload" type="file" accept=".cai,.txt,text/plain" hidden>
+</header>
+<main>
+  <section class="code">
+    <pre id="lines" aria-hidden="true"></pre>
+    <pre id="ink" aria-hidden="true"></pre>
+    <textarea id="code" data-label="source" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+  </section>
+  <section class="result">
+    <div id="request" hidden>
+      <select id="method" data-label="method"><option>GET<option>POST<option>PUT<option>PATCH<option>DELETE<option>HEAD<option>OPTIONS</select>
+      <input id="target" data-label="target" spellcheck="false" autocapitalize="off">
+      <input id="body" aria-label="JSON" spellcheck="false" autocapitalize="off" hidden>
+    </div>
+    <pre id="output" role="log" tabindex="0" data-label="output"></pre>
+    <form id="entry" hidden><input id="answer" autocomplete="off" spellcheck="false" data-label="input"><button data-text="send"></button></form>
+    <small id="state" role="status"></small>
+  </section>
+</main>
+<script>@SCRIPT@</script>
+</body>
+</html>

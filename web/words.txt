@@ -1,0 +1,24 @@
+example|Example|예제|サンプル|示例|Пример
+open|Open|열기|開く|打开|Открыть
+save|Save|저장|保存|保存|Сохранить
+run|Run|실행|実行|运行|Запустить
+stop|Stop|정지|停止|停止|Остановить
+output|Output|출력|出力|输出|Результат
+running|Running…|실행 중…|実行中…|运行中…|Выполнение…
+success|Finished|실행 완료|完了|运行完成|Выполнено
+error|Error|오류|エラー|错误|Ошибка
+stopped|Stopped|정지됨|停止しました|已停止|Остановлено
+input|Enter a value|값을 입력하세요|値を入力|输入一个值|Введите значение
+send|Enter|입력|送信|提交|Ввод
+request|Simulated HTTP request|모의 HTTP 요청|模擬 HTTP リクエスト|模拟 HTTP 请求|Имитация HTTP-запроса
+method|Method|메서드|メソッド|方法|Метод
+target|Request path|요청 경로|リクエストパス|请求路径|Путь запроса
+copy|Copy code|코드 복사|コードをコピー|复制代码|Копировать код
+tooLarge|Stopped: the program printed more than 1 MB.|출력이 1 MB를 넘어서 멈췄어요.|出力が 1 MB を超えたため停止しました。|输出超过 1 MB，已停止。|Остановлено: вывод превысил 1 МБ.
+exitCode|Exit code|종료 코드|終了コード|退出代码|Код завершения
+invalidFile|This is not a UTF-8 text file.|UTF-8 텍스트 파일이 아니에요.|UTF-8 のテキストファイルではありません。|这不是 UTF-8 文本文件。|Это не текстовый файл в кодировке UTF-8.
+source|Source code|소스 코드|ソースコード|源代码|Исходный код
+lang|Language|언어|言語|语言|Язык
+docs|Documentation|문서|ドキュメント|文档|Документация
+new|New file|새 파일|新規ファイル|新建文件|Новый файл
+unsupported|This browser cannot run Caiman. Use a newer browser.|이 브라우저에서는 카이만을 실행할 수 없어요. 새 브라우저를 사용하세요.|このブラウザでは Caiman を実行できません。新しいブラウザをお使いください。|此浏览器无法运行 Caiman，请使用更新的浏览器。|Этот браузер не может запустить Caiman. Используйте более новый.

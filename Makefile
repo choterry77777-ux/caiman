@@ -56,6 +56,10 @@ test-editor: caiman
 	node tests/editor_test.mjs
 	sh tests/vscode/run.sh
 
+# Needs Google Chrome and the result of `make package`.
+test-html:
+	node tests/html_test.mjs dist/caiman-3.0.0.html
+
 package: build/caiman.wasm
 	python3 scripts/package.py
 
@@ -66,4 +70,4 @@ install: caiman
 clean:
 	rm -rf caiman build dist
 
-.PHONY: asan wasm test test-asan test-stress test-server test-wasm test-editor package install clean
+.PHONY: asan wasm test test-asan test-stress test-server test-wasm test-editor test-html package install clean
