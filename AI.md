@@ -47,6 +47,7 @@ each items as item, i             -- position from 0
 end
 each ages as name, age => print(name, age)
 each pairs as [a, b] => print(a + b)
+each items as {name, price} => print(name, price)
 let squares = each 1..5 as n where n != 3 => n ^ 2     -- builds a list
 repeat 3 as i => print(i)
 while x > 0 => x -= 1

@@ -1480,3 +1480,27 @@ stdin:1:1 - syntax error
   1 | print
     | ^
 [exit 2]
+=== each with a missing field
+each [{a: 1}, {b: 2}] as {a}
+    print(a)
+end
+---
+1
+null
+[exit 0]
+=== each with fields of a number
+each [1] as {a} => print(a)
+---
+stdin:1:14 - error
+This needs a map, but got a number.
+  1 | each [1] as {a} => print(a)
+    |              ^
+[exit 1]
+=== each with an open brace
+each [{a: 1}] as {a => print(a)
+---
+stdin:1:21 - syntax error
+A closing `}` is missing.
+  1 | each [{a: 1}] as {a => print(a)
+    |                     ^
+[exit 2]

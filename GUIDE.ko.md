@@ -615,6 +615,18 @@ the  ***
 and  **
 ~~~
 
+목록에 맵이 들어 있으면 `each`에서 필요한 키를 바로 이름으로 받을 수 있어요.
+
+~~~caiman
+let cart = [{name: "펜", price: 3, qty: 4}, {name: "컵", price: 7, qty: 1}]
+each cart as {name, price, qty} => print(name, price * qty)
+~~~
+
+~~~text
+펜 12
+컵 7
+~~~
+
 `?.`는 `null`을 만나면 오류를 내지 않고 멈춰요.
 
 ~~~caiman

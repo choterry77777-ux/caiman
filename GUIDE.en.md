@@ -615,6 +615,18 @@ the  ***
 and  **
 ~~~
 
+`each` can take the keys of each map straight into names:
+
+~~~caiman
+let cart = [{name: "pen", price: 3, qty: 4}, {name: "cup", price: 7, qty: 1}]
+each cart as {name, price, qty} => print(name, price * qty)
+~~~
+
+~~~text
+pen 12
+cup 7
+~~~
+
 `?.` stops at `null` instead of failing:
 
 ~~~caiman

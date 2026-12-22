@@ -326,8 +326,11 @@ static void bind(C *c, Node **names, int n) { /* values are already on the stack
   }
 }
 
-/* [a, b] takes a list of exactly two items; [a, ...b] puts the rest in a list */
-static int unpack_op(Node *n) { return n->list[n->n - 1]->flag ? OP_DESTR : OP_DESTL; }
+/* [a, b] takes a list of exactly two items; [a, ...b] puts the rest in a list; {a, b} takes fields */
+static void unpack(C *c, Node *n) {
+  emit(c, n->op == 2 ? OP_DESTM : n->list[n->n - 1]->flag ? OP_DESTR : OP_DESTL, n->n, n->n - 1);
+  if (n->op == 2) for (int i = 0; i < n->n; i++) word(c, (uint32_t)konst(c, OBJ(n->list[i]->str)));
+}
 
 static void each(C *c, Node *n) {
   Fn *f = c->f;
@@ -345,7 +348,7 @@ static void each(C *c, Node *n) {
   word(c, (uint32_t)vars);
   Mark inner = enter(c);
   inner.depth -= vars;
-  if (n->op) { c->pos = n->list[0]->pos; emit(c, unpack_op(n), n->n, n->n - 1); }
+  if (n->op) { c->pos = n->list[0]->pos; unpack(c, n); }
   bind(c, n->list, n->n);
   loop.skipdepth = f->depth;
   if (n->b) condition(c, n->b, &loop.skip);
@@ -784,11 +787,7 @@ static void let(C *c, Node *n) {
   }
   expr(c, n->a);
   c->pos = n->pos;
-  if (n->op == 1) emit(c, unpack_op(n), n->n, n->n - 1);
-  else {
-    emit(c, OP_DESTM, n->n, n->n - 1);
-    for (int i = 0; i < n->n; i++) word(c, (uint32_t)konst(c, OBJ(n->list[i]->str)));
-  }
+  unpack(c, n);
   if (global) for (int i = n->n - 1; i >= 0; i--) define(c, n->list[i]->str, n->flag);
   else for (int i = 0; i < n->n; i++) {
     c->pos = n->list[i]->pos;

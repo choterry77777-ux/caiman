@@ -271,9 +271,10 @@ static Node *each(Parser *p, bool value) {
   n->a = header(p);
   if (!word(p, "as")) return wrong(p, E_EACH_AS, "", "");
   Nodes l = {0};
-  if (eat(p, T_LB)) {
-    Node *q = names_pattern(p, T_RB, "]");
-    n->op = 1;
+  if (at(p, T_LB) || at(p, T_LC)) {
+    n->op = at(p, T_LB) ? 1 : 2;
+    p->i++;
+    Node *q = n->op == 1 ? names_pattern(p, T_RB, "]") : names_pattern(p, T_RC, "}");
     n->list = q->list; n->n = q->n;
   } else {
     do {

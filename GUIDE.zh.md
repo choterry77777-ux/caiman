@@ -615,6 +615,18 @@ the  ***
 and  **
 ~~~
 
+列表里装的是映射时，`each` 可以直接把需要的键取成名字：
+
+~~~caiman
+let cart = [{name: "钢笔", price: 3, qty: 4}, {name: "杯子", price: 7, qty: 1}]
+each cart as {name, price, qty} => print(name, price * qty)
+~~~
+
+~~~text
+钢笔 12
+杯子 7
+~~~
+
 `?.` 遇到 `null` 时会停下，而不会出错：
 
 ~~~caiman

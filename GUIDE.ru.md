@@ -615,6 +615,18 @@ the  ***
 and  **
 ~~~
 
+Если в списке лежат словари, `each` может сразу взять нужные ключи как имена:
+
+~~~caiman
+let cart = [{name: "ручка", price: 3, qty: 4}, {name: "чашка", price: 7, qty: 1}]
+each cart as {name, price, qty} => print(name, price * qty)
+~~~
+
+~~~text
+ручка 12
+чашка 7
+~~~
+
 `?.` останавливается на `null` и не вызывает ошибку:
 
 ~~~caiman

@@ -615,6 +615,18 @@ the  ***
 and  **
 ~~~
 
+リストの中身がマップなら、`each` で必要なキーをそのまま名前として受け取れます。
+
+~~~caiman
+let cart = [{name: "ペン", price: 3, qty: 4}, {name: "カップ", price: 7, qty: 1}]
+each cart as {name, price, qty} => print(name, price * qty)
+~~~
+
+~~~text
+ペン 12
+カップ 7
+~~~
+
 `?.` は `null` に出会うと、エラーにせずそこで止まります。
 
 ~~~caiman

@@ -192,6 +192,12 @@ test "loops"
     check out == ["a1", "b2"]
     out = []
     each [[1, 2], [3, 4]] as [a, b] => out.add(a * b)
+    let goods = [{name: "pen", price: 3}, {name: "book", price: 20, qty: 2}]
+    check (each goods as {name, price} where price > 3 => "{name} {price}") == ["book 20"]
+    each goods as {price}
+        when price == 3 => skip
+        check price == 20
+    end
     check out == [2, 12]
     check (each 1..6 as n where n % 2 == 0 => n * n) == [4, 16, 36]
     check (each "a한" as c => c) == ["a", "한"]
