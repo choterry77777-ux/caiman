@@ -283,7 +283,7 @@ L(insert) {
   RET(self);
 }
 static Value take_out(List *l, int at) { Value v = l->v[at]; memmove(l->v + at, l->v + at + 1, sizeof(Value) * (size_t)(l->n - at - 1)); l->n--; return v; }
-L(remove) { int at; (void)argc; if (!place(vm, X, argv[0], 0, &at)) return false; RET(take_out(X, at)); }
+L(remove) { int at = 0; (void)argc; if (!place(vm, X, argv[0], 0, &at)) return false; RET(take_out(X, at)); }
 L(pop) { UNUSED; if (!X->n) return fail(vm, "index", E_EMPTY_LIST, "pop", "", ""); RET(take_out(X, X->n - 1)); }
 L(shift) { UNUSED; if (!X->n) return fail(vm, "index", E_EMPTY_LIST, "shift", "", ""); RET(take_out(X, 0)); }
 L(drop) { UNUSED; for (int i = 0; i < X->n; i++) if (equal(X->v[i], argv[0])) { take_out(X, i); RET(V_TRUE); } RET(V_FALSE); }
@@ -548,7 +548,7 @@ bool index_get(VM *vm, Value box, Value key, Value *out) {
   bool list = IS_LIST(box);
   if (IS_RANGE(box)) { if (!range_list(vm, box, &box)) return false; list = true; }
   if (!list && !IS_STR(box)) return IS_NULL(box) ? fail(vm, "null", E_NULL_INDEX, "", "", "") : fail(vm, "type", E_INDEX_TYPE, type_name(box), "", "");
-  int n = list ? AS_LIST(box)->n : str_chars(AS_STR(box)), a, b;
+  int n = list ? AS_LIST(box)->n : str_chars(AS_STR(box)), a = 0, b = 0;
   if (IS_RANGE(key)) {
     if (!slice(vm, AS_RANGE(key), n, &a, &b)) return false;
     if (list) { List *l = list_new(vm, b - a); if (b > a) memcpy(l->v, AS_LIST(box)->v + a, sizeof(Value) * (size_t)(b - a)); l->n = b - a; RET(OBJ(l)); }

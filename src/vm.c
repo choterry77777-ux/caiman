@@ -128,10 +128,11 @@ static inline bool enter(VM *vm, Closure *c, int argc) {
 }
 
 enum { CALL_FAIL, CALL_FRAME, CALL_DONE };
-static bool native_result(VM *vm, int argc, bool ok, Value v) {
+/* `out` is a pointer because C may read arguments before it makes the call that fills it. */
+static bool native_result(VM *vm, int argc, bool ok, const Value *out) {
   if (!ok) return false;
   vm->sp -= argc + 1;
-  *vm->sp++ = v;
+  *vm->sp++ = *out;
   return true;
 }
 static int start_call(VM *vm, int argc) {
@@ -141,7 +142,7 @@ static int start_call(VM *vm, int argc) {
     case O_NATIVE: {
       Native *n = (Native *)AS_OBJ(*slot);
       if (argc < n->min || (argc > n->max && n->max >= 0)) { arity(vm, n->name, n->min, n->max, n->max < 0, argc); return CALL_FAIL; }
-      return native_result(vm, argc, n->fn(vm, argc, vm->sp - argc, &out), out) ? CALL_DONE : CALL_FAIL;
+      return native_result(vm, argc, n->fn(vm, argc, vm->sp - argc, &out), &out) ? CALL_DONE : CALL_FAIL;
     }
     case O_KIND: {
       Kind *k = AS_KIND(*slot);
@@ -156,7 +157,7 @@ static int start_call(VM *vm, int argc) {
       Bound *b = (Bound *)AS_OBJ(*slot);
       *slot = b->self;
       if (b->fn != V_UNDEF) return enter(vm, AS_CLOSURE(b->fn), argc) ? CALL_FRAME : CALL_FAIL;
-      return native_result(vm, argc, invoke_builtin(vm, b->self, b->method, argc, vm->sp - argc, &out), out) ? CALL_DONE : CALL_FAIL;
+      return native_result(vm, argc, invoke_builtin(vm, b->self, b->method, argc, vm->sp - argc, &out), &out) ? CALL_DONE : CALL_FAIL;
     }
     default: break;
   }
@@ -198,7 +199,7 @@ static int start_invoke(VM *vm, Str *name, int argc) {
       return start_call(vm, argc);
     default: break;
   }
-  return native_result(vm, argc, invoke_builtin(vm, *slot, name, argc, vm->sp - argc, &out), out) ? CALL_DONE : CALL_FAIL;
+  return native_result(vm, argc, invoke_builtin(vm, *slot, name, argc, vm->sp - argc, &out), &out) ? CALL_DONE : CALL_FAIL;
 }
 
 static int run(VM *vm, int base, Value *out);
